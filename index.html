@@ -212,14 +212,28 @@ main:has(.giostra) .dlg form label{position:absolute;width:1px;height:1px;overfl
 .sala main[data-modo=buio]{animation:spegni 2.2s both steps(1)}@keyframes spegni{0%,18%,30%,52%{background:none}12%,24%,46%,58%,100%{background:#030303}}
 .candela{animation:accesa2 1.4s 2.4s both}@keyframes accesa2{from{opacity:0}}.candela::before{animation:trema 2.3s infinite ease-in-out}.fiamma{transform-origin:50px 60px;animation:fiamma 1.7s infinite ease-in-out}@keyframes trema{0%,100%{opacity:1}30%{opacity:.78}55%{opacity:.95}72%{opacity:.7}}@keyframes fiamma{0%,100%{transform:none}25%{transform:rotate(-3deg) scaleY(1.05)}60%{transform:rotate(3.500deg) scaleY(.94)}80%{transform:rotate(-1deg)}}}
 /* ingresso annunciato */
-.sala main[data-modo=ingresso]{grid-template:1fr/25fr 33fr 42fr;align-items:center}
+.sala main[data-modo=ingresso]{grid-template:minmax(0,1fr)/23vw 31vw 46vw;align-items:center}
 .sala main[data-modo=ingresso] #palco{align-self:end;height:62vh}.sala main[data-modo=ingresso] #palco::before{display:none}.sala main[data-modo=ingresso] #palco .volto svg{height:60vh}
 .sala #arco .q{position:relative;height:78vh;width:100%;overflow:hidden;background:repeating-conic-gradient(from -90deg at 50% 100%,#1b5347 0 7deg,#123f36 7deg 14deg);border-radius:17vw 17vw 10px 10px;box-shadow:inset 0 0 0 5px #d3a545,0 0 5vw #e79a1f44}
 .sala #arco .volto svg{height:74vh}
-.sala main[data-modo=ingresso] #d1{padding:4vh 4vw 6vh 3vw;max-width:none}.sala main[data-modo=ingresso] .battuta{color:var(--corallo);font-size:1.1em}
-.sala .svela h1{font-size:2.35em;line-height:1.08;text-wrap:balance;margin:.35em 0 .25em}.sala .svela p{margin:0 0 .5em}.sala .chi3{font-size:1.25em}.sala .chi3 b{color:#f7e3a3}.sala .dice2{font-style:italic;font-size:1.05em;margin-top:1em!important}
-.sala #coda{position:absolute;right:4vw;bottom:5vh;color:var(--fumo);font-size:.8em;text-align:right;max-width:40vw}
+.sala main[data-modo=ingresso] #d1{padding:4vh 4vw 8vh 3vw;max-width:none}.sala main[data-modo=ingresso] .battuta{color:var(--corallo);font-size:1.2em;line-height:1.2}
+.sala main[data-modo=ingresso] #d1,.sala main[data-modo=ingresso] #d1 p,.sala #coda{font-family:var(--display)}
+.sala .svela h1{font:400 2.15em/1.06 "Limelight",serif;color:#fff0bd;text-shadow:0 0 .05em #ffd97a,0 0 .28em #e7a92c,0 0 .6em #b87a10;text-wrap:balance;overflow-wrap:normal;margin:.3em 0 .12em}.sala .svela p{margin:0 0 .35em}
+.sala .fregio{display:block;width:14em;height:1.4em;margin:.15em 0 .5em}.sala .svela .chi2{font-size:1.3em;line-height:1.15}.sala .chi3{font-size:1.2em}.sala .chi3 b{font:400 1.22em/1 "Limelight",serif;color:#f7e3a3}.sala .dice2{font-size:1.12em;line-height:1.25;margin-top:.7em!important;text-wrap:balance}
+.sala #coda{position:absolute;right:4vw;bottom:5vh;color:var(--fumo);font-size:.95em;text-align:right;max-width:52vw}
 @media (prefers-reduced-motion:no-preference){.sala .svela{animation:svela .9s 2.6s both ease-out}@keyframes svela{from{opacity:0;transform:translateY(3vh)}}.sala #arco .q{animation:svela 1s 2.2s both ease-out}}
+/* mezzanotte */
+.sala main[data-modo=notte12]{display:block;background:#050b1c}.sala main[data-modo=notte12]>section{position:absolute;inset:0}
+.cielo{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 74%,#2b3a63 0,#111c3c 42%,#050a1a 78%)}
+.sala #fuochi{position:absolute;inset:0;width:100%;height:100%}
+.mare{position:absolute;left:0;right:0;bottom:0;height:27vh;background:linear-gradient(#0d2a3d,#04121c);border-top:2px solid #6f93a655}
+.folla{position:absolute;left:3vw;right:3vw;bottom:2vh;display:flex;justify-content:center;pointer-events:none}.folla .volto{position:relative;inset:auto;transform:none;width:15.4vw;height:auto;margin:0 -2.25vw;flex:none}.folla .volto svg{position:static;display:block;width:100%;height:auto;max-height:none;transform:none}
+.folla.dietro{bottom:13vh;filter:brightness(.72)}.folla.dietro .volto{width:12.6vw;margin:0 -.9vw}.folla .pg-nino{z-index:3}
+.sala #z2{display:grid;justify-items:center;align-content:start;text-align:center;padding-top:7vh;z-index:4}
+.conto12 span,.auguri12 span,.auguri12 i{display:block;font:400 1.5em/1.2 var(--display);color:#f7e3a3;text-shadow:0 .08em .5em #050a1a}.auguri12 i{font-size:1.15em;margin-top:.5em;color:#fff6dc}
+.conto12 b,.auguri12 b{display:block;font:400 5.6em/1.05 "Limelight",serif;color:#fff0bd;text-shadow:0 0 .04em #ffd97a,0 0 .22em #e7a92c,0 0 .5em #b87a10}.conto12 b{font-size:8em}
+@media (prefers-reduced-motion:no-preference){.conto12 b{animation:botto .9s ease-out}@keyframes botto{from{opacity:0;transform:scale(1.5)}25%{opacity:1}to{transform:none}}.auguri12 b{animation:botto 1.1s ease-out}
+.folla .volto{animation:festa .92s infinite ease-in-out alternate}.folla .volto:nth-child(2n){animation-delay:-.46s}.folla .volto:nth-child(3n){animation-delay:-.7s;animation-duration:1.1s}@keyframes festa{to{transform:translateY(-1.6vh)}}}
 /* orchestra */
 .band{--m:min(21.5vw,41vh);position:absolute;left:0;right:0;bottom:4.2vh;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
 .mus{position:relative;width:var(--m);margin:0 calc(var(--m)*-.09);z-index:2}.mus svg{display:block;width:100%;overflow:visible}
@@ -817,7 +831,8 @@ function sala() {
   ascolta(d("game", "profili"), s => { S.pub = s.exists() ? JSON.parse(s.data().json) : null; mostraSala(k); });
   ascolta(d("game", "squadre"), s => { S.elenco = s.data() || {}; mostraSala(k); });
   ascolta(d("game", "state"), s => { S.stato = s.data() || {}; mostraSala(k); });
-  ascolta(d("game", "schermo"), s => { S.schermo = s.data() || {modo: "auto"}; mostraSala(k); });
+  ascolta(d("game", "schermo"), s => { const era = S.schermo?.modo; S.schermo = s.data() || {modo: "auto"}; if (S.schermo.modo === "mezzanotte" && era !== "mezzanotte") S.da12 = Date.now() + 10000; mostraSala(k); });
+  let festeggia = false; const o = setInterval(() => { const ora = !!mezzanotte(); if (ora || festeggia) mostraSala(k); festeggia = ora; }, 200); disiscrivi.push(() => clearInterval(o));
   // Gli arrivi si annunciano uno alla volta; quelli già visti non si ripetono se si ricarica la pagina
   let visti = {}; try { visti = JSON.parse(localStorage.getItem("savoy-annunciati")) || {}; } catch {}
   const acceso = Date.now();
@@ -834,8 +849,38 @@ function sala() {
   const f = setInterval(passaFila, 500); disiscrivi.push(() => clearInterval(f));
   const g = setInterval(() => { if (S.schermo?.modo === "ospiti") mostraSala(++k); }, 11000); disiscrivi.push(() => clearInterval(g));
 }
+// Mezzanotte: parte da sola con l'orologio del computer, un minuto prima, e resta per dieci minuti. Dalla regia si può provare.
+const FOLLA = [["ercole", "clotilde", "falco", "adele", "ramiro", "consuelo", "morosin", "bice"], ["ugo", "ines", "guido", "lola", "nino", "contessa", "oreste", "mimi", "nando"]];
+function mezzanotte() {
+  if (S.schermo?.modo === "mezzanotte") return {resta: Math.ceil((S.da12 - Date.now()) / 1000)};
+  const g = new Date(), h = g.getHours(), m = g.getMinutes();
+  if (g.getMonth() === 11 && g.getDate() === 31 && h === 23 && m === 59) return {resta: 60 - g.getSeconds()};
+  return g.getMonth() === 0 && g.getDate() === 1 && h === 0 && m < 10 ? {resta: 0} : null;
+}
+let festa = 0;
+function fuochi(accesi) {
+  const c = $("fuochi"); if (!c || c.acceso === accesi) return; c.acceso = accesi; const io = ++festa; if (!accesi) return;
+  const x = c.getContext("2d"), P = [], COL = ["#ffd36b", "#fff0bd", "#e2525c", "#5fd0b4", "#8fb8ff", "#f08a3c", "#e79ad0"]; let prima = 0, poi = 0;
+  const misura = () => { c.width = innerWidth; c.height = innerHeight; };
+  const scoppio = (X, Y) => { const n = 100 + Math.random() * 70 | 0, col = COL[Math.random() * COL.length | 0], due = COL[Math.random() * COL.length | 0], v = c.height * caso(.32, .62), anello = Math.random() < .3;
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + caso(0, .1), k = anello ? caso(.92, 1) : Math.sqrt(caso(.03, 1)); P.push({x: X, y: Y, vx: Math.cos(a) * v * k, vy: Math.sin(a) * v * k, eta: 0, vita: caso(1.4, 2.5), col: i % 3 ? col : due, s: caso(2.2, 4.4) * c.height / 720}); } };
+  const passo = t => {
+    if (io !== festa || !c.isConnected) return;
+    if (c.width !== innerWidth || c.height !== innerHeight) misura();
+    const dt = Math.min(.05, (t - prima) / 1000 || .016); prima = t;
+    if (t > poi && P.length < 1900) { const n = Math.random() < .25 ? 3 : 1; for (let i = 0; i < n; i++) { const X = caso(.07, .93) * c.width; P.push({razzo: true, x: X, y: c.height * .72, vx: caso(-25, 25), vy: -c.height * caso(.75, 1.05), eta: 0, vita: caso(.5, .72), col: "#fff0bd", s: 2.4 * c.height / 720}); } poi = t + caso(200, 620); }
+    x.clearRect(0, 0, c.width, c.height); x.globalCompositeOperation = "lighter"; x.lineCap = "round";
+    for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; p.eta += dt;
+      if (p.eta > p.vita) { P.splice(i, 1); if (p.razzo) scoppio(p.x, p.y); continue; }
+      if (!p.razzo) { const f = Math.exp(-1.7 * dt); p.vx *= f; p.vy = p.vy * f + c.height * .09 * dt; }
+      const a = p.razzo ? .9 : Math.pow(1 - p.eta / p.vita, .8) * (p.eta > p.vita * .6 && Math.random() < .3 ? .35 : 1), coda = p.razzo ? .06 : .13;
+      x.globalAlpha = a; x.strokeStyle = p.col; x.lineWidth = p.s; x.beginPath(); x.moveTo(p.x - p.vx * coda, p.y - p.vy * coda); p.x += p.vx * dt; p.y += p.vy * dt; x.lineTo(p.x, p.y); x.stroke(); }
+    x.globalAlpha = 1; requestAnimationFrame(passo);
+  };
+  misura(); requestAnimationFrame(passo);
+}
 // Gli ospiti si annunciano solo durante gli arrivi e le presentazioni, e mai sopra una carta o il buio
-const filaAperta = () => !!(S.pub && S.stato && S.schermo) && !(S.stato.fase >= 2) && !["carta", "buio"].includes(S.schermo.modo);
+const filaAperta = () => !!(S.pub && S.stato && S.schermo) && !(S.stato.fase >= 2) && !["carta", "buio", "mezzanotte"].includes(S.schermo.modo);
 // Se una schermata è troppo alta per il proiettore, la rimpicciolisce quanto basta
 function adatta() { const z = $("z1"); if (!z || $("main").dataset.modo !== "pieno" || z.querySelector(".insegna2")) return; z.style.zoom = 1; const a = z.getBoundingClientRect().height, l = z.getBoundingClientRect().width; z.style.zoom = Math.min(1, innerHeight * .87 / a, innerWidth * .9 / l).toFixed(3); }
 function misuraInsegna() { const L = document.querySelector(".insegna2 .lampade"); if (!L) return; L.style.setProperty("--z", 1); L.style.setProperty("--z", Math.min(innerWidth * .8 / 430, innerHeight * .4 / L.offsetHeight).toFixed(2)); }
@@ -846,11 +891,16 @@ function mostraSala(k) {
   const quadro = id => `<div class="q">${volto(id)}</div>`, fila = l => `<div class="fila">${l.map(r => `<div class="uno">${quadro(r.id)}${esc(r.nome)}</div>`).join("")}</div>`;
   const pieno = (n, html) => { modo("pieno:" + n, ["z1"]); put("z1", html); parlaBattuta(); tic(); adatta(); };
   const scena = (id, html) => { modo("scena", ["palco", "d1"]); put("palco", volto(id)); put("d1", html); parlaBattuta(); tic(); };
+  const mz = mezzanotte();
+  if (mz) { modo("notte12", ["z1", "z2"]);
+    put("z1", `<div class="cielo"></div><canvas id="fuochi" aria-hidden="true"></canvas><div class="mare"></div><div class="folla dietro">${FOLLA[0].map(id => volto(id)).join("")}</div><div class="folla">${FOLLA[1].map(id => volto(id)).join("")}</div>`);
+    put("z2", mz.resta > 0 ? `<div class="conto12"><span>${mz.resta > 10 ? "Riempite i bicchieri: mancano" : "Tutti insieme!"}</span><b>${mz.resta}</b></div>` : `<div class="auguri12"><span>I signori ospiti dell'Hotel Savoy vi augurano</span><b>Buon 1927!</b><i>E buon 2027 a chi, prima o poi, dovrà tornare a casa.</i></div>`);
+    fuochi(mz.resta <= 0); return parlaBattuta(); }
   if (S.annunciato && filaAperta()) {
     const g = S.lista.find(x => x.id === S.annunciato.id), x = persona(g?.pers);
     if (x) { modo("ingresso:" + g.id + S.annunciato.ora, ["palco", "arco", "d1", "coda"]); put("palco", volto("nino"));
       put("arco", `<div class="q">${volto(x.id)}</div>`);
-      put("d1", `${battuta("Signore e signori, fa il suo ingresso al Savoy…")}<div class="svela"><h1>${esc(x.nome)}</h1><p class="chi2">${esc(x.mestiere)}</p><p class="chi3">${DONNE.has(x.id) ? "Interpretata" : "Interpretato"} da <b>${esc(g.nome)}</b></p><p class="dice2">«${esc(x.frase)}»</p></div>`);
+      put("d1", `${battuta("Signore e signori, fa il suo ingresso al Savoy…")}<div class="svela"><h1>${esc(x.nome)}</h1><svg class="fregio" viewBox="0 0 300 30" aria-hidden="true" fill="none" stroke="#d3a545" stroke-width="2.4" stroke-linecap="round"><path d="M2 15H92C118 15 116 3 104 4C95 5 97 15 107 14M298 15H208C182 15 184 3 196 4C205 5 203 15 193 14M108 24C124 28 134 22 150 9C166 22 176 28 192 24"/><path d="M150 3L156 11L150 19L144 11Z" fill="#f7e3a3" stroke="none"/></svg><p class="chi2">${esc(x.mestiere)}</p><p class="chi3">${DONNE.has(x.id) ? "Interpretata" : "Interpretato"} da <b>${esc(g.nome)}</b></p><p class="dice2">«${esc(x.frase)}»</p></div>`);
       put("coda", S.fila.length ? `Tra poco: ${S.fila.slice(0, 3).map(a => esc(persona(S.lista.find(l => l.id === a.id).pers).nome)).join(", ")}${S.fila.length > 3 ? ` e altri ${S.fila.length - 3}` : ""}` : "");
       return parlaBattuta(); }
   }
@@ -930,7 +980,7 @@ function mostraRegia() {
     schermo() {
       telaio("R6", ["s1", "s5", "s2", "s3", "s4"]); const m = S.schermo || {modo: "auto"}, fase = st.fase || 0;
       const riga = (k, n, sotto, ok = true) => `<div class="proie"><p><b>${esc(n)}</b>${sotto ? `<br><span class="dim piccolo">${esc(sotto)}</span>` : ""}</p>${(m.id || m.modo) === k ? "<b>In onda</b>" : `<button class="sec" data-a="proietta" data-k="${esc(k)}" ${ok ? "" : "disabled"}>Proietta</button>`}</div>`;
-      put("s1", `<h2>Proiettore</h2><p>Sul computer collegato al proiettore apri questo indirizzo:</p><p><b>${esc(location.origin + location.pathname)}#proiettore</b></p>` + riga("auto", "Segue la scaletta", "Fase in corso, conto alla rovescia, chi interroga chi, classifica. Torna da solo a ogni cambio di fase o di turno.") + riga("insegna", "Insegna con l'orchestra", "Per gli arrivi.") + riga("band", "L'orchestra in primo piano", "La band jazz in smoking suona a tutto schermo: per cena, balli e brindisi.") + riga("ospiti", "Galleria degli ospiti", "I ritratti si alternano, con il nome di chi li interpreta.") + riga("buio", "Salta la luce", "Le luci tremano e resta una candela."));
+      put("s1", `<h2>Proiettore</h2><p>Sul computer collegato al proiettore apri questo indirizzo:</p><p><b>${esc(location.origin + location.pathname)}#proiettore</b></p>` + riga("auto", "Segue la scaletta", "Fase in corso, conto alla rovescia, chi interroga chi, classifica. Torna da solo a ogni cambio di fase o di turno.") + riga("insegna", "Insegna con l'orchestra", "Per gli arrivi.") + riga("band", "L'orchestra in primo piano", "La band jazz in smoking suona a tutto schermo: per cena, balli e brindisi.") + riga("ospiti", "Galleria degli ospiti", "I ritratti si alternano, con il nome di chi li interpreta.") + riga("buio", "Salta la luce", "Le luci tremano e resta una candela.") + riga("mezzanotte", "Mezzanotte", "Parte da sola alle 23:59 del 31 dicembre, con l'orologio del computer del proiettore. Da qui la provi: 10 secondi di conto alla rovescia, poi i fuochi."));
       put("s5", `<h2>Annunci all'ingresso</h2><p class="dim">Chi inquadra il codice alla porta viene annunciato da Evaristo: 45 secondi, oppure 30 se c'è la fila. Vale fino al brindisi. Qui puoi annunciare tu chi non riesce, o ripetere un annuncio.</p>${S.arrivi ? "" : "<p><b>Non ancora attivi:</b> vanno pubblicate le nuove regole di Firestore.</p>"}` + (fase >= 2 ? "<p>Gli arrivi sono finiti.</p>" : `<details data-arrivi ${S.apriArrivi ? "open" : ""}><summary>Gli ospiti, ${(S.arrivi || []).length} annunciati</summary>${S.giocatori.filter(g => g.pers).map(g => { const a = S.arrivi?.find(a => a.id === g.id); return `<div class="proie"><p><b>${esc(g.nome)}</b><br><span class="dim piccolo">${esc(nomeRuolo(g.pers))}${a ? `, alle ${new Date(a.ora).toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"})}` : ""}</span></p><button class="sec" data-a="annuncia" data-id="${esc(g.id)}" ${S.arrivi ? "" : "disabled"}>${a ? "Ripeti" : "Annuncia"}</button></div>`; }).join("")}</details>`));
       put("s2", `<h2>Indizi generali</h2>` + ((S.storia.proiezioni || []).map(x => riga(x.id, x.titolo, x.fase > fase ? `Disponibile dalla fase «${f[x.fase].titolo}»` : x.tipo, x.fase <= fase)).join("") || "<p>Ricarica storia.json per averli.</p>"));
       const ap = S.indizi.filter(c => c.open); put("s3", `<h2>Indizi già aperti a tutti</h2>` + (ap.length ? ap.map(c => riga(c.id, `${c.n}. ${c.titolo}`, c.tipo)).join("") : "<p>Ancora nessuno. Compaiono qui quando la caccia finisce, così non rovini la ricerca alle squadre.</p>"));
