@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0b0d">
-<title>Hotel Savoy, Bibione 1926</title>
+<title>Cena con Delitto al Savoy</title>
+<meta property="og:title" content="Cena con Delitto al Savoy"><meta property="og:description" content="Bibione - Capodanno 1927"><meta property="og:type" content="website"><meta property="og:url" content="https://giulioartico.github.io/savoy/">
+<meta property="og:image" content="https://giulioartico.github.io/savoy/anteprima.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Federo&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -173,6 +175,8 @@ main:has(.giostra) .dlg:has(form){padding-bottom:10px}main:has(.giostra) .dlg:ha
 main:has(.giostra) .dlg form label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (max-width:374px){main:has(.giostra) .targa{font-size:18px}}
 @media (max-height:620px){.gioco:has(.giostra) .testata .ora{display:none}.gioco:has(.giostra) #logo.alto{opacity:0;visibility:hidden}.gioco:has(#logo.alto) main:has(.giostra){--su:14px}main:has(.giostra) .giostra button{height:66px;width:54px}main:has(.giostra) .giostra{padding-top:30px}main:has(.giostra) #chi .battuta{font-size:17px}main:has(.giostra):has(.dlg form) #palco .volto{visibility:hidden}main:has(.giostra) .dlg:has(form) #chi{min-height:92px}}
+#attesa{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100;background:#0a2621}.chiuso{overflow:hidden}
+#tornaconto{position:fixed;z-index:20;top:calc(10px + env(safe-area-inset-top));left:10px;padding:8px 12px;min-height:44px;font-size:15px;background:#0b0b0de6;color:#f7e3a3;border:1px solid #d3a545}.chiuso #tornaconto{display:none}
 /* ---------- proiettore ---------- */
 .sala{overflow:hidden;font-size:min(2.3vw,4.1vh);background:repeating-conic-gradient(from -90deg at 50% 100%,#123f36 0 5deg,#0a2621 5deg 10deg)}
 .sala main{position:relative;max-width:none;width:100vw;height:100vh;padding:0!important;margin:0;display:grid;overflow:hidden}
@@ -371,7 +375,17 @@ function errore(e) {
 const LAMPADE = `<div class="lampade"><div class="luci" aria-hidden="true"><u style="--x:0.155;--y:0.000;--d:0.00s"></u><u style="--x:0.204;--y:0.000;--d:0.35s"></u><u style="--x:0.254;--y:0.000;--d:0.70s"></u><u style="--x:0.303;--y:0.000;--d:1.05s"></u><u class="g" style="--x:0.352;--y:0.000;--d:0s"></u><u style="--x:0.401;--y:0.000;--d:0.35s"></u><u style="--x:0.451;--y:0.000;--d:0.70s"></u><u style="--x:0.500;--y:0.000;--d:1.05s"></u><u style="--x:0.549;--y:0.000;--d:0.00s"></u><u style="--x:0.599;--y:0.000;--d:0.35s"></u><u style="--x:0.648;--y:0.000;--d:0.70s"></u><u style="--x:0.697;--y:0.000;--d:1.05s"></u><u style="--x:0.746;--y:0.000;--d:0.00s"></u><u style="--x:0.796;--y:0.000;--d:0.35s"></u><u style="--x:0.845;--y:0.000;--d:0.70s"></u><u style="--x:1.000;--y:0.140;--d:1.05s"></u><u style="--x:1.000;--y:0.212;--d:0.00s"></u><u style="--x:1.000;--y:0.284;--d:0.35s"></u><u style="--x:1.000;--y:0.356;--d:0.70s"></u><u style="--x:1.000;--y:0.428;--d:1.05s"></u><u style="--x:1.000;--y:0.500;--d:0.00s"></u><u class="g" style="--x:1.000;--y:0.572;--d:1.3s"></u><u style="--x:1.000;--y:0.644;--d:0.70s"></u><u style="--x:1.000;--y:0.716;--d:1.05s"></u><u style="--x:1.000;--y:0.788;--d:0.00s"></u><u style="--x:1.000;--y:0.860;--d:0.35s"></u><u style="--x:0.845;--y:1.000;--d:0.70s"></u><u style="--x:0.796;--y:1.000;--d:1.05s"></u><u style="--x:0.746;--y:1.000;--d:0.00s"></u><u style="--x:0.697;--y:1.000;--d:0.35s"></u><u style="--x:0.648;--y:1.000;--d:0.70s"></u><u style="--x:0.599;--y:1.000;--d:1.05s"></u><u style="--x:0.549;--y:1.000;--d:0.00s"></u><u class="g" style="--x:0.500;--y:1.000;--d:2.6s"></u><u style="--x:0.451;--y:1.000;--d:0.70s"></u><u style="--x:0.401;--y:1.000;--d:1.05s"></u><u style="--x:0.352;--y:1.000;--d:0.00s"></u><u style="--x:0.303;--y:1.000;--d:0.35s"></u><u style="--x:0.254;--y:1.000;--d:0.70s"></u><u style="--x:0.204;--y:1.000;--d:1.05s"></u><u style="--x:0.155;--y:1.000;--d:0.00s"></u><u style="--x:0.000;--y:0.860;--d:0.35s"></u><u style="--x:0.000;--y:0.788;--d:0.70s"></u><u style="--x:0.000;--y:0.716;--d:1.05s"></u><u style="--x:0.000;--y:0.644;--d:0.00s"></u><u style="--x:0.000;--y:0.572;--d:0.35s"></u><u class="g" style="--x:0.000;--y:0.500;--d:0.7s"></u><u style="--x:0.000;--y:0.428;--d:1.05s"></u><u style="--x:0.000;--y:0.356;--d:0.00s"></u><u style="--x:0.000;--y:0.284;--d:0.35s"></u><u style="--x:0.000;--y:0.212;--d:0.70s"></u><u style="--x:0.000;--y:0.140;--d:1.05s"></u></div><div class="quadro"><h1>HOTEL<b><i>S</i><i>A</i><i>V</i><i class="rotta">O</i><i>Y</i></b></h1><p class="citta">Bibione</p><p class="anno">Capodanno 1927</p></div></div>`;
 const insegna = (sotto, dentro = '') => `<div class="notte ${performance.now() > 2000 ? "accesa" : ""}"><div class="cornice"><div class="alone"></div>${LAMPADE}</div>${sotto ? `<p class="attesa">${sotto}</p>` : ''}${dentro}</div>`;
 
-let A, F, auth, db, S = {}, tab = "serata", disiscrivi = [], letti = 0, regiaMode = location.hash === "#regia", salaMode = location.hash === "#proiettore", arrivoMode = !regiaMode && !salaMode && new URLSearchParams(location.search).has("arrivo");
+let A, F, auth, db, S = {}, tab = "serata", disiscrivi = [], letti = 0, regiaMode = location.hash === "#regia", salaMode = location.hash === "#proiettore", PARAM = new URLSearchParams(location.search),
+  // Fino all'apertura gli ospiti vedono il conto alla rovescia; possono solo registrarsi e leggere il personaggio. Con ?prova si salta il blocco
+  APRE = Date.UTC(2026, 11, 31, 18, 0, 0), chiuso = !regiaMode && !salaMode && !PARAM.has("prova") && Date.now() < APRE,
+  arrivoMode = !regiaMode && !salaMode && !chiuso && PARAM.has("arrivo");
+if (chiuso) {
+  const mostraAttesa = salta => { document.body.classList.add("chiuso"); $("attesa")?.remove(); const q = document.createElement("iframe"); q.id = "attesa"; q.title = "Conto alla rovescia"; q.src = "attesa.html" + (salta ? "#salta" : ""); document.body.append(q); };
+  const apri = () => { if (Date.now() >= APRE) location.reload(); };
+  addEventListener("message", e => { if (e.origin !== location.origin) return; if (e.data === "savoy-entra") apri(); if (e.data === "savoy-personaggio") { document.body.classList.remove("chiuso"); $("attesa")?.remove(); } });
+  document.body.insertAdjacentHTML("beforeend", '<button id="tornaconto" aria-label="Torna al conto alla rovescia">‹ Conto</button>'); $("tornaconto").onclick = () => mostraAttesa(true);
+  mostraAttesa(false); setInterval(() => { if (!document.body.classList.contains("chiuso")) apri(); }, 2000);
+}
 const d = (...p) => F.doc(db, ...p), col = (...p) => F.collection(db, ...p);
 const ascolta = (q, f) => { const u = F.onSnapshot(q, f, errore); disiscrivi.push(u); return u; };
 // Come ascolta, ma aspetta la conferma del server prima di fidarsi dei dati scritti da questo telefono
@@ -418,7 +432,7 @@ function unisci() {
 }
 function giocatore(uid) {
   giocatore.aggiorna = null; S.uid = uid; S.pos = {}; S.bozza = {}; let miaSquadra = null;
-  ascolta(d("game", "state"), s => { S.stato = s.data(); giocatore.aggiorna?.(); mostra(); });
+  ascolta(d("game", "state"), s => { S.stato = chiuso ? {...s.data(), fase: 0} : s.data(); giocatore.aggiorna?.(); mostra(); });
   ascolta(d("game", "profili"), s => { S.pub = s.exists() ? JSON.parse(s.data().json) : null; mostra(); });
   ascolta(d("game", "squadre"), s => { S.elenco = s.data() || {}; mostra(); });
   ascolta(d("game", "aiuti"), s => { S.aiuti = s.data() || {}; mostra(); });
