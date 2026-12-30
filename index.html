@@ -170,6 +170,46 @@ main:has(.giostra) .dlg:has(form){padding-bottom:10px}main:has(.giostra) .dlg:ha
 main:has(.giostra) .dlg form label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (max-width:374px){main:has(.giostra) .targa{font-size:18px}}
 @media (max-height:620px){.gioco:has(.giostra) .testata .ora{display:none}.gioco:has(.giostra) #logo.alto{opacity:0;visibility:hidden}.gioco:has(#logo.alto) main:has(.giostra){--su:14px}main:has(.giostra) .giostra button{height:66px;width:54px}main:has(.giostra) .giostra{padding-top:30px}main:has(.giostra) #chi .battuta{font-size:17px}main:has(.giostra):has(.dlg form) #palco .volto{visibility:hidden}main:has(.giostra) .dlg:has(form) #chi{min-height:92px}}
+/* ---------- proiettore ---------- */
+.sala{overflow:hidden;font-size:min(2.3vw,4.1vh);background:repeating-conic-gradient(from -90deg at 50% 100%,#123f36 0 5deg,#0a2621 5deg 10deg)}
+.sala main{position:relative;max-width:none;width:100vw;height:100vh;padding:0!important;margin:0;display:grid;overflow:hidden}
+.sala main::before{content:"";position:absolute;inset:1.6vh;border:3px solid #d3a545;outline:1px solid #7f6228;outline-offset:-10px;pointer-events:none;z-index:3}
+.sala section{margin:0;min-width:0}
+.sala main[data-modo=scena]{grid-template:1fr/38fr 62fr}
+.sala #palco{position:relative;height:auto;min-height:0;background:none;overflow:hidden}
+.sala #palco::before{bottom:auto;top:12vh;width:min(36vw,86vh);left:50%}
+.sala #palco .volto svg{height:86vh}
+.sala #d1{align-self:center;justify-self:start;padding:5vh 7vw 5vh 1vw;max-width:60vw}
+.sala .ora2{color:var(--corallo);font:400 1em/1.2 var(--display)}.sala h1{font-size:2.5em;color:#f7e3a3;margin:.1em 0 .35em}
+.sala .battuta{font-size:1.25em;line-height:1.38;margin:0}
+.sala .chi2{color:var(--corallo);margin:.1em 0 .8em}
+.sala #timer{font-size:5.2em;margin-top:.25em}.sala #timer:empty{display:none}
+.sala main[data-modo=pieno]{place-items:center;padding:6vh 6vw!important}
+.sala .foglio2{background:linear-gradient(170deg,#fbf4e0,#eadbb6);color:#2a1f0c;padding:1.5em 2em;max-width:min(76vw,38em);box-shadow:0 1em 3em #000b;transform:rotate(-.7deg);text-align:left}
+.sala .foglio2 .tipo2{color:#7a5410;font-weight:700;border-bottom:2px solid #2a1f0c;padding-bottom:.4em;margin-bottom:.6em}
+.sala .foglio2 h1{color:#2a1f0c;font-size:1.9em}.sala .foglio2 p{font-size:1.12em;margin:0}
+.sala .lungo p{font-size:.95em}
+.sala .avviso2{text-align:center;max-width:82vw}.sala .avviso2 h1{font-size:3.4em;text-wrap:balance}.sala .avviso2 p{font-size:1.5em;text-wrap:balance;margin:0}
+.sala .fila{display:flex;justify-content:center;gap:1.2vw;margin-top:4vh}.sala .fila div.uno{width:10.4vw;text-align:center;font-size:.68em;line-height:1.2}
+.sala .fila .q{position:relative;height:13.5vw;max-height:30vh;overflow:hidden;background:#123f36;border-radius:6vw 6vw 6px 6px;box-shadow:inset 0 0 0 3px #d3a545;margin-bottom:.5em}.sala .fila .volto svg{height:94%}
+.sala .foglio2 .fila{gap:.8vw;margin-top:2.4vh}.sala .foglio2 .fila div.uno{width:8.6vw;font-size:.56em;overflow-wrap:normal}.sala .foglio2 .fila .q{height:9.6vw;max-height:20vh}
+.sala .giornale{transform:none;max-width:min(84vw,46em);padding:1em 1.6em;font-size:.9em}.sala .giornale .testa2{font:400 2.3em/1 "Limelight",serif;text-align:center}.sala .giornale .tipo2{display:flex;justify-content:space-between;border-block:2px solid #2a1f0c;padding:.3em 0;margin:.5em 0}.sala .giornale h1{text-align:center;font-size:2.7em;margin:.1em 0 .25em}.sala .giornale p{columns:2;column-gap:2em;font-size:.95em}
+.sala .ore2{display:grid;grid-template-columns:auto 1fr;gap:.7em 1.3em;align-items:baseline;text-align:left;font-size:1.3em;margin-top:1em;max-width:70vw}.sala .ore2 b{font:400 1.6em/1 var(--display);color:#f7e3a3}
+.sala .pezzo{font:italic 1.35em/1.5 Georgia,serif!important;padding:.7em 1em;background:linear-gradient(170deg,#fbf4e0,#eadbb6);color:#2a1f0c;margin:0 0 .5em!important;filter:drop-shadow(0 .4em .6em #000a)}
+.sala .strappata{max-width:74vw;transform:rotate(-1deg)}.sala .pezzo:nth-of-type(1){clip-path:polygon(0 0,100% 3%,99% 88%,83% 100%,66% 90%,48% 99%,30% 89%,12% 98%,1% 90%)}.sala .pezzo:nth-of-type(2){margin-left:3vw!important;clip-path:polygon(1% 8%,16% 0,34% 9%,52% 1%,70% 10%,88% 1%,100% 9%,98% 91%,80% 100%,61% 91%,40% 99%,22% 90%,2% 100%)}.sala .pezzo:nth-of-type(3){clip-path:polygon(2% 0,20% 10%,41% 1%,60% 9%,79% 0,98% 9%,100% 100%,0 96%)}
+.sala .duelli{display:flex;gap:2.4vw;justify-content:center}.sala .duelli>div{width:25vw;text-align:center}.sala .duelli .q{position:relative;height:42vh;overflow:hidden;background:#123f36;border-radius:12vw 12vw 8px 8px;box-shadow:inset 0 0 0 4px #d3a545;margin:.5em 0}.sala .duelli .volto svg{height:96%}.sala .duelli b{color:#f7e3a3;font:400 1.35em/1.1 var(--display)}.sala .turno2{margin-bottom:.8em;display:flex;justify-content:space-between;align-items:center;width:80vw}.sala .turno2 #timer{font-size:3.6em;margin:0}.sala .riposo{color:var(--fumo);text-align:center;margin:1em 0 0;font-size:.9em}
+.sala .gara{list-style:none;padding:0;margin:0;font-size:1.9em;min-width:60vw}.sala .gara li{display:flex;justify-content:space-between;gap:2em;border-top:2px solid #7f6228;padding:.45em .3em;margin:0}.sala .gara li:first-child{background:var(--oro);color:#17130a}
+.sala .insegna2{width:min(74vw,118vh);font-size:16px}.sala .insegna2 .lampade{width:430px;zoom:var(--z,2)}
+.sala main[data-modo=buio]{background:#030303}.sala main[data-modo=buio]::before{display:none}
+.candela{position:absolute;left:50%;bottom:0;width:26vh;transform:translateX(-50%)}.candela::before{content:"";position:absolute;left:50%;top:0;width:150vh;height:150vh;transform:translate(-50%,-46%);background:radial-gradient(closest-side,#e79a1f55,#c97f1a1c 45%,transparent)}
+.candela svg{position:relative;display:block;width:100%}
+#intero{position:fixed;right:3.4vh;bottom:3.4vh;z-index:9;font-size:16px;transition:opacity .4s}.fermo #intero{opacity:0;pointer-events:none}.fermo.sala{cursor:none}
+@media (prefers-reduced-motion:no-preference){.sala section{animation:entra2 .9s ease-out}@keyframes entra2{from{opacity:0}}
+.sala .pezzo{animation:pezzo 1.5s both cubic-bezier(.2,.8,.3,1)}.sala .pezzo:nth-of-type(2){animation-delay:.9s}.sala .pezzo:nth-of-type(3){animation-delay:1.8s}@keyframes pezzo{from{opacity:0;transform:translate(-30vw,-40vh) rotate(-38deg)}}
+.sala main[data-modo=buio]{animation:spegni 2.2s both steps(1)}@keyframes spegni{0%,18%,30%,52%{background:none}12%,24%,46%,58%,100%{background:#030303}}
+.candela{animation:accesa2 1.4s 2.4s both}@keyframes accesa2{from{opacity:0}}.candela::before{animation:trema 2.3s infinite ease-in-out}.fiamma{transform-origin:50px 60px;animation:fiamma 1.7s infinite ease-in-out}@keyframes trema{0%,100%{opacity:1}30%{opacity:.78}55%{opacity:.95}72%{opacity:.7}}@keyframes fiamma{0%,100%{transform:none}25%{transform:rotate(-3deg) scaleY(1.05)}60%{transform:rotate(3.500deg) scaleY(.94)}80%{transform:rotate(-1deg)}}}
+.proie{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-top:1px solid var(--riga);padding:8px 0}.proie p{margin:0}
+.largo nav button{font-size:clamp(12.5px,3.5vw,15px)}
 .lista-inv{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .pup{transition:transform .13s ease-out;transform:translateX(calc(var(--gx,0px)*var(--v,1)))}
 .palp{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform .07s ease-in}.chiusi .palp{transform:scaleY(1)}
@@ -243,7 +283,7 @@ function errore(e) {
 const LAMPADE = `<div class="lampade"><div class="luci" aria-hidden="true"><u style="--x:0.155;--y:0.000;--d:0.00s"></u><u style="--x:0.204;--y:0.000;--d:0.35s"></u><u style="--x:0.254;--y:0.000;--d:0.70s"></u><u style="--x:0.303;--y:0.000;--d:1.05s"></u><u class="g" style="--x:0.352;--y:0.000;--d:0s"></u><u style="--x:0.401;--y:0.000;--d:0.35s"></u><u style="--x:0.451;--y:0.000;--d:0.70s"></u><u style="--x:0.500;--y:0.000;--d:1.05s"></u><u style="--x:0.549;--y:0.000;--d:0.00s"></u><u style="--x:0.599;--y:0.000;--d:0.35s"></u><u style="--x:0.648;--y:0.000;--d:0.70s"></u><u style="--x:0.697;--y:0.000;--d:1.05s"></u><u style="--x:0.746;--y:0.000;--d:0.00s"></u><u style="--x:0.796;--y:0.000;--d:0.35s"></u><u style="--x:0.845;--y:0.000;--d:0.70s"></u><u style="--x:1.000;--y:0.140;--d:1.05s"></u><u style="--x:1.000;--y:0.212;--d:0.00s"></u><u style="--x:1.000;--y:0.284;--d:0.35s"></u><u style="--x:1.000;--y:0.356;--d:0.70s"></u><u style="--x:1.000;--y:0.428;--d:1.05s"></u><u style="--x:1.000;--y:0.500;--d:0.00s"></u><u class="g" style="--x:1.000;--y:0.572;--d:1.3s"></u><u style="--x:1.000;--y:0.644;--d:0.70s"></u><u style="--x:1.000;--y:0.716;--d:1.05s"></u><u style="--x:1.000;--y:0.788;--d:0.00s"></u><u style="--x:1.000;--y:0.860;--d:0.35s"></u><u style="--x:0.845;--y:1.000;--d:0.70s"></u><u style="--x:0.796;--y:1.000;--d:1.05s"></u><u style="--x:0.746;--y:1.000;--d:0.00s"></u><u style="--x:0.697;--y:1.000;--d:0.35s"></u><u style="--x:0.648;--y:1.000;--d:0.70s"></u><u style="--x:0.599;--y:1.000;--d:1.05s"></u><u style="--x:0.549;--y:1.000;--d:0.00s"></u><u class="g" style="--x:0.500;--y:1.000;--d:2.6s"></u><u style="--x:0.451;--y:1.000;--d:0.70s"></u><u style="--x:0.401;--y:1.000;--d:1.05s"></u><u style="--x:0.352;--y:1.000;--d:0.00s"></u><u style="--x:0.303;--y:1.000;--d:0.35s"></u><u style="--x:0.254;--y:1.000;--d:0.70s"></u><u style="--x:0.204;--y:1.000;--d:1.05s"></u><u style="--x:0.155;--y:1.000;--d:0.00s"></u><u style="--x:0.000;--y:0.860;--d:0.35s"></u><u style="--x:0.000;--y:0.788;--d:0.70s"></u><u style="--x:0.000;--y:0.716;--d:1.05s"></u><u style="--x:0.000;--y:0.644;--d:0.00s"></u><u style="--x:0.000;--y:0.572;--d:0.35s"></u><u class="g" style="--x:0.000;--y:0.500;--d:0.7s"></u><u style="--x:0.000;--y:0.428;--d:1.05s"></u><u style="--x:0.000;--y:0.356;--d:0.00s"></u><u style="--x:0.000;--y:0.284;--d:0.35s"></u><u style="--x:0.000;--y:0.212;--d:0.70s"></u><u style="--x:0.000;--y:0.140;--d:1.05s"></u></div><div class="quadro"><h1>HOTEL<b><i>S</i><i>A</i><i>V</i><i class="rotta">O</i><i>Y</i></b></h1><p class="citta">Bibione</p><p class="anno">Capodanno 1927</p></div></div>`;
 const insegna = (sotto, dentro = '') => `<div class="notte ${performance.now() > 2000 ? "accesa" : ""}"><div class="cornice"><div class="alone"></div>${LAMPADE}</div>${sotto ? `<p class="attesa">${sotto}</p>` : ''}${dentro}</div>`;
 
-let A, F, auth, db, S = {}, tab = "serata", disiscrivi = [], letti = 0, regiaMode = location.hash === "#regia";
+let A, F, auth, db, S = {}, tab = "serata", disiscrivi = [], letti = 0, regiaMode = location.hash === "#regia", salaMode = location.hash === "#proiettore";
 const d = (...p) => F.doc(db, ...p), col = (...p) => F.collection(db, ...p);
 const ascolta = (q, f) => { const u = F.onSnapshot(q, f, errore); disiscrivi.push(u); return u; };
 // Come ascolta, ma aspetta la conferma del server prima di fidarsi dei dati scritti da questo telefono
@@ -270,6 +310,7 @@ async function avvia() {
   auth = A.getAuth(app); db = F.getFirestore(app);
   A.onAuthStateChanged(auth, u => {
     fermaTutto(); S = {};
+    if (salaMode) return u ? sala() : A.signInAnonymously(auth).catch(errore);
     if (regiaMode) return u?.email ? regia() : loginRegia();
     if (!u) return A.signInAnonymously(auth).catch(errore);
     if (u.email) return logo("via"), $("main").innerHTML = insegna("Su questo telefono è aperta la regia.", `<button data-a="vaiRegia">Vai alla regia</button><button class="sec" data-a="esci">Esci e gioca</button>`);
@@ -648,6 +689,48 @@ const dettagli = a => `<p><b>Movente:</b> ${esc(a.movente)}</p><p><b>Metodo:</b>
 const cartaIndizio = c => `<article class="carta"><span class="tipo">${esc(c.tipo)}</span><h3>${esc(c.titolo)}</h3>${par(c.testo)}</article>`;
 const mostraAccusa = a => `<h3>${esc(nomeRuolo(a.chi))}</h3>${dettagli(a)}`;
 
+/* ---------- PROIETTORE ---------- */
+function ospitiVisti() {
+  return [...(S.pub?.ruoli || []), ...(S.pub?.detective || []), {id: "valmarin", nome: "Commendator Ettore Valmarin", mestiere: "Proprietario del Savoy", pubblico: "Generoso e temuto. Non si separa mai dalla sua fiaschetta d'argento."}].sort((a, b) => a.nome.localeCompare(b.nome));
+}
+function sala() {
+  logo("via"); document.body.classList.add("sala"); $("testata").hidden = $("nav").hidden = true; schermo = ""; let k = 0;
+  if (!$("intero")) { document.body.insertAdjacentHTML("beforeend", '<button id="intero" data-a="intero">Schermo intero</button>'); let t; const sveglia = () => { document.body.classList.remove("fermo"); clearTimeout(t); t = setTimeout(() => document.body.classList.add("fermo"), 3500); }; addEventListener("mousemove", sveglia); sveglia();
+    document.addEventListener("fullscreenchange", () => $("intero").hidden = !!document.fullscreenElement);
+    document.addEventListener("visibilitychange", () => document.fullscreenElement && !document.hidden && navigator.wakeLock?.request("screen").catch(() => {})); }
+  ascolta(d("game", "profili"), s => { S.pub = s.exists() ? JSON.parse(s.data().json) : null; mostraSala(k); });
+  ascolta(d("game", "squadre"), s => { S.elenco = s.data() || {}; mostraSala(k); });
+  ascolta(d("game", "state"), s => { S.stato = s.data() || {}; mostraSala(k); });
+  ascolta(d("game", "schermo"), s => { S.schermo = s.data() || {modo: "auto"}; mostraSala(k); });
+  const g = setInterval(() => { if (S.schermo?.modo === "ospiti") mostraSala(++k); }, 11000); disiscrivi.push(() => clearInterval(g));
+}
+// Se una schermata è troppo alta per il proiettore, la rimpicciolisce quanto basta
+function adatta() { const z = $("z1"); if (!z || $("main").dataset.modo !== "pieno" || z.querySelector(".insegna2")) return; z.style.zoom = 1; const a = z.getBoundingClientRect().height, l = z.getBoundingClientRect().width; z.style.zoom = Math.min(1, innerHeight * .87 / a, innerWidth * .9 / l).toFixed(3); }
+addEventListener("resize", adatta); document.fonts?.addEventListener?.("loadingdone", adatta);
+function mostraSala(k) {
+  if (!S.pub || !S.stato || !S.schermo) { if (!schermo) { schermo = "x"; $("main").innerHTML = ""; } return; }
+  const st = S.stato, m = S.schermo, modo = (n, ids) => { const tipo = n.split(":")[0]; $("main").dataset.modo = tipo; telaio("sala" + n, ids); };
+  const quadro = id => `<div class="q">${volto(id)}</div>`, fila = l => `<div class="fila">${l.map(r => `<div class="uno">${quadro(r.id)}${esc(r.nome)}</div>`).join("")}</div>`;
+  const pieno = (n, html) => { modo("pieno:" + n, ["z1"]); put("z1", html); parlaBattuta(); tic(); if (n !== "insegna") adatta(); };
+  const scena = (id, html) => { modo("scena", ["palco", "d1"]); put("palco", volto(id)); put("d1", html); parlaBattuta(); tic(); };
+  if (m.modo === "buio") { modo("buio", ["z1"]); put("z1", '<div class="candela"><svg viewBox="0 0 100 190" aria-hidden="true"><g class="fiamma"><path d="M50 4C66 30 68 44 50 62C32 44 34 30 50 4Z" fill="#f0a52c"/><path d="M50 24C59 40 59 50 50 60C41 50 41 40 50 24Z" fill="#fff3c4"/></g><path d="M50 58V74" stroke="#2a1608" stroke-width="3"/><path d="M30 76Q50 68 70 76V190H30Z" fill="#e9dcbc"/><path d="M34 76q4 26 9 2z" fill="#fff6dc"/><path d="M58 76V190H70V76Z" fill="#b79e6a"/></svg></div>'); return parlaBattuta(); }
+  if (m.modo === "ospiti") { const l = ospitiVisti(), x = l[k % l.length], chi = S.elenco?.[x.id];
+    return scena(x.id, `<div class="ora2">Gli ospiti del Savoy</div><h1>${esc(x.nome)}</h1><p class="chi2">${esc(x.mestiere)}${chi ? `, ${DONNE.has(x.id) ? "interpretata" : "interpretato"} da ${esc(chi)}` : ""}</p>${battuta(st.fase >= 1 ? x.pubblico : x.prima || x.pubblico)}`); }
+  if (m.modo === "carta") {
+    const lungo = (m.testo || "").length > 330 ? "lungo" : "", volti = m.volti ? fila(S.pub.ruoli) : "";
+    if (m.stile === "giornale") return pieno(m.id, `<article class="foglio2 giornale"><div class="testa2">La Gazzetta di Bibione</div><div class="tipo2"><span>31 dicembre 1926</span><span>${esc(m.tipo)}</span></div><h1>${esc(m.titolo)}</h1>${par(m.testo)}${volti}</article>`);
+    if (m.stile === "foglio") return pieno(m.id, `<article class="foglio2 ${lungo}"><div class="tipo2">${esc(m.tipo)}</div><h1>${esc(m.titolo)}</h1>${par(m.testo)}</article>`);
+    if (m.stile === "lettera") { const [cima, ...r] = m.testo.split("\n\n"); return pieno(m.id, `<div class="ora2">${esc(cima)}</div><div class="strappata" style="margin-top:3vh">${r.join("\n").split("\n").map(x => `<p class="pezzo">${esc(x)}</p>`).join("")}</div>`); }
+    if (m.stile === "ore") return pieno(m.id, `<div class="ora2">${esc(m.tipo)}</div><h1>${esc(m.titolo)}</h1><div class="ore2">${m.testo.split("\n").map(x => { const [a, b] = x.split("|"); return `<b>${esc(a)}</b><span>${esc(b)}</span>`; }).join("")}</div>`);
+    return pieno(m.id + m.titolo, `<div class="avviso2"><div class="ora2">${esc(m.tipo)}</div><h1 ${m.titolo.length > 70 ? 'style="font-size:2.2em"' : ""}>${esc(m.titolo)}</h1>${m.testo ? par(m.testo) : ""}${volti}</div>`);
+  }
+  if (m.modo === "insegna" || !(st.fase >= 1)) { pieno("insegna", `<div class="insegna2 accesa"><div class="cornice"><div class="alone"></div>${LAMPADE}</div></div>`); const L = document.querySelector(".insegna2 .lampade"); if (L) { L.style.setProperty("--z", 1); L.style.setProperty("--z", Math.min(innerWidth * .8 / 430, innerHeight * .76 / L.offsetHeight).toFixed(2)); } return; }
+  if (st.classifica) return pieno("classifica", `<div class="ora2" style="text-align:center">Le squadre</div><h1 style="text-align:center">La classifica</h1><ol class="gara">${JSON.parse(st.classifica).map(c => `<li><span>${esc(c.nome)}</span><b>${c.punti}/10</b></li>`).join("")}</ol>`);
+  if (st.turno) { const q = S.pub.squadre.map(s => [s, tocca(s.id, st.turno)]), fuori = S.pub.ruoli.filter(r => !q.some(x => x[1] === r.id));
+    return pieno("turni", `<div class="turno2"><div><div class="ora2">Interrogatori</div><h1 style="margin:0">Turno ${st.turno} di ${S.pub.giro.length}</h1></div><div class="timer" id="timer" role="timer"></div></div><div class="duelli">${q.map(([s, r]) => `<div><span>${esc(s.nome)} interroga</span>${quadro(r)}<b>${esc(nomeRuolo(r))}</b></div>`).join("")}</div><p class="riposo">Riposano: ${esc(fuori.map(r => r.nome).join(", "))}</p>`); }
+  scena(st.volto || "commissario", `<div class="ora2">${esc(st.ora)}</div><h1>${esc(st.titolo)}</h1>${battuta(st.caccia && st.fine ? "Ogni squadra cerca solo i propri cartoncini. Gli indovinelli sono sul telefono." : st.giocatori)}<div class="timer" id="timer" role="timer"></div>`);
+}
+
 /* ---------- REGIA ---------- */
 function loginRegia() {
   logo("via"); schermo = "login"; $("main").style.padding = 0; $("testata").hidden = $("nav").hidden = true;
@@ -661,6 +744,7 @@ function regia() {
     if (S.storia && !S.caccie) S.caccie = S.storia.squadre.map(q => ascolta(col("teams", q.id, "trovati"), x => { S.trovati[q.id] = tuttiIDati(x); mostraRegia(); }));
     mostraRegia(); });
   ascolta(d("game", "state"), s => { S.stato = s.data(); mostraRegia(); });
+  ascolta(d("game", "schermo"), s => { S.schermo = s.data(); mostraRegia(); });
   ascolta(col("invitati"), s => { S.giocatori = tuttiIDati(s).sort((a, b) => a.nome.localeCompare(b.nome)); mostraRegia(); });
   ascolta(col("clues"), s => { S.indizi = tuttiIDati(s).sort((a, b) => a.n - b.n); mostraRegia(); });
   ascolta(col("accuse"), s => { S.accuse = tuttiIDati(s); mostraRegia(); });
@@ -674,7 +758,7 @@ function mostraRegia() {
   testata();
   if (!S.storia) { $("nav").hidden = true; telaio("carica", ["c1"]); return put("c1", `<h2>Carica la storia</h2><p>Scegli il file storia.json. Va fatto una volta sola.</p><input type="file" id="file" accept=".json,application/json" aria-label="File storia.json">`); }
   const lib = S.giocatori.filter(g => !g.role && !g.team).length;
-  schede([["scaletta", "Scaletta"], ["giocatori", "Giocatori", lib], ["indizi", "Indizi"], ["accuse", "Accuse", S.accuse.length], ["strumenti", "Strumenti"]]);
+  schede([["scaletta", "Scaletta"], ["giocatori", "Giocatori", lib], ["indizi", "Indizi"], ["accuse", "Accuse", S.accuse.length], ["schermo", "Schermo"], ["strumenti", "Strumenti"]]);
   const st = S.stato || {}, f = S.storia.fasi;
   ({
     scaletta() {
@@ -693,6 +777,14 @@ function mostraRegia() {
       put("g2", `<h2>Riepilogo</h2>` + gruppi.map(([n, l]) => `<div class="persona"><h3>${esc(n)}</h3>${l.map(x => `<p class="${pres[x.id] ? "" : "dim"}">${esc(x.nome)}${x.colpevole ? " (colpevole)" : ""}: <b>${esc(pres[x.id] || "nessuno")}</b>${(g => !g ? "" : g.capo ? " (caposquadra)" : ` <button class="sec capo" data-a="capo" data-id="${esc(g.id)}">Fai caposquadra</button>`)(x.sq && S.giocatori.find(g => g.pers === x.id))}</p>`).join("")}</div>`).join(""));
     },
     indizi() { telaio("R3", ["k1"]); put("k1", `<h2>Indizi</h2><p class="dim">Quelli della caccia si aprono con i codici, poi per tutti alla fase successiva. Da qui puoi anticiparne uno.</p>` + S.indizi.map(c => `<details><summary>${c.n}. ${esc(c.titolo)}${c.open ? " (visibile)" : ""}</summary><div>${cartaIndizio(c)}${c.nascondiglio ? `<p><b>Dove nasconderlo:</b> ${esc(c.nascondiglio)}</p><p>${S.storia.codici.filter(k => k.id === c.id).map(k => `${esc(nomeSquadra(k.sq))}: <b>${esc(k.codice)}</b>${S.trovati[k.sq]?.some(y => y.id === c.id) ? " (trovato)" : ""}`).join("<br>")}</p>` : ""}<button class="sec" data-a="indizio" data-id="${c.id}">${c.open ? "Nascondi" : "Mostra a tutti"}</button></div></details>`).join("")); },
+    schermo() {
+      telaio("R6", ["s1", "s2", "s3", "s4"]); const m = S.schermo || {modo: "auto"}, fase = st.fase || 0;
+      const riga = (k, n, sotto, ok = true) => `<div class="proie"><p><b>${esc(n)}</b>${sotto ? `<br><span class="dim piccolo">${esc(sotto)}</span>` : ""}</p>${(m.id || m.modo) === k ? "<b>In onda</b>" : `<button class="sec" data-a="proietta" data-k="${esc(k)}" ${ok ? "" : "disabled"}>Proietta</button>`}</div>`;
+      put("s1", `<h2>Proiettore</h2><p>Sul computer collegato al proiettore apri questo indirizzo:</p><p><b>${esc(location.origin + location.pathname)}#proiettore</b></p>` + riga("auto", "Segue la scaletta", "Fase in corso, conto alla rovescia, chi interroga chi, classifica. Torna da solo a ogni cambio di fase o di turno.") + riga("insegna", "Insegna luminosa") + riga("ospiti", "Galleria degli ospiti", "I ritratti si alternano, con il nome di chi li interpreta.") + riga("buio", "Salta la luce", "Le luci tremano e resta una candela."));
+      put("s2", `<h2>Indizi generali</h2>` + ((S.storia.proiezioni || []).map(x => riga(x.id, x.titolo, x.fase > fase ? `Disponibile dalla fase «${f[x.fase].titolo}»` : x.tipo, x.fase <= fase)).join("") || "<p>Ricarica storia.json per averli.</p>"));
+      const ap = S.indizi.filter(c => c.open); put("s3", `<h2>Indizi già aperti a tutti</h2>` + (ap.length ? ap.map(c => riga(c.id, `${c.n}. ${c.titolo}`, c.tipo)).join("") : "<p>Ancora nessuno. Compaiono qui quando la caccia finisce, così non rovini la ricerca alle squadre.</p>"));
+      put("s4", `<h2>Un avviso tuo</h2><form data-f="avviso"><label for="avv">Testo da proiettare</label><textarea id="avv" maxlength="220" required></textarea><p style="margin-top:10px"><button>Proietta l'avviso</button></p></form>`);
+    },
     accuse() {
       telaio("R4", ["e1", "e2", "e3"]);
       put("e1", `<h2>Accuse</h2>` + (S.accuse.length ? ordinate().map(a => `<div class="persona"><div class="riga" style="justify-content:space-between"><h3>${esc(nomeSquadra(a.id))}</h3><b>${punti(a)}/10</b></div><p class="dim">Consegnata da ${esc(a.autore)} alle ${new Date(ms(a.ora)).toLocaleTimeString("it-IT")}</p>${mostraAccusa(a)}
@@ -734,7 +826,7 @@ async function caricaStoria(file) {
     S.giocatori.filter(g => !lista.some(x => x.id === g.id)).forEach(g => b.delete(d("invitati", g.id)));
     lista.forEach(({id, ...g}) => b.set(d("invitati", id), g)); scriviSquadre(b, lista);
   }
-  b.set(d("game", "state"), datiFase(0)); await b.commit();
+  b.set(d("game", "state"), datiFase(0)); b.set(d("game", "schermo"), {modo: "auto"}); await b.commit();
 }
 function scriviSquadre(b, lista) { // chi interpreta ciascun personaggio
   const e = {...S.storia.organizzatori}; lista.forEach(g => { const k = g.role || g.pers; if (k) e[k] = g.nome; });
@@ -761,7 +853,7 @@ async function azzera(tutto) {
   const b = F.writeBatch(db);
   await pulisci(b); S.indizi.forEach(c => b.update(d("clues", c.id), {open: false}));
   if (tutto) { S.giocatori.forEach(g => { b.delete(d("invitati", g.id)); }); scriviSquadre(b, []); }
-  b.set(d("game", "state"), {...datiFase(0), classifica: ""}); await b.commit(); tab = "scaletta"; mostraRegia();
+  b.set(d("game", "state"), {...datiFase(0), classifica: ""}); b.set(d("game", "schermo"), {modo: "auto"}); await b.commit(); tab = "scaletta"; mostraRegia();
 }
 /* Enigmi stampati sui cartoncini: la soluzione è la parola da scrivere nell'app */
 const ALFA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", MORSE = ".- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..".split(" ");
@@ -833,8 +925,11 @@ const moduli = {
     if ($("codice")) $("codice").value = ""; $("errore").hidden = true;
     S.pos.indizi = S.indizi.findIndex(y => y.id === c.id); if (S.pos.indizi < 0) delete S.pos.indizi; mostra();
   },
-  passo() { S.passo = (S.passo || 0) + 1; mostra(); }
+  passo() { S.passo = (S.passo || 0) + 1; mostra(); },
+  avviso: () => F.setDoc(d("game", "schermo"), {modo: "carta", id: "avviso", stile: "avviso", tipo: "Il commissario avvisa", titolo: val("avv"), testo: ""})
 };
+// Cambia il turno o il timer e riporta il proiettore sulla scena in corso
+const conSchermo = x => { const w = F.writeBatch(db); w.update(d("game", "state"), x); w.set(d("game", "schermo"), {modo: "auto"}); return w.commit(); };
 const azioni = {
   vaiRegia() { location.hash = "regia"; }, esci: () => A.signOut(auth),
   viaNota: b => F.deleteDoc(d("teams", S.io.team, "notes", b.dataset.id)),
@@ -843,9 +938,14 @@ const azioni = {
   accusato(b) { S.bozza.chi = b.dataset.v; mostra(); },
   async consegna() { const z = S.bozza; await F.setDoc(d("accuse", S.io.team), {chi: z.chi, movente: z.movente.trim(), metodo: z.metodo.trim(), prova: z.prova.trim(), autore: S.io.nome, ora: F.serverTimestamp()}); },
   votato: () => F.setDoc(d("votes", S.uid), {chi: S.pos.voto}),
-  async fase(b) { const i = +b.dataset.i, w = F.writeBatch(db); w.set(d("game", "state"), datiFase(i)); S.indizi.forEach(c => w.update(d("clues", c.id), {open: c.fase < i || (c.fase === i && !(S.storia.fasi[i].caccia && c.nascondiglio))})); await w.commit(); scrollTo(0, 0); },
-  turno: b => { const t = +b.dataset.t; return F.updateDoc(d("game", "state"), {turno: t, fine: t ? Date.now() + S.storia.minuti * 60000 : 0}); },
-  timer: b => F.updateDoc(d("game", "state"), {turno: 0, fine: +b.dataset.m ? Date.now() + b.dataset.m * 60000 : 0}),
+  async fase(b) { const i = +b.dataset.i, w = F.writeBatch(db); w.set(d("game", "state"), datiFase(i)); w.set(d("game", "schermo"), {modo: "auto"}); S.indizi.forEach(c => w.update(d("clues", c.id), {open: c.fase < i || (c.fase === i && !(S.storia.fasi[i].caccia && c.nascondiglio))})); await w.commit(); scrollTo(0, 0); },
+  turno: b => { const t = +b.dataset.t; return conSchermo({turno: t, fine: t ? Date.now() + S.storia.minuti * 60000 : 0}); },
+  timer: b => conSchermo({turno: 0, fine: +b.dataset.m ? Date.now() + b.dataset.m * 60000 : 0}),
+  proietta(b) {
+    const k = b.dataset.k, x = S.storia.proiezioni?.find(y => y.id === k), c = S.indizi.find(y => y.id === k && y.open);
+    return F.setDoc(d("game", "schermo"), x ? {modo: "carta", id: k, stile: x.stile, tipo: x.tipo, titolo: x.titolo, testo: x.testo, volti: !!x.volti} : c ? {modo: "carta", id: k, stile: c.tipo === "Lettera strappata" ? "lettera" : "foglio", tipo: c.tipo, titolo: c.titolo, testo: c.testo} : {modo: k});
+  },
+  intero() { document.documentElement.requestFullscreen?.(); navigator.wakeLock?.request("screen").catch(() => {}); },
   stampaCarte,
   indizio: b => F.updateDoc(d("clues", b.dataset.id), {open: !S.indizi.find(c => c.id === b.dataset.id).open}),
   liberaTutti() {
