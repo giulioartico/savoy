@@ -153,6 +153,23 @@ input:not([type=file]),select,textarea{border-radius:0;background:#0b0b0d;border
 .lampade .anno{margin-top:12px}#logo .anno{max-height:44px;overflow:hidden;transition:max-height 1s,margin 1s,opacity .5s}#logo.alto .anno{max-height:0;margin:0;opacity:0}.prima .tralcio{top:calc(66svh - 236px)}
 @media (prefers-reduced-motion:no-preference){.prima .dlg,.prima .tralcio{animation:sale 1.1s ease-out}.prima #palco::before{animation:sale 1.4s ease-out}@keyframes sale{from{opacity:0}}}
 @media (prefers-reduced-motion:reduce){#logo{transition:none}}
+/* pagina con lo slider: sta tutta in una schermata, il ritratto prende lo spazio che resta */
+.gioco main:has(.giostra){--su:60px;height:100vh;height:100svh;display:flex;flex-direction:column}
+.gioco:has(#logo.alto) main:has(.giostra){--su:96px}
+.gioco:has(.giostra) #logo.alto{transform:translate(-50%,calc(6px + env(safe-area-inset-top))) scale(.34)}
+main:has(.giostra) .tralcio{display:none}
+main:has(.giostra) #palco{position:relative;flex:1 1 0;height:auto;min-height:100px}
+main:has(.giostra) #palco .volto svg{bottom:auto;top:var(--su);height:calc((100% - var(--su))*1.12)}
+main:has(.giostra) .dlg{flex:none;min-height:0;margin:-32px 12px 6px;padding:26px 20px 14px}
+main:has(.giostra) .giostra{margin-bottom:8px;padding-top:36px}
+main:has(.giostra) #chi{min-height:124px}main:has(.giostra) #chi .sotto{margin-bottom:4px}main:has(.giostra) #chi .battuta{font-size:18px;line-height:1.36;margin:0}
+main:has(.giostra) .dlg form{margin-top:8px}main:has(.giostra) .dlg label{margin:6px 0 4px}main:has(.giostra) #d2>.sotto{margin:6px 0 0!important}
+main:has(.giostra) #d3{max-height:56px;overflow-y:auto}main:has(.giostra) #d3:not(:empty){margin-top:8px}
+main:has(.giostra) #d3 .nota{padding:5px 0;font-size:16px;line-height:1.3;align-items:center}main:has(.giostra) #d3 .nota button{padding:6px 10px;flex:none}
+main:has(.giostra) .dlg:has(form){padding-bottom:10px}main:has(.giostra) .dlg:has(form) #chi{min-height:98px}main:has(.giostra) .dlg:has(form) form{padding-top:8px}
+main:has(.giostra) .dlg form label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:374px){main:has(.giostra) .targa{font-size:18px}}
+@media (max-height:620px){.gioco:has(.giostra) .testata .ora{display:none}.gioco:has(.giostra) #logo.alto{opacity:0;visibility:hidden}.gioco:has(#logo.alto) main:has(.giostra){--su:14px}main:has(.giostra) .giostra button{height:66px;width:54px}main:has(.giostra) .giostra{padding-top:30px}main:has(.giostra) #chi .battuta{font-size:17px}main:has(.giostra):has(.dlg form) #palco .volto{visibility:hidden}main:has(.giostra) .dlg:has(form) #chi{min-height:92px}}
 .lista-inv{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .pup{transition:transform .13s ease-out;transform:translateX(calc(var(--gx,0px)*var(--v,1)))}
 .palp{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform .07s ease-in}.chiusi .palp{transform:scaleY(1)}
@@ -453,7 +470,7 @@ function vetrina(l, chiave, testo, extra = () => ["", ""]) {
   const P = S.pos, p = l.find(x => x.id === P[chiave]) || l[0];
   put("palco", volto(p.volto, p.file || p.volto));
   put("d1", `<div class="targa" id="targa"></div><div class="giostra" data-k="${chiave}" aria-label="Scorri i personaggi">${l.map(x => `<button data-gio="${esc(x.id)}" aria-label="${esc(x.nome)}">${volto(x.volto, x.file || x.volto)}</button>`).join("")}</div><div id="chi"></div>`);
-  const chi = S.elenco?.[p.id]; put("targa", esc(p.nome) + (chi ? `<small>${DONNE.has(p.id) ? "interpretata" : "interpretato"} da ${esc(chi)}</small>` : "")); put("chi", testo(p)); const [a, b] = extra(p); put("d2", a); put("d3", b);
+  const chi = S.elenco?.[p.id]; put("targa", esc(p.nome) + (chi ? `<small>${DONNE.has(p.id) ? "interpretata" : "interpretato"} da ${esc(chi)}</small>` : "")); put("chi", testo(p)); const [a, b] = extra(p); put("d2", a); put("d3", b); if ($("nota")) $("nota").placeholder = "I vostri sospetti";
   const g = document.querySelector(".giostra");
   if (!g.pronta) { g.pronta = true; centra(g, g.querySelector(`[data-gio="${CSS.escape(p.id)}"]`), "auto"); g.addEventListener("scroll", () => { ingrandisci(g); clearTimeout(g.t); g.t = setTimeout(() => scegli(g), 110); }, {passive: true}); }
   ingrandisci(g); parlaBattuta();
@@ -712,7 +729,7 @@ async function caricaStoria(file) {
   if (t.invitati) { // lista già abbinata: {nome: personaggio}
     const capi = new Set(), lista = Object.entries(t.invitati).map(([nome, v]) => {
       const r = t.ruoli.find(x => x.id === v), p = t.detective.find(x => x.id === v), capo = !!p && !capi.has(p.sq); if (capo) capi.add(p.sq);
-      return {id: idNome(nome), nome, role: r ? v : "", pers: p ? v : "", team: p ? p.sq : "", capo, preso: ""};
+      return {id: idNome(nome), nome, role: r ? v : "", pers: p ? v : "", team: p ? p.sq : "", capo, preso: S.giocatori.find(g => g.id === idNome(nome))?.preso || ""}; // chi è già entrato resta dentro
     });
     S.giocatori.filter(g => !lista.some(x => x.id === g.id)).forEach(g => b.delete(d("invitati", g.id)));
     lista.forEach(({id, ...g}) => b.set(d("invitati", id), g)); scriviSquadre(b, lista);
