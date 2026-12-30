@@ -232,6 +232,12 @@ main:has(.giostra) .dlg form label{position:absolute;width:1px;height:1px;overfl
 .mus .corda{animation:corda .23s infinite linear alternate}@keyframes corda{from{transform:translateX(-1px)}to{transform:translateX(1px)}}
 .notina{animation:notina 5.2s var(--t) infinite linear}@keyframes notina{0%{opacity:0;transform:translate(0,0) rotate(-12deg) scale(.6)}12%{opacity:1}70%{opacity:.8}100%{opacity:0;transform:translate(var(--dx),-34vh) rotate(18deg) scale(1.15)}}
 .palco2 i{animation:giro 1.4s infinite ease-in-out}.palco2 i:nth-child(3n+1){animation-delay:.46s}.palco2 i:nth-child(3n+2){animation-delay:.92s}}
+/* copioni top secret */
+.cartella{background:none!important;width:100%;padding:4px 0;color:#f7e3a3}.cartella svg{display:block;width:min(100%,270px);margin:0 auto 10px;filter:drop-shadow(0 8px 16px #000a)}.cartella span{font:400 21px var(--display)}
+.dossier{position:relative;background:linear-gradient(170deg,#f3e3bd,#dcc48e);color:#2a1f0c;padding:20px 17px 10px;border:1px solid #8f7142;border-radius:3px;overflow:hidden}
+.dossier .timbro{display:inline-block;color:#a3202b;border:3px solid #a3202b;border-radius:4px;font:700 14px/1 var(--testo);letter-spacing:.12em;padding:6px 8px 4px;transform:rotate(-4deg);opacity:.86;margin-bottom:10px}
+.dossier h2{color:#2a1f0c!important}.dossier .cosa{font-size:16.5px;line-height:1.38;border-left:3px solid #a3202b;padding-left:10px}
+.dossier .voce{border-top:1px solid #a88a52;padding:9px 0 10px}.dossier .voce p{margin:0;font-size:19px;line-height:1.36}.dossier .voce small{display:block;font:700 14.5px/1.3 var(--testo);color:#7a1820;margin-bottom:3px}
 .proie{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-top:1px solid var(--riga);padding:8px 0}.proie p{margin:0}
 .largo nav button{font-size:clamp(12.5px,3.5vw,15px)}
 .lista-inv{display:flex;justify-content:space-between;gap:10px;align-items:center}
@@ -404,6 +410,7 @@ const ICONE = {
   ospiti: ico('<circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/><path d="M2 20c0-9 12-9 12 0M15 14c4-1 7 1 7 6"/>'),
   serata: ico('<path d="M4 4h16c0 6-3 9-8 9S4 10 4 4zM12 13v7M8 20h8M5 7h14"/>'),
   ruolo: ico('<path d="M3 7c6-2 12-2 18 0 0 7-3 11-6 11-2 0-2-2-3-2s-1 2-3 2C6 18 3 14 3 7zM7 11h3M14 11h3"/>'),
+  copione: ico('<path d="M3 6h7l2 3h9v11H3zM7 14h10M7 17h6"/>'),
   indizi: ico('<circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/>'),
   sospetti: ico('<circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/><path d="M2 20c0-9 12-9 12 0M15 14c4-1 7 1 7 6"/>'),
   note: ico('<path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4"/>'),
@@ -645,7 +652,9 @@ function mostra() {
   const inv = !!S.io.team, sosp = !!S.io.role, n = S.indizi?.length || 0, st = S.stato || {}, P = S.pos;
   if (tab === "indizi") letti = n;
   if (!(st.fase >= 1)) return attesa();
-  schede([["serata", "Scena"], ...(sosp || S.io.pers ? [["ruolo", "Il mio ruolo"]] : []), ["indizi", "Indizi", n > letti ? n - letti : 0], ["sospetti", "Partecipanti"],
+  const scene = copioneMio().filter(x => x.fase <= st.fase); if (tab !== "copione") { delete P.cop; delete P.scena2; }
+  if (tab === "copione" && P.cop) S.copVisto = scene.length;
+  schede([["serata", "Scena"], ...(sosp || S.io.pers ? [["ruolo", "Il mio ruolo"], ["copione", "Copione", scene.length > (S.copVisto || 0) ? "!" : 0]] : []), ["indizi", "Indizi", n > letti ? n - letti : 0], ["sospetti", "Partecipanti"],
     ...(inv ? [["note", "Taccuino"], ["accusa", "Accusa"]] : []), ...(sosp ? [["voto", "Voto"]] : [])]);
   const scena = (...a) => { scenaBase(...a);
     document.querySelectorAll("[data-bozza]").forEach(e => { if (!e.value) e.value = S.bozza[e.dataset.bozza] || ""; }); };
@@ -684,6 +693,13 @@ function mostra() {
       const i = Math.min(+P.ruolo || 0, f.length - 1);
       scena(mioVolto(), r.nome, `<h2>${f[i][0]}</h2>${f[i][1]}${passi("ruolo", i, f.length)}`);
     },
+    copione() {
+      const chi = sosp ? nomeRuolo(S.io.role) : persona(S.io.pers)?.nome || "";
+      if (!scene.length) return scena(mioVolto(), chi, dice("Il tuo copione sta arrivando."));
+      if (!P.cop) return scena(mioVolto(), chi, `<button class="cartella" data-a="pos" data-k="cop" data-v="1" aria-label="Apri il copione top secret">${CARTELLA}<span>Tocca per aprire</span></button><p class="sotto" style="text-align:center">Solo per i tuoi occhi, ${esc(S.io.nome)}. Si richiude quando esci da questa pagina.</p>`);
+      const i = Math.min(P.scena2 === undefined ? scene.length - 1 : +P.scena2, scene.length - 1), tot = copioneMio().length;
+      scena(mioVolto(), chi, foglioCopione(scene[i]) + passi("scena2", i, scene.length) + (scene.length < tot ? '<p class="sotto" style="margin-top:12px">Le altre scene si aprono durante la serata.</p>' : ""), `<p style="margin:14px 0 0"><button class="sec" data-a="pos" data-k="cop" data-v="">Chiudi la cartellina</button></p>`);
+    },
     indizi() {
       if (!n) return scena(volto("commissario"), ALTRI.commissario, dice(st.caccia ? inv ? S.io.capo ? "Avete decifrato un cartoncino? Scrivi qui la parola nascosta." : "Gli indizi che trovate compariranno anche qui." : "Le squadre stanno cercando gli indizi. Tra poco si apriranno anche per voi." : "Nessun indizio, per ora. Godetevi la festa finché dura."), caccia);
       const i = Math.min(P.indizi === undefined ? n - 1 : +P.indizi, n - 1), c = S.indizi[i];
@@ -713,6 +729,11 @@ function mostra() {
     }
   })[tab]();
 }
+const CARTELLA = '<svg viewBox="0 0 300 190" aria-hidden="true"><path d="M10 30Q10 18 22 18H112L130 38H278Q290 38 290 50V176H10Z" fill="#b8924e"/><path d="M28 48H272V170H28Z" fill="#f6ecd6"/><path d="M10 62H290V176Q290 184 282 184H18Q10 184 10 176Z" fill="#dcb873" stroke="#8f7142" stroke-width="2"/><g transform="rotate(-8 150 122)"><rect x="52" y="94" width="196" height="54" rx="6" fill="none" stroke="#a3202b" stroke-width="6"/><text x="150" y="132" text-anchor="middle" font-family="Josefin Sans,Arial,sans-serif" font-weight="700" font-size="25" letter-spacing="1" fill="#a3202b">TOP SECRET</text></g></svg>';
+const foglioCopione = x => `<article class="dossier"><span class="timbro">TOP SECRET</span><h2>${esc(x.titolo)}</h2><p class="cosa">${esc(x.cosa)}</p>${x.voci.map(v => `<div class="voce">${v.d ? `<small>Se ti dicono: ${esc(v.d)}</small>` : ""}<p>«${esc(v.r)}»</p></div>`).join("")}</article>`;
+const copioneMio = () => (S.io?.role ? S.scheda?.copione : persona(S.io?.pers)?.copione) || [];
+// Se il telefono viene messo via, la cartellina si richiude
+document.addEventListener("visibilitychange", () => { if (document.hidden && S.pos?.cop) { delete S.pos.cop; mostra(); } });
 const dettagli = a => `<p><b>Movente:</b> ${esc(a.movente)}</p><p><b>Metodo:</b> ${esc(a.metodo)}</p><p><b>Prova:</b> ${esc(a.prova)}</p>`;
 const cartaIndizio = c => `<article class="carta"><span class="tipo">${esc(c.tipo)}</span><h3>${esc(c.titolo)}</h3>${par(c.testo)}</article>`;
 const mostraAccusa = a => `<h3>${esc(nomeRuolo(a.chi))}</h3>${dettagli(a)}`;
@@ -851,7 +872,9 @@ function mostraRegia() {
       const col3 = S.storia.ruoli.filter(r => S.accuse.filter(a => a.chi === r.id).length <= (r.soglia || 0));
       put("e3", S.accuse.length === S.storia.squadre.length ? `<h2>Sospettati vincitori</h2><p>${col3.map(r => esc(r.nome)).join(", ") || "Nessuno"}</p>` : "");
     },
-    strumenti() { telaio("R5", ["t1"]); put("t1", `<h2>Strumenti</h2><p>I cartoncini con gli enigmi, Manuale dei cifrari, lettera da strappare e legenda con le soluzioni.</p><p><button data-a="stampaCarte">Stampa i cartoncini</button></p><p>Copia di riserva: schede, indizi e soluzione da stampare.</p><p><button data-a="stampa">Stampa la copia di riserva</button></p><h2 style="margin-top:30px">Dopo la prova generale</h2><p>Azzera fasi, accuse, voti e taccuini. I giocatori e i ruoli restano.</p><p><button class="sec" data-a="azzera">Azzera la partita</button></p><p>Cancella anche la lista degli invitati e i personaggi assegnati.</p><p><button class="sec" data-a="azzeraTutto">Azzera anche la lista</button></p><h2 style="margin-top:30px">Storia</h2><p>Per sostituirla, carica un nuovo file storia.json.</p><input type="file" id="file" accept=".json,application/json" aria-label="File storia.json"><p style="margin-top:30px"><button class="sec" data-a="esci">Esci dalla regia</button></p>`); }
+    strumenti() { telaio("R5", ["t0", "t1"]);
+      const cop = [["commissario", "Il commissario (tu)", S.storia.copioniRegia?.commissario], ["valmarin", "Valmarin e il notaio (Alessio)", S.storia.copioniRegia?.valmarin], ...[...S.storia.ruoli, ...S.storia.detective].map(x => [x.id, x.nome + (S.giocatori.find(g => (g.role || g.pers) === x.id) ? ", " + S.giocatori.find(g => (g.role || g.pers) === x.id).nome : ""), x.copione])].filter(x => x[2]);
+      put("t0", `<h2>Copioni top secret</h2>` + (cop.length ? `<p class="dim">Ogni ospite vede solo il suo, nella scheda Copione, una scena alla volta.</p>` + cop.map(x => `<details><summary>${esc(x[1])}</summary><div>${x[2].map(y => foglioCopione(y)).join('<div style="height:12px"></div>')}</div></details>`).join("") : "<p>Ricarica storia.json per averli.</p>")); put("t1", `<h2>Strumenti</h2><p>I cartoncini con gli enigmi, Manuale dei cifrari, lettera da strappare e legenda con le soluzioni.</p><p><button data-a="stampaCarte">Stampa i cartoncini</button></p><p>Copia di riserva: schede, indizi e soluzione da stampare.</p><p><button data-a="stampa">Stampa la copia di riserva</button></p><h2 style="margin-top:30px">Dopo la prova generale</h2><p>Azzera fasi, accuse, voti e taccuini. I giocatori e i ruoli restano.</p><p><button class="sec" data-a="azzera">Azzera la partita</button></p><p>Cancella anche la lista degli invitati e i personaggi assegnati.</p><p><button class="sec" data-a="azzeraTutto">Azzera anche la lista</button></p><h2 style="margin-top:30px">Storia</h2><p>Per sostituirla, carica un nuovo file storia.json.</p><input type="file" id="file" accept=".json,application/json" aria-label="File storia.json"><p style="margin-top:30px"><button class="sec" data-a="esci">Esci dalla regia</button></p>`); }
   })[tab]();
 }
 function datiFase(i, storia = S.storia) {
