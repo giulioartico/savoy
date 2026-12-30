@@ -211,6 +211,15 @@ main:has(.giostra) .dlg form label{position:absolute;width:1px;height:1px;overfl
 .sala .pezzo{animation:pezzo 1.5s both cubic-bezier(.2,.8,.3,1)}.sala .pezzo:nth-of-type(2){animation-delay:.9s}.sala .pezzo:nth-of-type(3){animation-delay:1.8s}@keyframes pezzo{from{opacity:0;transform:translate(-30vw,-40vh) rotate(-38deg)}}
 .sala main[data-modo=buio]{animation:spegni 2.2s both steps(1)}@keyframes spegni{0%,18%,30%,52%{background:none}12%,24%,46%,58%,100%{background:#030303}}
 .candela{animation:accesa2 1.4s 2.4s both}@keyframes accesa2{from{opacity:0}}.candela::before{animation:trema 2.3s infinite ease-in-out}.fiamma{transform-origin:50px 60px;animation:fiamma 1.7s infinite ease-in-out}@keyframes trema{0%,100%{opacity:1}30%{opacity:.78}55%{opacity:.95}72%{opacity:.7}}@keyframes fiamma{0%,100%{transform:none}25%{transform:rotate(-3deg) scaleY(1.05)}60%{transform:rotate(3.500deg) scaleY(.94)}80%{transform:rotate(-1deg)}}}
+/* ingresso annunciato */
+.sala main[data-modo=ingresso]{grid-template:1fr/25fr 33fr 42fr;align-items:center}
+.sala main[data-modo=ingresso] #palco{align-self:end;height:62vh}.sala main[data-modo=ingresso] #palco::before{display:none}.sala main[data-modo=ingresso] #palco .volto svg{height:60vh}
+.sala #arco .q{position:relative;height:78vh;width:100%;overflow:hidden;background:repeating-conic-gradient(from -90deg at 50% 100%,#1b5347 0 7deg,#123f36 7deg 14deg);border-radius:17vw 17vw 10px 10px;box-shadow:inset 0 0 0 5px #d3a545,0 0 5vw #e79a1f44}
+.sala #arco .volto svg{height:74vh}
+.sala main[data-modo=ingresso] #d1{padding:4vh 4vw 6vh 3vw;max-width:none}.sala main[data-modo=ingresso] .battuta{color:var(--corallo);font-size:1.1em}
+.sala .svela h1{font-size:2.35em;line-height:1.08;text-wrap:balance;margin:.35em 0 .25em}.sala .svela p{margin:0 0 .5em}.sala .chi3{font-size:1.25em}.sala .chi3 b{color:#f7e3a3}.sala .dice2{font-style:italic;font-size:1.05em;margin-top:1em!important}
+.sala #coda{position:absolute;right:4vw;bottom:5vh;color:var(--fumo);font-size:.8em;text-align:right;max-width:40vw}
+@media (prefers-reduced-motion:no-preference){.sala .svela{animation:svela .9s 2.6s both ease-out}@keyframes svela{from{opacity:0;transform:translateY(3vh)}}.sala #arco .q{animation:svela 1s 2.2s both ease-out}}
 /* orchestra */
 .band{--m:min(21.5vw,41vh);position:absolute;left:0;right:0;bottom:4.2vh;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
 .mus{position:relative;width:var(--m);margin:0 calc(var(--m)*-.09);z-index:2}.mus svg{display:block;width:100%;overflow:visible}
@@ -325,7 +334,7 @@ function errore(e) {
 const LAMPADE = `<div class="lampade"><div class="luci" aria-hidden="true"><u style="--x:0.155;--y:0.000;--d:0.00s"></u><u style="--x:0.204;--y:0.000;--d:0.35s"></u><u style="--x:0.254;--y:0.000;--d:0.70s"></u><u style="--x:0.303;--y:0.000;--d:1.05s"></u><u class="g" style="--x:0.352;--y:0.000;--d:0s"></u><u style="--x:0.401;--y:0.000;--d:0.35s"></u><u style="--x:0.451;--y:0.000;--d:0.70s"></u><u style="--x:0.500;--y:0.000;--d:1.05s"></u><u style="--x:0.549;--y:0.000;--d:0.00s"></u><u style="--x:0.599;--y:0.000;--d:0.35s"></u><u style="--x:0.648;--y:0.000;--d:0.70s"></u><u style="--x:0.697;--y:0.000;--d:1.05s"></u><u style="--x:0.746;--y:0.000;--d:0.00s"></u><u style="--x:0.796;--y:0.000;--d:0.35s"></u><u style="--x:0.845;--y:0.000;--d:0.70s"></u><u style="--x:1.000;--y:0.140;--d:1.05s"></u><u style="--x:1.000;--y:0.212;--d:0.00s"></u><u style="--x:1.000;--y:0.284;--d:0.35s"></u><u style="--x:1.000;--y:0.356;--d:0.70s"></u><u style="--x:1.000;--y:0.428;--d:1.05s"></u><u style="--x:1.000;--y:0.500;--d:0.00s"></u><u class="g" style="--x:1.000;--y:0.572;--d:1.3s"></u><u style="--x:1.000;--y:0.644;--d:0.70s"></u><u style="--x:1.000;--y:0.716;--d:1.05s"></u><u style="--x:1.000;--y:0.788;--d:0.00s"></u><u style="--x:1.000;--y:0.860;--d:0.35s"></u><u style="--x:0.845;--y:1.000;--d:0.70s"></u><u style="--x:0.796;--y:1.000;--d:1.05s"></u><u style="--x:0.746;--y:1.000;--d:0.00s"></u><u style="--x:0.697;--y:1.000;--d:0.35s"></u><u style="--x:0.648;--y:1.000;--d:0.70s"></u><u style="--x:0.599;--y:1.000;--d:1.05s"></u><u style="--x:0.549;--y:1.000;--d:0.00s"></u><u class="g" style="--x:0.500;--y:1.000;--d:2.6s"></u><u style="--x:0.451;--y:1.000;--d:0.70s"></u><u style="--x:0.401;--y:1.000;--d:1.05s"></u><u style="--x:0.352;--y:1.000;--d:0.00s"></u><u style="--x:0.303;--y:1.000;--d:0.35s"></u><u style="--x:0.254;--y:1.000;--d:0.70s"></u><u style="--x:0.204;--y:1.000;--d:1.05s"></u><u style="--x:0.155;--y:1.000;--d:0.00s"></u><u style="--x:0.000;--y:0.860;--d:0.35s"></u><u style="--x:0.000;--y:0.788;--d:0.70s"></u><u style="--x:0.000;--y:0.716;--d:1.05s"></u><u style="--x:0.000;--y:0.644;--d:0.00s"></u><u style="--x:0.000;--y:0.572;--d:0.35s"></u><u class="g" style="--x:0.000;--y:0.500;--d:0.7s"></u><u style="--x:0.000;--y:0.428;--d:1.05s"></u><u style="--x:0.000;--y:0.356;--d:0.00s"></u><u style="--x:0.000;--y:0.284;--d:0.35s"></u><u style="--x:0.000;--y:0.212;--d:0.70s"></u><u style="--x:0.000;--y:0.140;--d:1.05s"></u></div><div class="quadro"><h1>HOTEL<b><i>S</i><i>A</i><i>V</i><i class="rotta">O</i><i>Y</i></b></h1><p class="citta">Bibione</p><p class="anno">Capodanno 1927</p></div></div>`;
 const insegna = (sotto, dentro = '') => `<div class="notte ${performance.now() > 2000 ? "accesa" : ""}"><div class="cornice"><div class="alone"></div>${LAMPADE}</div>${sotto ? `<p class="attesa">${sotto}</p>` : ''}${dentro}</div>`;
 
-let A, F, auth, db, S = {}, tab = "serata", disiscrivi = [], letti = 0, regiaMode = location.hash === "#regia", salaMode = location.hash === "#proiettore";
+let A, F, auth, db, S = {}, tab = "serata", disiscrivi = [], letti = 0, regiaMode = location.hash === "#regia", salaMode = location.hash === "#proiettore", arrivoMode = !regiaMode && !salaMode && new URLSearchParams(location.search).has("arrivo");
 const d = (...p) => F.doc(db, ...p), col = (...p) => F.collection(db, ...p);
 const ascolta = (q, f) => { const u = F.onSnapshot(q, f, errore); disiscrivi.push(u); return u; };
 // Come ascolta, ma aspetta la conferma del server prima di fidarsi dei dati scritti da questo telefono
@@ -336,6 +345,10 @@ const ascoltaTenace = (q, f) => {
   const vai = () => { u = F.onSnapshot(q, f, e => { if (!vivo) return; if (e.code === "permission-denied" && n++ < 6) setTimeout(() => vivo && vai(), 700 * n); else errore(e); }); };
   vai(); const ferma = () => { vivo = false; u?.(); }; disiscrivi.push(ferma); return ferma;
 };
+// Per gli arrivi: se il database non risponde, riprova con calma senza disturbare con un errore
+const ascoltaPiano = (q, f, no) => { let vivo = true, u, t; const vai = () => { u = F.onSnapshot(q, f, () => { no?.(); if (vivo) t = setTimeout(vai, 15000); }); }; vai(); disiscrivi.push(() => { vivo = false; clearTimeout(t); u?.(); }); };
+const arriviDa = s => tuttiIDati(s).map(a => ({id: a.id, ora: a.ora?.toMillis?.() || 0})).filter(a => a.ora).sort((a, b) => a.ora - b.ora);
+const DA_SOLO = 45000, CON_FILA = 30000; // quanto resta sullo schermo un ospite annunciato
 const fermaTutto = () => { disiscrivi.forEach(u => u()); disiscrivi = []; };
 const tuttiIDati = s => s.docs.map(x => ({id: x.id, ...x.data()}));
 const chiedi = f => async (...a) => { try { return await f(...a); } catch (e) { errore(e); } };
@@ -373,6 +386,7 @@ function giocatore(uid) {
   ascolta(d("game", "squadre"), s => { S.elenco = s.data() || {}; mostra(); });
   ascolta(d("game", "aiuti"), s => { S.aiuti = s.data() || {}; mostra(); });
   ascolta(F.query(col("clues"), F.where("open", "==", true)), s => { S.aperti = tuttiIDati(s); unisci(); });
+  if (arrivoMode) { ascoltaPiano(col("arrivi"), s => { S.arrivi = arriviDa(s); S.muto = false; mostra(); }, () => { S.muto = true; mostra(); }); const g = setInterval(() => arrivoMode && mostra(), 1000); disiscrivi.push(() => clearInterval(g)); }
   // L'invito scelto da questo telefono: vale finché la regia non lo libera
   ascoltaConfermato(d("players", uid), x => { S.mio = x.exists() ? x.data().invito : ""; S.conosco = true; aggiorna(); });
   ascoltaConfermato(col("invitati"), x => { S.lista = tuttiIDati(x).sort((a, b) => a.nome.localeCompare(b.nome)); aggiorna(); });
@@ -619,7 +633,26 @@ function concierge() {
   const l = S.lista || [];
   if (!l.length) return scenaBase(volto("nino"), NINO, battuta("Buonasera, e benvenuti al Savoy! La lista degli ospiti non è ancora arrivata al mio banco. Tornate tra poco."));
   scenaBase(volto("nino"), NINO, battuta("Buonasera, e benvenuti al Savoy! Controllo subito la lista degli ospiti. A che nome, prego?"),
-    `<form data-f="entra"><label for="nome">Il tuo nome</label><select id="nome" required><option value="">Scegli dalla lista</option>${l.map(g => `<option value="${esc(g.id)}" ${g.preso ? "disabled" : ""}>${esc(g.nome)}${g.preso ? " (già arrivato)" : ""}</option>`).join("")}</select><p style="margin-top:14px"><button>Sono io</button></p></form>`);
+    `<form data-f="entra"><label for="nome">Il tuo nome</label><select id="nome" required><option value="">Scegli dalla lista</option>${l.map(g => `<option value="${esc(g.id)}" ${g.preso ? "disabled" : ""}>${esc(g.nome)}${g.preso ? " (già arrivato)" : ""}</option>`).join("")}</select>${arrivoMode ? `<p class="sotto" style="margin:10px 0 0">Il tuo nome risulta già arrivato? Hai fatto il check-in da un altro telefono o browser: chiedi a chi organizza di annunciarti.</p>` : ""}<p style="margin-top:14px"><button>Sono io</button></p></form>`);
+}
+/* Alla porta: chi inquadra il codice viene annunciato sul proiettore, uno alla volta */
+function lettaLettera() { if (S.annuncio) return true; try { return +S.pos.busta === 3 || localStorage.getItem("savoy-invito") === S.io.id + S.io.pers; } catch { return +S.pos.busta === 3; } }
+function ingresso() {
+  $("testata").hidden = $("nav").hidden = true; logo("via");
+  const via = `<p style="margin-top:16px"><button data-a="finitoArrivo">Vai al mio personaggio</button></p>`, dico = (t, extra = via) => scenaBase(volto("nino"), NINO, battuta(t) + extra);
+  if (S.annuncio === "errore" || (S.muto && !S.arrivi)) return dico("Che imbarazzo, il campanello della sala non risponde. Chieda a chi organizza di annunciarla: basta un istante.");
+  if (!S.arrivi) return dico("Un momento, avviso la sala…", "");
+  const io = S.arrivi.findIndex(a => a.id === S.io.id);
+  if (io < 0) {
+    if (!S.annuncio) { S.annuncio = "invio"; F.setDoc(d("arrivi", S.io.id), {ora: F.serverTimestamp()}).catch(e => { console.error(e); S.annuncio = "errore"; mostra(); }); }
+    return dico("Un momento, avviso la sala…", "");
+  }
+  // Stessa regola del proiettore: 45 secondi a testa, 30 se dietro c'è già qualcuno
+  const ora = Date.now(); let fine = 0, davanti = 0, inizio = 0;
+  S.arrivi.slice(0, io + 1).forEach((a, i) => { inizio = Math.max(a.ora, fine); const dopo = S.arrivi[i + 1]?.ora ?? Infinity; fine = Math.min(inizio + DA_SOLO, Math.max(inizio + CON_FILA, dopo)); if (i < io && fine > ora) davanti++; });
+  if (davanti) return dico(`La annuncio tra un momento, ${S.io.nome}. ${davanti === 1 ? "Prima di Lei c'è un altro ospite." : `Prima di Lei ci sono altri ${davanti} ospiti.`} Attenda qui, per cortesia.`, "");
+  if (ora < fine) return dico(`Tocca a Lei, ${S.io.nome}! Il Suo nome è sullo schermo: faccia pure il Suo ingresso.`);
+  dico(`La sala sa già del Suo arrivo, ${S.io.nome}. Le auguro una splendida serata.`);
 }
 /* Prima della serata: invito, personaggio, ospiti. Nessun accenno a sospettati e squadre */
 const mioPers = () => persona(S.io.pers);
@@ -655,6 +688,8 @@ function mostra() {
   document.body.classList.toggle("prima", prima); // niente lenti: non si deve capire chi indaga
   logo(prima ? "alto" : "via");
   if (!S.io) { document.body.classList.remove("gara2"); return concierge(); }
+  if (arrivoMode && S.stato?.fase >= 2) arrivoMode = false;
+  if (arrivoMode && mioPers() && (S.stato?.fase >= 1 || lettaLettera())) return ingresso();
   testata();
   const sosp = !!S.io.role, st = S.stato || {}, P = S.pos, capo = !!S.io.capo && !sosp, T = S.io.team;
   if (!(st.fase >= 1)) return attesa();
@@ -783,8 +818,24 @@ function sala() {
   ascolta(d("game", "squadre"), s => { S.elenco = s.data() || {}; mostraSala(k); });
   ascolta(d("game", "state"), s => { S.stato = s.data() || {}; mostraSala(k); });
   ascolta(d("game", "schermo"), s => { S.schermo = s.data() || {modo: "auto"}; mostraSala(k); });
+  // Gli arrivi si annunciano uno alla volta; quelli già visti non si ripetono se si ricarica la pagina
+  let visti = {}; try { visti = JSON.parse(localStorage.getItem("savoy-annunciati")) || {}; } catch {}
+  const acceso = Date.now();
+  ascolta(col("invitati"), s => { S.lista = tuttiIDati(s); passaFila(); });
+  ascoltaPiano(col("arrivi"), s => { S.arrivi = arriviDa(s); passaFila(); });
+  const passaFila = () => {
+    const c = S.annunciato, aperta = filaAperta(), ora = Date.now();
+    S.fila = (S.arrivi || []).filter(a => visti[a.id] !== a.ora && a.ora > acceso - 900000 && a.id !== c?.id && persona(S.lista?.find(g => g.id === a.id)?.pers));
+    let cambia = false;
+    if (c && (!aperta || ora - c.da >= (S.fila.length ? CON_FILA : DA_SOLO))) { visti[c.id] = c.ora; try { localStorage.setItem("savoy-annunciati", JSON.stringify(visti)); } catch {} S.annunciato = null; cambia = true; }
+    if (!S.annunciato && aperta && S.fila.length) { const a = S.fila.shift(); S.annunciato = {...a, da: ora}; cambia = true; }
+    if (cambia || S.annunciato) mostraSala(k);
+  };
+  const f = setInterval(passaFila, 500); disiscrivi.push(() => clearInterval(f));
   const g = setInterval(() => { if (S.schermo?.modo === "ospiti") mostraSala(++k); }, 11000); disiscrivi.push(() => clearInterval(g));
 }
+// Gli ospiti si annunciano solo durante gli arrivi e le presentazioni, e mai sopra una carta o il buio
+const filaAperta = () => !!(S.pub && S.stato && S.schermo) && !(S.stato.fase >= 2) && !["carta", "buio"].includes(S.schermo.modo);
 // Se una schermata è troppo alta per il proiettore, la rimpicciolisce quanto basta
 function adatta() { const z = $("z1"); if (!z || $("main").dataset.modo !== "pieno" || z.querySelector(".insegna2")) return; z.style.zoom = 1; const a = z.getBoundingClientRect().height, l = z.getBoundingClientRect().width; z.style.zoom = Math.min(1, innerHeight * .87 / a, innerWidth * .9 / l).toFixed(3); }
 function misuraInsegna() { const L = document.querySelector(".insegna2 .lampade"); if (!L) return; L.style.setProperty("--z", 1); L.style.setProperty("--z", Math.min(innerWidth * .8 / 430, innerHeight * .4 / L.offsetHeight).toFixed(2)); }
@@ -795,6 +846,14 @@ function mostraSala(k) {
   const quadro = id => `<div class="q">${volto(id)}</div>`, fila = l => `<div class="fila">${l.map(r => `<div class="uno">${quadro(r.id)}${esc(r.nome)}</div>`).join("")}</div>`;
   const pieno = (n, html) => { modo("pieno:" + n, ["z1"]); put("z1", html); parlaBattuta(); tic(); adatta(); };
   const scena = (id, html) => { modo("scena", ["palco", "d1"]); put("palco", volto(id)); put("d1", html); parlaBattuta(); tic(); };
+  if (S.annunciato && filaAperta()) {
+    const g = S.lista.find(x => x.id === S.annunciato.id), x = persona(g?.pers);
+    if (x) { modo("ingresso:" + g.id + S.annunciato.ora, ["palco", "arco", "d1", "coda"]); put("palco", volto("nino"));
+      put("arco", `<div class="q">${volto(x.id)}</div>`);
+      put("d1", `${battuta("Signore e signori, fa il suo ingresso al Savoy…")}<div class="svela"><h1>${esc(x.nome)}</h1><p class="chi2">${esc(x.mestiere)}</p><p class="chi3">${DONNE.has(x.id) ? "Interpretata" : "Interpretato"} da <b>${esc(g.nome)}</b></p><p class="dice2">«${esc(x.frase)}»</p></div>`);
+      put("coda", S.fila.length ? `Tra poco: ${S.fila.slice(0, 3).map(a => esc(persona(S.lista.find(l => l.id === a.id).pers).nome)).join(", ")}${S.fila.length > 3 ? ` e altri ${S.fila.length - 3}` : ""}` : "");
+      return parlaBattuta(); }
+  }
   if (m.modo === "buio") { modo("buio", ["z1"]); put("z1", '<div class="candela"><svg viewBox="0 0 100 190" aria-hidden="true"><g class="fiamma"><path d="M50 4C66 30 68 44 50 62C32 44 34 30 50 4Z" fill="#f0a52c"/><path d="M50 24C59 40 59 50 50 60C41 50 41 40 50 24Z" fill="#fff3c4"/></g><path d="M50 58V74" stroke="#2a1608" stroke-width="3"/><path d="M30 76Q50 68 70 76V190H30Z" fill="#e9dcbc"/><path d="M34 76q4 26 9 2z" fill="#fff6dc"/><path d="M58 76V190H70V76Z" fill="#b79e6a"/></svg></div>'); return parlaBattuta(); }
   if (m.modo === "ospiti") { const l = ospitiVisti(), x = l[k % l.length], chi = S.elenco?.[x.id];
     return scena(x.id, `<div class="ora2">Gli ospiti del Savoy</div><h1>${esc(x.nome)}</h1><p class="chi2">${esc(x.mestiere)}${chi ? `, ${DONNE.has(x.id) ? "interpretata" : "interpretato"} da ${esc(chi)}` : ""}</p>${battuta(st.fase >= 1 ? x.pubblico : x.prima || x.pubblico)}`); }
@@ -833,6 +892,7 @@ function regia() {
   ascolta(col("accuse"), s => { S.accuse = tuttiIDati(s); mostraRegia(); });
   ascolta(col("votes"), s => { S.voti = tuttiIDati(s); });
   ascolta(d("game", "aiuti"), s => { S.aiuti = s.data() || {}; mostraRegia(); });
+  ascoltaPiano(col("arrivi"), s => { S.arrivi = arriviDa(s); mostraRegia(); });
 }
 const colpevole = () => S.storia.ruoli.find(r => r.colpevole).id, giusta = (a, k) => a[k] === (k === "chi" ? colpevole() : S.storia.corrette[k]);
 const punti = a => (giusta(a, "chi") ? 4 : 0) + ["movente", "metodo", "prova"].filter(k => giusta(a, k)).length * 2;
@@ -868,9 +928,10 @@ function mostraRegia() {
         + (S.accuse.length === Z.squadre.length ? `<h2 style="margin-top:28px">Sospettati vincitori</h2><p>${Z.ruoli.filter(r => S.accuse.filter(a => a.chi === r.id).length <= (r.soglia || 0)).map(r => esc(r.nome)).join(", ") || "Nessuno"}</p>` : ""));
     },
     schermo() {
-      telaio("R6", ["s1", "s2", "s3", "s4"]); const m = S.schermo || {modo: "auto"}, fase = st.fase || 0;
+      telaio("R6", ["s1", "s5", "s2", "s3", "s4"]); const m = S.schermo || {modo: "auto"}, fase = st.fase || 0;
       const riga = (k, n, sotto, ok = true) => `<div class="proie"><p><b>${esc(n)}</b>${sotto ? `<br><span class="dim piccolo">${esc(sotto)}</span>` : ""}</p>${(m.id || m.modo) === k ? "<b>In onda</b>" : `<button class="sec" data-a="proietta" data-k="${esc(k)}" ${ok ? "" : "disabled"}>Proietta</button>`}</div>`;
       put("s1", `<h2>Proiettore</h2><p>Sul computer collegato al proiettore apri questo indirizzo:</p><p><b>${esc(location.origin + location.pathname)}#proiettore</b></p>` + riga("auto", "Segue la scaletta", "Fase in corso, conto alla rovescia, chi interroga chi, classifica. Torna da solo a ogni cambio di fase o di turno.") + riga("insegna", "Insegna con l'orchestra", "Per gli arrivi.") + riga("band", "L'orchestra in primo piano", "La band jazz in smoking suona a tutto schermo: per cena, balli e brindisi.") + riga("ospiti", "Galleria degli ospiti", "I ritratti si alternano, con il nome di chi li interpreta.") + riga("buio", "Salta la luce", "Le luci tremano e resta una candela."));
+      put("s5", `<h2>Annunci all'ingresso</h2><p class="dim">Chi inquadra il codice alla porta viene annunciato da Evaristo: 45 secondi, oppure 30 se c'è la fila. Vale fino al brindisi. Qui puoi annunciare tu chi non riesce, o ripetere un annuncio.</p>${S.arrivi ? "" : "<p><b>Non ancora attivi:</b> vanno pubblicate le nuove regole di Firestore.</p>"}` + (fase >= 2 ? "<p>Gli arrivi sono finiti.</p>" : `<details data-arrivi ${S.apriArrivi ? "open" : ""}><summary>Gli ospiti, ${(S.arrivi || []).length} annunciati</summary>${S.giocatori.filter(g => g.pers).map(g => { const a = S.arrivi?.find(a => a.id === g.id); return `<div class="proie"><p><b>${esc(g.nome)}</b><br><span class="dim piccolo">${esc(nomeRuolo(g.pers))}${a ? `, alle ${new Date(a.ora).toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"})}` : ""}</span></p><button class="sec" data-a="annuncia" data-id="${esc(g.id)}" ${S.arrivi ? "" : "disabled"}>${a ? "Ripeti" : "Annuncia"}</button></div>`; }).join("")}</details>`));
       put("s2", `<h2>Indizi generali</h2>` + ((S.storia.proiezioni || []).map(x => riga(x.id, x.titolo, x.fase > fase ? `Disponibile dalla fase «${f[x.fase].titolo}»` : x.tipo, x.fase <= fase)).join("") || "<p>Ricarica storia.json per averli.</p>"));
       const ap = S.indizi.filter(c => c.open); put("s3", `<h2>Indizi già aperti a tutti</h2>` + (ap.length ? ap.map(c => riga(c.id, `${c.n}. ${c.titolo}`, c.tipo)).join("") : "<p>Ancora nessuno. Compaiono qui quando la caccia finisce, così non rovini la ricerca alle squadre.</p>"));
       put("s4", `<h2>Un avviso tuo</h2><form data-f="avviso"><label for="avv">Testo da proiettare</label><textarea id="avv" maxlength="220" required></textarea><p style="margin-top:10px"><button>Proietta l'avviso</button></p></form>`);
@@ -889,6 +950,7 @@ function datiFase(i, storia = S.storia) {
 const idNome = nome => nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 // Cancella accuse, voti, indizi trovati e taccuini
 async function pulisci(b) {
+  (S.arrivi || []).forEach(a => b.delete(d("arrivi", a.id)));
   S.accuse.forEach(a => b.delete(d("accuse", a.id))); S.voti.forEach(v => b.delete(d("votes", v.id)));
   for (const q of S.storia.squadre) (S.trovati[q.id] || []).forEach(c => b.delete(d("teams", q.id, "trovati", c.id)));
   b.set(d("game", "aiuti"), {});
@@ -997,6 +1059,7 @@ function stampa() {
 }
 
 /* ---------- COMANDI ---------- */
+document.addEventListener("toggle", e => { if (e.target.dataset?.arrivi !== undefined) S.apriArrivi = e.target.open; }, true);
 const codiceId = t => String(t).toUpperCase().normalize("NFD").replace(/[^A-Z0-9]/g, "");
 const val = id => $(id).value.trim();
 const moduli = {
@@ -1034,6 +1097,8 @@ const azioni = {
   passo(b) { S.passo = +b.dataset.v; mostra(); },
   scelta(b) { S.bozza[b.dataset.k] = b.dataset.v; mostra(); },
   async consegna() { const z = S.bozza; await F.setDoc(d("accuse", S.io.team), {chi: z.chi, movente: z.movente, metodo: z.metodo, prova: z.prova, autore: S.io.nome, ora: F.serverTimestamp()}); scrollTo(0, 0); },
+  annuncia: b => { S.apriArrivi = true; return F.setDoc(d("arrivi", b.dataset.id), {ora: F.serverTimestamp()}); },
+  finitoArrivo() { arrivoMode = false; history.replaceState(null, "", location.pathname); tab = "ruolo"; mostra(); },
   attiva(b) { const on = !!b.dataset.on, w = F.writeBatch(db); ruoliAttivi(w, on); w.update(d("game", "state"), {attivi: on}); return w.commit(); },
   aiuta(b) {
     const {q, id} = b.dataset, Z = S.storia, c = Z.indizi.find(x => x.id === id), t = c?.enigma ? `Cercate ${c.nascondiglio.charAt(0).toLowerCase() + c.nascondiglio.slice(1)}. La parola comincia per ${Z.codici.find(k => k.id === id && k.sq === q).codice.slice(0, 2)}.` : id === "nome" ? `Comincia per ${Z.nomi[q].parola.slice(0, 2)}.` : id === "finale" ? Z.finale.aiuto : `La risposta comincia per ${Z.biglietti.find(x => "b-" + x.id === id).parola.slice(0, 2)}.`;
