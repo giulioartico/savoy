@@ -62,6 +62,7 @@ ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:7px}
 .fase.ora{background:var(--laguna2);margin:0 -12px;padding:12px;border-radius:4px;border:0}
 .fase .t{color:var(--fumo);font-size:15px;line-height:1.2}.fase .riga{justify-content:space-between}
 .tappa{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin:0 0 8px}.gioc{display:grid;grid-template-columns:1fr minmax(170px,1.2fr);gap:12px;align-items:center;border-top:1px solid var(--riga);padding:10px 0}
+.taboo{margin-top:16px;padding:12px 14px;border:1px solid #a3202b;border-radius:3px}.taboo h2{margin:0 0 4px}.taboo p{margin:0 0 6px}.taboo ul{margin:0;padding-left:20px}.taboo li{margin:3px 0}.ora{margin:0 0 12px}
 .capo{padding:7px 11px;min-height:44px;font-size:15px;margin:4px 0 4px 6px}
 .punti{display:grid;grid-template-columns:1fr 76px;gap:8px 12px;align-items:center;margin:12px 0}.punti label{margin:0;font-weight:500}
 .errore{background:#7d2612;color:#fff;padding:12px 16px;margin:0}
@@ -658,9 +659,14 @@ function mostra() {
   const sosp = !!S.io.role, st = S.stato || {}, P = S.pos, capo = !!S.io.capo && !sosp, T = S.io.team;
   if (!(st.fase >= 1)) return attesa();
   const trovato = id => (S.trovati || []).find(c => c.id === id), prove = (S.indizi || []).filter(c => /^(e\d|finale)$/.test(c.id)), n = prove.length;
+  // Da quando sono scoperti e fino alla soluzione, i sospettati giocano solo per difendersi: la loro schermata è il fascicolo
+  const difesa = sosp && st.fase >= 5 && st.fase <= 8;
+  if (difesa && tab === "serata") tab = "fascicolo";
+  if (tab === "fascicolo" && (!sosp || (S.difesa && !difesa))) tab = "serata";
+  S.difesa = difesa;
   if (tab !== "fascicolo") { delete P.cop; delete P.scena2; }
   if (tab === "serata") letti = n;
-  schede([...(sosp ? [["fascicolo", "Top secret"]] : []), ["serata", "Gioco", n > letti ? n - letti : 0], ["ruolo", "Il mio personaggio"], ["sospetti", "Gli ospiti"]]);
+  schede([...(sosp ? [["fascicolo", "Top secret"]] : []), ...(difesa ? [] : [["serata", "Gioco", n > letti ? n - letti : 0]]), ["ruolo", "Il mio personaggio"], ["sospetti", "Gli ospiti"]]);
   document.body.classList.toggle("gara2", tab === "serata" && st.fase >= 4 && st.fase <= 8);
   const scena = scenaBase, dice = battuta, comm = volto("commissario"), C = ALTRI.commissario;
   const lettere = (S.trovati || []).filter(c => c.lettere).sort((a, b) => a.n - b.n).map(c => c.lettere).join("");
@@ -668,6 +674,7 @@ function mostra() {
   const aiuto = id => { const a = S.aiuti?.[T]?.[id]; return a ? `<p class="aiuto"><b>Il commissario suggerisce:</b> ${esc(a)}</p>` : ""; };
   const modulo = (id, et, bott = "Apri") => sosp || trovato(id) ? "" : !capo ? scriveCapo() : `<form data-f="codice" data-id="${id}"><label for="codice">${et}</label><div class="riga"><input id="codice" required maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>${bott}</button></div></form>`;
   const elenco = n ? `<div class="prove"><h2>Indizi raccolti</h2>${prove.map((c, i) => `<details ${i === n - 1 && st.fase < 8 ? "open" : ""}><summary>${esc(c.titolo)}</summary>${cartaIndizio(c)}</details>`).join("")}</div>` : "";
+  const taboo = (st.taboo || []).length ? `<div class="taboo"><h2>Domande taboo</h2><p>Non si possono fare a nessun sospettato.</p><ul>${st.taboo.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
   const giro = (S.pub?.nomi || {})[T] || {}, mioSosp = (st.giro || []).find(id => persona(id)?.sq === T);
   ({
     serata() {
@@ -680,24 +687,20 @@ function mostra() {
         if (nome) return scena(volto(nome.chi), nomeRuolo(nome.chi), `<h2>Il sospettato è tra voi</h2>${dice(`È ${nomeRuolo(nome.chi)}${S.elenco?.[nome.chi] ? ", cioè " + S.elenco[nome.chi] : ""}. Per ora tenetelo per voi: tra poco vi chiederò il nome.`)}${passi("gioco", 4, 5)}`, "", elenco);
         return scena(comm, C, `<h2>Chi è il sospettato?</h2>${dice(fatti < 4 ? `${fatti === 3 ? "Vi manca ancora un indizio" : `Vi mancano ancora ${4 - fatti} indizi`}. Con tutte le lettere potrete comporre il nome.` : "Rimettete in ordine le lettere: formano il nome del sospettato. Ed è uno di voi.")}${lettere ? tessere(lettere, giro.lunghezza) : ""}${fatti === 4 ? `<p class="sotto">${esc(giro.aiuto)}</p>` + aiuto("nome") : ""}${passi("gioco", 4, 5)}`, fatti === 4 ? modulo("nome", "Il nome che avete trovato", "Ecco il nome") : "", elenco);
       }
-      if (f === 5) return sosp ? scena(mioVolto(), mioNome(), `<h2>Sei tra i sospettati</h2>${dice("Segui il commissario e apri la cartellina Top secret: lì c'è scritto che cosa hai fatto davvero.")}`)
-        : scena(comm, C, dice(st.giocatori) + (mioSosp ? `<p class="sotto" style="margin-top:14px">Il sospettato della vostra squadra è ${esc(nomeRuolo(mioSosp))}${S.elenco?.[mioSosp] ? " (" + esc(S.elenco[mioSosp]) + ")" : ""}.</p>` : ""), "", elenco);
+      if (f === 5) return scena(comm, C, dice(st.giocatori) + (mioSosp ? `<p class="sotto" style="margin-top:14px">Il sospettato della vostra squadra è ${esc(nomeRuolo(mioSosp))}${S.elenco?.[mioSosp] ? " (" + esc(S.elenco[mioSosp]) + ")" : ""}. Da adesso gioca per difendersi, non più con voi.</p>` : ""), taboo, elenco);
       if (f === 6) {
         const nT = (st.giro || []).length;
-        if (!st.turno) return scena(comm, C, dice(sosp ? "Mettiti nel tuo angolo e ripassa il fascicolo: le squadre stanno per arrivare." : st.giocatori), "", sosp ? "" : elenco);
-        if (sosp) { const q = S.pub.squadre.find(q => tocca(q.id, st.turno) === S.io.role); return scena(mioVolto(), mioNome(), `<p class="sotto">Turno ${st.turno} di ${nT}</p><h2>Ti interroga la ${esc(q?.nome || "")}</h2>${dice("Le risposte sono nel fascicolo Top secret. Alla fine consegna il tuo biglietto.")}`); }
+        if (!st.turno) return scena(comm, C, dice(st.giocatori), taboo, elenco);
         const id = tocca(T, st.turno), b = trovato("b-" + id);
-        return scena(volto(id), nomeRuolo(id), `<p class="sotto">Turno ${st.turno} di ${nT}, tocca a voi interrogare</p><ol class="domande">${(st.domande?.[id] || []).map(q => `<li>${esc(q)}</li>`).join("")}</ol>` + (b ? `<p class="sotto">Il suo biglietto è risolto: <b>${esc(b.titolo)}</b>.</p>` : aiuto("b-" + id)), modulo("b-" + id, "Risposta al suo biglietto"), elenco);
+        return scena(volto(id), nomeRuolo(id), `<p class="sotto">Turno ${st.turno} di ${nT}, tocca a voi interrogare</p><ol class="domande">${[...(st.domande?.[id]?.tutte || []), st.domande?.[id]?.[T]].filter(Boolean).map(q => `<li>${esc(q)}</li>`).join("")}</ol>` + (b ? `<p class="sotto">Il suo biglietto è risolto: <b>${esc(b.titolo)}</b>.</p>` : aiuto("b-" + id)), modulo("b-" + id, "Risposta al suo biglietto") + taboo, elenco);
       }
       if (f === 7) {
-        if (sosp) return scena(comm, C, dice("Le squadre stanno risolvendo l'ultimo indovinello. Non aiutatele, nemmeno la vostra."));
         const l = st.biglietti || [], fin = trovato("finale"), primo = l.findIndex(b => !trovato("b-" + b.id)), tot = l.length + 1, i = Math.min(P.fine === undefined ? primo < 0 ? l.length : primo : +P.fine, l.length);
         if (i < l.length) { const b = l[i], t = trovato("b-" + b.id); return scena(volto(b.id), nomeRuolo(b.id), `<h2>Il suo biglietto</h2>${dice(b.testo)}<p class="sotto">${t ? `Risolto: <b>${esc(t.titolo)}</b>` : `${b.lettere} lettere`}</p>${t ? "" : aiuto("b-" + b.id)}${passi("fine", i, tot)}`, modulo("b-" + b.id, "La vostra risposta"), elenco); }
         const r = l.map(b => trovato("b-" + b.id)?.titolo).filter(Boolean);
         return scena(comm, C, fin ? `<h2>Esatto!</h2>${dice("Ben fatto. Leggete il rapporto qui sotto, e ripensate a che cosa vi hanno risposto i quattro sospettati.")}${passi("fine", l.length, tot)}` : `<h2>L'ultima parola</h2>${dice(st.finale || "")}<p class="sotto">${r.length ? "Le vostre risposte: <b>" + r.map(esc).join(", ") + "</b>" : "Risolvete prima i quattro biglietti."}</p>${aiuto("finale")}${passi("fine", l.length, tot)}`, modulo("finale", "Nove lettere"), elenco);
       }
       if (f === 8) {
-        if (sosp) return scena(comm, C, dice("Le squadre stanno compilando la scheda del caso. Trattenete il fiato."));
         const a = S.accusa, z = S.bozza, O = st.opzioni || {};
         if (a) return scena(volto(a.chi), nomeRuolo(a.chi), `<h2>Scheda consegnata</h2>${dettagli(a)}`, "", elenco);
         if (!capo) return scena(comm, C, dice(st.giocatori) + scriveCapo(), "", elenco);
@@ -720,15 +723,19 @@ function mostra() {
     fascicolo() {
       const pag = S.scheda?.pagine || [];
       if (!pag.length) return scena(mioVolto(), mioNome(), dice("Il fascicolo sta arrivando."));
-      if (!P.cop) return scena(mioVolto(), mioNome(), `<button class="cartella" data-a="pos" data-k="cop" data-v="1" aria-label="Apri il fascicolo top secret">${CARTELLA}<span>Tocca per aprire</span></button><p class="sotto" style="text-align:center">Sei uno dei quattro sospettati. Solo per i tuoi occhi, ${esc(S.io.nome)}.</p>`);
-      const i = Math.min(+P.scena2 || 0, pag.length - 1);
-      scena(mioVolto(), mioNome(), foglioCopione(pag[i]) + passi("scena2", i, pag.length), `<p style="margin:14px 0 0"><button class="sec" data-a="pos" data-k="cop" data-v="">Chiudi la cartellina</button></p>`);
+      const f = st.fase, chi = f === 6 && st.turno ? S.pub.squadre.find(q => tocca(q.id, st.turno) === S.io.role) : null;
+      const ora = chi ? `Turno ${st.turno} di ${(st.giro || []).length}: ti interroga la <b>${esc(chi.nome)}</b>. Alla fine consegna il tuo biglietto.` : esc(f === 5 ? "Da adesso non cerchi più il colpevole: difendi te stesso. Leggi la tua storia e prepara la tua versione." : f === 6 ? "Mettiti nel tuo angolo e ripassa la tua versione: le squadre stanno per arrivare." : f === 7 ? "Le squadre risolvono l'ultimo indovinello. Resta nel personaggio e non aiutare nessuno, nemmeno la tua." : f === 8 ? "Le squadre stanno decidendo chi accusare. Hai ancora qualche minuto per sembrare innocente." : "");
+      const stato = ora ? `<p class="ora">${ora}</p>` : "";
+      if (!P.cop) return scena(mioVolto(), mioNome(), stato + `<button class="cartella" data-a="pos" data-k="cop" data-v="1" aria-label="Apri il fascicolo top secret">${CARTELLA}<span>Tocca per aprire</span></button><p class="sotto" style="text-align:center">Sei uno dei quattro sospettati. Solo per i tuoi occhi, ${esc(S.io.nome)}.</p>`);
+      if (st.turno !== S.turnoVisto) { S.turnoVisto = st.turno; delete P.scena2; } // a ogni turno si riparte dalle domande
+      const dom = pag.findIndex(x => x.domande), i = Math.min(+(P.scena2 ?? (chi && dom > 0 ? dom : 0)) || 0, pag.length - 1);
+      scena(mioVolto(), mioNome(), stato + foglioCopione(pag[i]) + passi("scena2", i, pag.length), `<p style="margin:14px 0 0"><button class="sec" data-a="pos" data-k="cop" data-v="">Chiudi la cartellina</button></p>`);
     },
     sospetti() { const l = partecipanti(); if (l.length) vetrina(l, "sospetti", p => `<p class="sotto">${esc(p.sotto)}</p>${dice(p.testo)}`); }
   })[tab]();
 }
 const CARTELLA = '<svg viewBox="0 0 300 190" aria-hidden="true"><path d="M10 30Q10 18 22 18H112L130 38H278Q290 38 290 50V176H10Z" fill="#b8924e"/><path d="M28 48H272V170H28Z" fill="#f6ecd6"/><path d="M10 62H290V176Q290 184 282 184H18Q10 184 10 176Z" fill="#dcb873" stroke="#8f7142" stroke-width="2"/><g transform="rotate(-8 150 122)"><rect x="52" y="94" width="196" height="54" rx="6" fill="none" stroke="#a3202b" stroke-width="6"/><text x="150" y="132" text-anchor="middle" font-family="Josefin Sans,Arial,sans-serif" font-weight="700" font-size="25" letter-spacing="1" fill="#a3202b">TOP SECRET</text></g></svg>';
-const foglioCopione = x => `<article class="dossier"><span class="timbro">TOP SECRET</span><h2>${esc(x.titolo)}</h2><p class="cosa">${esc(x.cosa)}</p>${x.voci.map(v => `<div class="voce">${v.d ? `<small>Se ti chiedono: ${esc(v.d)}</small>` : ""}<p>«${esc(v.r)}»</p></div>`).join("")}</article>`;
+const foglioCopione = x => `<article class="dossier"><span class="timbro">TOP SECRET</span><h2>${esc(x.titolo)}</h2><p class="cosa">${esc(x.cosa)}</p>${x.voci.map(v => `<div class="voce">${v.d ? `<small>${v.sq ? esc(v.sq) + " ti chiede" : "Se ti chiedono"}: ${esc(v.d)}</small>` : ""}<p>«${esc(v.r)}»</p></div>`).join("")}</article>`;
 // Se il telefono viene messo via, la cartellina si richiude
 document.addEventListener("visibilitychange", () => { if (document.hidden && S.pos?.cop) { delete S.pos.cop; mostra(); } });
 const opz = (k, id) => ((S.stato?.opzioni || S.storia?.opzioni || {})[k] || []).find(o => o.id === id)?.t || "";
@@ -841,7 +848,7 @@ function mostraRegia() {
   ({
     scaletta() {
       telaio("R1", ["q1", "q2"]); const x = f[st.fase || 0];
-      put("q1", `<div class="avviso"><h2>${esc(x.titolo)}</h2>${par(x.regia)}${x.attiva ? `<p><button data-a="attiva" data-on="${st.attivi ? "" : 1}" class="${st.attivi ? "sec" : ""}">${st.attivi ? "Disattiva i fascicoli" : "Attiva i 4 fascicoli"}</button></p>${st.attivi ? "<p><b>Fascicoli attivi</b> sui telefoni dei sospettati.</p>" : ""}<p class="dim">${S.storia.ruoli.map(r => { const g = S.giocatori.find(g => g.pers === r.id); return `${esc(g?.nome || "nessuno")}: ${esc(r.nome)}${g && !g.preso ? " (non è ancora entrato nell'app)" : ""}`; }).join("<br>")}</p>` : ""}${x.interrogatori ? `<div class="riga">${S.storia.giro.map((_, i) => i + 1).map(t => `<button class="${st.turno === t ? "" : "sec"}" data-a="turno" data-t="${t}">${t}</button>`).join("")}<button class="sec" data-a="turno" data-t="0">Ferma</button></div>` : ""}${x.minuti ? `<div class="riga"><button data-a="timer" data-m="${x.minuti}">Avvia ${x.minuti} minuti</button><button class="sec" data-a="timer" data-m="0">Ferma</button></div>` : ""}</div>`
+      put("q1", `<div class="avviso"><h2>${esc(x.titolo)}</h2>${par(x.regia)}${x.attiva ? `<p><button data-a="attiva" data-on="${st.attivi ? "" : 1}" class="${st.attivi ? "sec" : ""}">${st.attivi ? "Disattiva i fascicoli" : "Riattiva i 4 fascicoli"}</button></p>${st.attivi ? "<p><b>Fascicoli attivi</b> sui telefoni dei sospettati.</p>" : ""}<p class="dim">${S.storia.ruoli.map(r => { const g = S.giocatori.find(g => g.pers === r.id); return `${esc(g?.nome || "nessuno")}: ${esc(r.nome)}${g && !g.preso ? " (non è ancora entrato nell'app)" : ""}`; }).join("<br>")}</p>` : ""}${x.interrogatori ? `<div class="riga">${S.storia.giro.map((_, i) => i + 1).map(t => `<button class="${st.turno === t ? "" : "sec"}" data-a="turno" data-t="${t}">${t}</button>`).join("")}<button class="sec" data-a="turno" data-t="0">Ferma</button></div>` : ""}${x.minuti ? `<div class="riga"><button data-a="timer" data-m="${x.minuti}">Avvia ${x.minuti} minuti</button><button class="sec" data-a="timer" data-m="0">Ferma</button></div>` : ""}</div>`
         + (f[(st.fase || 0) + 1] ? `<button data-a="fase" data-i="${(st.fase || 0) + 1}">Avvia: ${esc(f[(st.fase || 0) + 1].titolo)}</button>` : ""));
       put("q2", `<h2>Tutta la serata</h2>` + f.map((y, i) => `<div class="fase ${i === (st.fase || 0) ? "ora" : ""}"><span class="t">${esc(y.ora)}</span><div class="riga"><span>${esc(y.titolo)}</span>${i === (st.fase || 0) ? "<b>In corso</b>" : `<button class="sec" data-a="fase" data-i="${i}">Vai</button>`}</div></div>`).join(""));
     },
@@ -870,13 +877,13 @@ function mostraRegia() {
     },
     strumenti() { telaio("R5", ["t0", "t1"]);
       const cop = [["commissario", "Il commissario (tu)", S.storia.copioniRegia?.commissario], ["valmarin", "Valmarin (Alessio)", S.storia.copioniRegia?.valmarin], ...S.storia.ruoli.map(x => [x.id, x.nome + (g => g ? ", " + g.nome : "")(S.giocatori.find(g => g.pers === x.id)), x.pagine])].filter(x => x[2]);
-      put("t0", `<h2>Copioni e fascicoli</h2>` + (cop.length ? `<p class="dim">I quattro sospettati vedono il proprio fascicolo solo quando lo attivi.</p>` + cop.map(x => `<details><summary>${esc(x[1])}</summary><div>${x[2].map(y => foglioCopione(y)).join('<div style="height:12px"></div>')}</div></details>`).join("") : "<p>Ricarica storia.json per averli.</p>")); put("t1", `<h2>Strumenti</h2><p>I bigliettini da nascondere, quelli dei sospettati, il Manuale dei cifrari e la legenda con le soluzioni.</p><p><button data-a="stampaCarte">Stampa i bigliettini</button></p><p>Copia di riserva: schede, indizi e soluzione da stampare.</p><p><button data-a="stampa">Stampa la copia di riserva</button></p><h2 style="margin-top:30px">Dopo la prova generale</h2><p>Azzera fasi, risposte, aiuti e schede. I giocatori e i personaggi restano.</p><p><button class="sec" data-a="azzera">Azzera la partita</button></p><p>Cancella anche la lista degli invitati e i personaggi assegnati.</p><p><button class="sec" data-a="azzeraTutto">Azzera anche la lista</button></p><h2 style="margin-top:30px">Storia</h2><p>Per sostituirla, carica un nuovo file storia.json.</p><input type="file" id="file" accept=".json,application/json" aria-label="File storia.json"><p style="margin-top:30px"><button class="sec" data-a="esci">Esci dalla regia</button></p>`); }
+      put("t0", `<h2>Copioni e fascicoli</h2>` + (cop.length ? `<p class="dim">I quattro sospettati vedono il proprio fascicolo solo quando avvii la fase «I quattro sospettati».</p>` + cop.map(x => `<details><summary>${esc(x[1])}</summary><div>${x[2].map(y => foglioCopione(y)).join('<div style="height:12px"></div>')}</div></details>`).join("") : "<p>Ricarica storia.json per averli.</p>")); put("t1", `<h2>Strumenti</h2><p>I bigliettini da nascondere, quelli dei sospettati, il Manuale dei cifrari e la legenda con le soluzioni.</p><p><button data-a="stampaCarte">Stampa i bigliettini</button></p><p>Copia di riserva: schede, indizi e soluzione da stampare.</p><p><button data-a="stampa">Stampa la copia di riserva</button></p><h2 style="margin-top:30px">Dopo la prova generale</h2><p>Azzera fasi, risposte, aiuti e schede. I giocatori e i personaggi restano.</p><p><button class="sec" data-a="azzera">Azzera la partita</button></p><p>Cancella anche la lista degli invitati e i personaggi assegnati.</p><p><button class="sec" data-a="azzeraTutto">Azzera anche la lista</button></p><h2 style="margin-top:30px">Storia</h2><p>Per sostituirla, carica un nuovo file storia.json.</p><input type="file" id="file" accept=".json,application/json" aria-label="File storia.json"><p style="margin-top:30px"><button class="sec" data-a="esci">Esci dalla regia</button></p>`); }
   })[tab]();
 }
 function datiFase(i, storia = S.storia) {
   const f = storia.fasi[i];
-  return {fase: i, titolo: f.titolo, ora: f.ora, giocatori: f.giocatori, volto: f.volto || "commissario", caccia: f.caccia ? 4 : 0, accusa: !!f.accusa, voto: false, turno: 0, fine: 0, attivi: i > 5 || (i === 5 && !!S.stato?.attivi),
-    giro: i >= 5 ? storia.giro : [], domande: f.interrogatori ? storia.domande : {}, finale: i === 7 ? storia.finale.testo : "", biglietti: i === 7 ? storia.biglietti.map(b => ({id: b.id, testo: b.testo, lettere: b.parola.length})) : [],
+  return {fase: i, titolo: f.titolo, ora: f.ora, giocatori: f.giocatori, volto: f.volto || "commissario", caccia: f.caccia ? 4 : 0, accusa: !!f.accusa, voto: false, turno: 0, fine: 0, attivi: i >= 5,
+    giro: i >= 5 ? storia.giro : [], domande: f.interrogatori ? storia.domande : {}, taboo: i === 5 || i === 6 ? storia.taboo || [] : [], finale: i === 7 ? storia.finale.testo : "", biglietti: i === 7 ? storia.biglietti.map(b => ({id: b.id, testo: b.testo, lettere: b.parola.length})) : [],
     opzioni: i >= 8 ? storia.opzioni : {}, soluzione: f.soluzione ? storia.soluzione : "", classifica: i >= 8 ? S.stato?.classifica || "" : ""};
 }
 const idNome = nome => nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -1019,7 +1026,7 @@ const moduli = {
 };
 // Cambia il turno o il timer e riporta il proiettore sulla scena in corso
 const conSchermo = x => { const w = F.writeBatch(db); w.update(d("game", "state"), x); w.set(d("game", "schermo"), {modo: "auto"}); return w.commit(); };
-// Il fascicolo arriva sui quattro telefoni solo quando il ruolo viene attivato
+// Il fascicolo arriva sui quattro telefoni quando parte la fase dei quattro sospettati
 const ruoliAttivi = (w, on) => S.giocatori.forEach(g => { const r = on && S.storia.ruoli.some(r => r.id === g.pers) ? g.pers : ""; if ((g.role || "") !== r) w.update(d("invitati", g.id), {role: r}); });
 const azioni = {
   vaiRegia() { location.hash = "regia"; }, esci: () => A.signOut(auth),
@@ -1032,7 +1039,7 @@ const azioni = {
     const {q, id} = b.dataset, Z = S.storia, c = Z.indizi.find(x => x.id === id), t = c?.enigma ? `Cercate ${c.nascondiglio.charAt(0).toLowerCase() + c.nascondiglio.slice(1)}. La parola comincia per ${Z.codici.find(k => k.id === id && k.sq === q).codice.slice(0, 2)}.` : id === "nome" ? `Comincia per ${Z.nomi[q].parola.slice(0, 2)}.` : id === "finale" ? Z.finale.aiuto : `La risposta comincia per ${Z.biglietti.find(x => "b-" + x.id === id).parola.slice(0, 2)}.`;
     return F.setDoc(d("game", "aiuti"), {...S.aiuti, [q]: {...S.aiuti?.[q], [id]: t}});
   },
-  async fase(b) { const i = +b.dataset.i, w = F.writeBatch(db); w.set(d("game", "state"), datiFase(i)); if (i !== 5) ruoliAttivi(w, i > 5); w.set(d("game", "schermo"), {modo: "auto"}); S.indizi.forEach(c => w.update(d("clues", c.id), {open: c.fase < i || (c.fase === i && !(S.storia.fasi[i].caccia && c.nascondiglio))})); await w.commit(); scrollTo(0, 0); },
+  async fase(b) { const i = +b.dataset.i, w = F.writeBatch(db); w.set(d("game", "state"), datiFase(i)); ruoliAttivi(w, i >= 5); w.set(d("game", "schermo"), {modo: "auto"}); S.indizi.forEach(c => w.update(d("clues", c.id), {open: c.fase < i || (c.fase === i && !(S.storia.fasi[i].caccia && c.nascondiglio))})); await w.commit(); scrollTo(0, 0); },
   turno: b => { const t = +b.dataset.t; return conSchermo({turno: t, fine: t ? Date.now() + S.storia.minuti * 60000 : 0}); },
   timer: b => conSchermo({turno: 0, fine: +b.dataset.m ? Date.now() + b.dataset.m * 60000 : 0}),
   proietta(b) {
