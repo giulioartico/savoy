@@ -751,13 +751,13 @@ function mostra() {
   ({
     serata() {
       const f = st.fase;
-      if (f === 4) { // caccia: quattro indovinelli e poi il nome
-        const l = S.pub?.indovinelli || [], k = S.pub.squadre.findIndex(q => q.id === T), g = l.map((_, x) => l[(x + k) % l.length]), fatti = g.filter(x => trovato(x.id)).length;
-        const primo = g.findIndex(x => !trovato(x.id)), i = Math.min(P.gioco === undefined ? primo < 0 ? 4 : primo : +P.gioco, 4), nome = trovato("nome");
-        if (i < 4) { const x = g[i], t = trovato(x.id);
-          return scena(comm, C, `<h2>Indovinello ${i + 1} di 4</h2>${dice(x.testo)}` + (t ? `<p class="sotto">Risolto! Questo indizio vi regala le lettere:</p>${tessere(t.lettere)}` : aiuto(x.id)) + passi("gioco", i, 5), modulo(x.id, "Parola nascosta nel vostro bigliettino"), elenco); }
-        if (nome) return scena(volto(nome.chi), nomeRuolo(nome.chi), `<h2>Il sospettato è tra voi</h2>${dice(`È ${nomeRuolo(nome.chi)}${S.elenco?.[nome.chi] ? ", cioè " + S.elenco[nome.chi] : ""}. Per ora tenetelo per voi: tra poco vi chiederò il nome.`)}${passi("gioco", 4, 5)}`, "", elenco);
-        return scena(comm, C, `<h2>Chi è il sospettato?</h2>${dice(fatti < 4 ? `${fatti === 3 ? "Vi manca ancora un indizio" : `Vi mancano ancora ${4 - fatti} indizi`}. Con tutte le lettere potrete comporre il nome.` : "Rimettete in ordine le lettere: formano il nome del sospettato. Ed è uno di voi.")}${lettere ? tessere(lettere, giro.lunghezza) : ""}${fatti === 4 ? `<p class="sotto">${esc(giro.aiuto)}</p>` + aiuto("nome") : ""}${passi("gioco", 4, 5)}`, fatti === 4 ? modulo("nome", "Il nome che avete trovato", "Ecco il nome") : "", elenco);
+      if (f === 4) { // caccia: gli indovinelli e poi il nome
+        const l = S.pub?.indovinelli || [], k = S.pub.squadre.findIndex(q => q.id === T), g = l.map((_, x) => l[(x + k) % l.length]), fatti = g.filter(x => trovato(x.id)).length, N = l.length;
+        const primo = g.findIndex(x => !trovato(x.id)), i = Math.min(P.gioco === undefined ? primo < 0 ? N : primo : +P.gioco, N), nome = trovato("nome");
+        if (i < N) { const x = g[i], t = trovato(x.id);
+          return scena(comm, C, `<h2>Indovinello ${i + 1} di ${N}</h2>${dice(x.testo)}` + (t ? `<p class="sotto">Risolto! Questo indizio vi regala le lettere:</p>${tessere(t.lettere)}` : aiuto(x.id)) + passi("gioco", i, N + 1), modulo(x.id, "Parola nascosta nel vostro bigliettino"), elenco); }
+        if (nome) return scena(volto(nome.chi), nomeRuolo(nome.chi), `<h2>Il sospettato è tra voi</h2>${dice(`È ${nomeRuolo(nome.chi)}${S.elenco?.[nome.chi] ? ", cioè " + S.elenco[nome.chi] : ""}. Per ora tenetelo per voi: tra poco vi chiederò il nome.`)}${passi("gioco", N, N + 1)}`, "", elenco);
+        return scena(comm, C, `<h2>Chi è il sospettato?</h2>${dice(fatti < N ? `${fatti === N - 1 ? "Vi manca ancora un indizio" : `Vi mancano ancora ${N - fatti} indizi`}. Con tutte le lettere potrete comporre il nome.` : "Rimettete in ordine le lettere: formano il nome del sospettato. Ed è uno di voi.")}${lettere ? tessere(lettere, giro.lunghezza) : ""}${fatti === N ? `<p class="sotto">${esc(giro.aiuto)}</p>` + aiuto("nome") : ""}${passi("gioco", N, N + 1)}`, fatti === N ? modulo("nome", "Il nome che avete trovato", "Ecco il nome") : "", elenco);
       }
       if (f === 5) return scena(comm, C, dice(st.giocatori) + (mioSosp ? `<p class="sotto" style="margin-top:14px">Il sospettato della vostra squadra è ${esc(nomeRuolo(mioSosp))}${S.elenco?.[mioSosp] ? " (" + esc(S.elenco[mioSosp]) + ")" : ""}. Da adesso gioca per difendersi, non più con voi.</p>` : ""), taboo, elenco);
       if (f === 6) {
@@ -1177,6 +1177,7 @@ const REBUS = {LUNARE: ["LUNA", "RE"], STELLARE: ["STELLA", "RE"], REMARE: ["RE"
 const enigma = (tipo, w, testo) => { const L = [...w]; return ({
   cesare: () => `<p class="cif">${L.map(l => ALFA[(ALFA.indexOf(l) + 3) % 26]).join(" ")}</p><p>Cesare andava sempre tre passi avanti. Voi tornate indietro.</p>`,
   stanze: () => `<p class="cif">${L.map(l => ALFA.indexOf(l) + 1).join(" · ")}</p><p>Ogni stanza del Savoy ha il numero della sua lettera.</p>`,
+  specchio: () => `<p class="cif gira">${w}</p><p>Mi legge bene soltanto chi mi guarda riflesso.</p>`,
   massonico: () => `<p>${L.map(massone).join("")}</p><p>Ogni segno è il recinto di una lettera.</p>`,
   morse: () => `<p class="cif m">${L.map(l => `<span>${morse(l)}</span>`).join(" / ")}</p><p>Telegramma urgente. Stop.</p>`,
   indovinello: () => `<p class="lista">${esc(testo)}</p><p>Che cosa sono? (${w.length} lettere)</p>`,
@@ -1188,7 +1189,9 @@ function stampaCarte() {
   const tab = f => `<div class="alfa">${[...ALFA].map(l => `<span><b>${l}</b>${f(l)}</span>`).join("")}</div>`;
   const deco = '<svg class="deco" viewBox="0 0 120 26" aria-hidden="true"><path d="M0 13H36M84 13H120" stroke="#a87a26" stroke-width="1.5"/><path d="M60 25V3M60 25L46 6M60 25L74 6M60 25L38 13M60 25L82 13" stroke="#a87a26" stroke-width="1.5" fill="none"/><path d="M36 25A24 24 0 0 1 84 25Z" fill="none" stroke="#a87a26" stroke-width="1.5"/></svg>';
   const biglietto = (q, su, corpo, giu) => `<div class="ctn sq${q}"><div class="intc">${deco}<small>${su}</small>${corpo}<small>${giu}</small></div></div>`;
-  $("stampa").innerHTML = t.squadre.map(q => `<article class="fogliocarte">${t.codici.filter(k => k.sq === q.id).map(k => { const c = ind(k.id); return biglietto(q.id, "Hotel Savoy, Bibione", `<strong>${nomeSq(q)}</strong><div class="enig"><em>${esc(c.nomeEnigma)}</em>${enigma(c.enigma, k.codice, k.testo)}</div>`, "Non è la tua squadra? Lascialo dov'è."); }).join("")}</article>`).join("")
+  const nascosto = (q, k) => { const c = ind(k.id); return biglietto(q.id, "Hotel Savoy, Bibione", `<strong>${nomeSq(q)}</strong><div class="enig"><em>${esc(c.nomeEnigma)}</em>${enigma(c.enigma, k.codice, k.testo)}</div>`, "Non è la tua squadra? Lascialo dov'è."); }, suoi = q => t.codici.filter(k => k.sq === q.id);
+  // Quattro bigliettini per foglio: un foglio per squadra, poi un foglio per ogni bigliettino in più
+  $("stampa").innerHTML = t.squadre.map(q => `<article class="fogliocarte">${suoi(q).slice(0, 4).map(k => nascosto(q, k)).join("")}</article>`).join("") + suoi(t.squadre[0]).slice(4).map((_, i) => `<article class="fogliocarte">${t.squadre.map(q => nascosto(q, suoi(q)[4 + i])).join("")}</article>`).join("")
     + t.biglietti.map(b => `<article class="fogliocarte">${biglietto("X", "Hotel Savoy, Bibione", `<strong>${esc(nomeRuolo(b.id))}</strong><div class="enig"><p class="lista pre">${esc(b.testo)}</p><p>Che cosa sono? (${b.parola.length} lettere)</p></div>`, "Conservatelo: vi servirà alla fine.").repeat(4)}</article>`).join("")
     + `<article class="manuale"><h1>Manuale dei cifrari</h1><p>Ad uso dei detective dell'Hotel Savoy. Non tutti gli enigmi hanno bisogno di una tabella.</p>
       <h3>Il cifrario di Cesare</h3><p>Ogni lettera è stata sostituita da quella che la segue di alcuni posti nell'alfabeto. Per leggere, si torna indietro. L'alfabeto è quello di 26 lettere, con J, K, W, X e Y.</p>
