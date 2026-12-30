@@ -694,10 +694,16 @@ function datiFase(i, storia = S.storia) {
     soluzione: f.soluzione ? storia.soluzione : "", classifica: f.soluzione || f.accusa ? S.stato?.classifica || "" : ""};
 }
 const idNome = nome => nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// Cancella accuse, voti, indizi trovati e taccuini
+async function pulisci(b) {
+  S.accuse.forEach(a => b.delete(d("accuse", a.id))); S.voti.forEach(v => b.delete(d("votes", v.id)));
+  for (const q of S.storia.squadre) (S.trovati[q.id] || []).forEach(c => b.delete(d("teams", q.id, "trovati", c.id)));
+  for (const q of S.storia.squadre) (await F.getDocs(col("teams", q.id, "notes"))).docs.forEach(n => b.delete(d("teams", q.id, "notes", n.id)));
+}
 async function caricaStoria(file) {
   const t = JSON.parse(await file.text());
   if (!t.ruoli || !t.fasi || !t.indizi) throw new Error("questo non è il file storia.json.");
-  S.storia = S.pub = t; const b = F.writeBatch(db);
+  S.storia = S.pub = t; const b = F.writeBatch(db); await pulisci(b);
   b.set(d("secret", "story"), {json: JSON.stringify(t)});
   b.set(d("game", "profili"), {json: JSON.stringify({ruoli: t.ruoli.map(({id, nome, mestiere, pubblico, saluto, riga, abito, vezzo, prima}) => ({id, nome, mestiere, pubblico, saluto, riga, abito, vezzo, prima: prima || ""})), squadre: t.squadre, detective: t.detective, giro: t.giro, indovinelli: t.indizi.filter(c => c.indovinello).map(c => ({id: c.id, fase: c.fase, testo: c.indovinello}))})});
   t.indizi.forEach((c, i) => b.set(d("clues", c.id), {...c, n: i + 1, open: false}));
@@ -736,10 +742,7 @@ async function assegna(mosse) { // {uid: sospettato | detective | "" | "_via"}
 async function azzera(tutto) {
   if (!confirm(tutto ? "Azzerare la partita e togliere tutti i giocatori?" : "Azzerare la partita? Accuse, voti e taccuini vengono cancellati.")) return;
   const b = F.writeBatch(db);
-  S.accuse.forEach(a => b.delete(d("accuse", a.id))); S.voti.forEach(v => b.delete(d("votes", v.id)));
-  S.indizi.forEach(c => b.update(d("clues", c.id), {open: false}));
-  for (const q of S.storia.squadre) (S.trovati[q.id] || []).forEach(c => b.delete(d("teams", q.id, "trovati", c.id)));
-  for (const q of S.storia.squadre) (await F.getDocs(col("teams", q.id, "notes"))).docs.forEach(n => b.delete(d("teams", q.id, "notes", n.id)));
+  await pulisci(b); S.indizi.forEach(c => b.update(d("clues", c.id), {open: false}));
   if (tutto) { S.giocatori.forEach(g => { b.delete(d("invitati", g.id)); }); scriviSquadre(b, []); }
   b.set(d("game", "state"), {...datiFase(0), classifica: ""}); await b.commit(); tab = "scaletta"; mostraRegia();
 }
