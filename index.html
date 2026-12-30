@@ -185,6 +185,14 @@ const insegna = (sotto, dentro = '') => `<div class="notte ${performance.now() >
 let A, F, auth, db, S = {}, tab = "serata", disiscrivi = [], letti = 0, regiaMode = location.hash === "#regia";
 const d = (...p) => F.doc(db, ...p), col = (...p) => F.collection(db, ...p);
 const ascolta = (q, f) => { const u = F.onSnapshot(q, f, errore); disiscrivi.push(u); return u; };
+// Come ascolta, ma aspetta la conferma del server prima di fidarsi dei dati scritti da questo telefono
+const ascoltaConfermato = (q, f) => { const u = F.onSnapshot(q, {includeMetadataChanges: true}, x => { if (!x.metadata.hasPendingWrites) f(x); }, errore); disiscrivi.push(u); return u; };
+// Come ascolta, ma se il permesso arriva con un attimo di ritardo riprova invece di arrendersi
+const ascoltaTenace = (q, f) => {
+  let vivo = true, u, n = 0;
+  const vai = () => { u = F.onSnapshot(q, f, e => { if (!vivo) return; if (e.code === "permission-denied" && n++ < 6) setTimeout(() => vivo && vai(), 700 * n); else errore(e); }); };
+  vai(); const ferma = () => { vivo = false; u?.(); }; disiscrivi.push(ferma); return ferma;
+};
 const fermaTutto = () => { disiscrivi.forEach(u => u()); disiscrivi = []; };
 const tuttiIDati = s => s.docs.map(x => ({id: x.id, ...x.data()}));
 const chiedi = f => async (...a) => { try { return await f(...a); } catch (e) { errore(e); } };
@@ -222,8 +230,8 @@ function giocatore(uid) {
   ascolta(d("votes", uid), s => { S.voto = s.data(); mostra(); });
   ascolta(F.query(col("clues"), F.where("open", "==", true)), s => { S.aperti = tuttiIDati(s); unisci(); });
   // L'invito scelto da questo telefono: vale finché la regia non lo libera
-  ascolta(d("players", uid), x => { S.mio = x.exists() ? x.data().invito : ""; S.conosco = true; aggiorna(); });
-  ascolta(col("invitati"), x => { S.lista = tuttiIDati(x).sort((a, b) => a.nome.localeCompare(b.nome)); aggiorna(); });
+  ascoltaConfermato(d("players", uid), x => { S.mio = x.exists() ? x.data().invito : ""; S.conosco = true; aggiorna(); });
+  ascoltaConfermato(col("invitati"), x => { S.lista = tuttiIDati(x).sort((a, b) => a.nome.localeCompare(b.nome)); aggiorna(); });
   let ut = [], us = null, ruolo = "";
   function aggiorna() {
     if (!S.conosco || !S.lista) return;
@@ -231,12 +239,12 @@ function giocatore(uid) {
     const t = S.io?.team || null;
     if (t !== miaSquadra) {
       ut.forEach(u => u()); ut = []; miaSquadra = t; S.note = []; S.accusa = null; S.trovati = [];
-      if (t) ut = [ascolta(col("teams", t, "notes"), x => { S.note = tuttiIDati(x).sort((a, b) => a.ora - b.ora); mostra(); }),
-                   ascolta(col("teams", t, "trovati"), x => { S.trovati = tuttiIDati(x); unisci(); }), ascolta(d("accuse", t), x => { S.accusa = x.data(); mostra(); })];
+      if (t) ut = [ascoltaTenace(col("teams", t, "notes"), x => { S.note = tuttiIDati(x).sort((a, b) => a.ora - b.ora); mostra(); }),
+                   ascoltaTenace(col("teams", t, "trovati"), x => { S.trovati = tuttiIDati(x); unisci(); }), ascoltaTenace(d("accuse", t), x => { S.accusa = x.data(); mostra(); })];
     }
     // la scheda segreta si apre solo a serata iniziata
     const r = S.stato?.fase >= 1 && S.io?.role || "";
-    if (r !== ruolo) { us?.(); us = null; ruolo = r; S.scheda = null; if (r) us = ascolta(d("schede", r), x => { S.scheda = x.exists() ? JSON.parse(x.data().json) : null; mostra(); }); }
+    if (r !== ruolo) { us?.(); us = null; ruolo = r; S.scheda = null; if (r) us = ascoltaTenace(d("schede", r), x => { S.scheda = x.exists() ? JSON.parse(x.data().json) : null; mostra(); }); }
     unisci();
   }
   giocatore.aggiorna = aggiorna;
