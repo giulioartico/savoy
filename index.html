@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0d">
+<title>Hotel Savoy, Bibione 1926</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Federo&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--notte:#0b0b0d;--laguna:#141416;--laguna2:#0d3a32;--nebbia:#f4ead2;--fumo:#c2b48f;--carta:#f4ead2;--inchiostro:#17130a;--corallo:#dcb55c;--corallo-scuro:#7a5410;--riga:#5b4a24;
+--oro:linear-gradient(160deg,#f7e3a3,#d3a545 45%,#a87a26 70%,#edcf85);--display:"Federo","Futura",sans-serif;--testo:"Josefin Sans","Gill Sans",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--notte);color-scheme:dark}
+body{margin:0;font:400 18px/1.45 var(--testo);color:var(--nebbia);min-height:100dvh;overflow-wrap:anywhere}
+main{max-width:620px;margin:0 auto;padding:20px 18px calc(100px + env(safe-area-inset-bottom))}
+.largo main{max-width:860px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,10vw,52px)}h2{font-size:28px;margin-bottom:12px}h3{font-size:21px}
+p{margin:0 0 12px}.pre{white-space:pre-line}.dim{color:var(--fumo)}.piccolo{font-size:16px}
+/* insegna a ventaglio */
+.insegna{padding:0 0 18px;text-align:center}
+.insegna svg{display:block;width:100%;height:auto;max-height:170px;margin-bottom:8px}
+.testata{background:var(--laguna);border-bottom:3px solid var(--corallo);padding:calc(12px + env(safe-area-inset-top)) 18px 12px;position:sticky;top:0;z-index:5}
+.testata>div{max-width:620px;margin:auto;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.largo .testata>div{max-width:860px}
+.testata h1{font-size:22px}.testata .ora{color:var(--fumo);font-size:15px}
+.timer{font:700 26px/1 var(--testo);font-variant-numeric:tabular-nums;color:var(--corallo);white-space:nowrap}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--laguna);border-top:1px solid var(--riga);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;max-width:140px;background:none;border:0;border-top:3px solid transparent;color:var(--fumo);padding:13px 2px;min-height:54px;font:500 15px/1.1 var(--testo);border-radius:0;margin:0}
+nav button[aria-current=page]{color:#f7e3a3;border-top-color:var(--corallo)}
+nav .n{display:inline-block;background:var(--corallo);color:var(--inchiostro);border-radius:9px;padding:1px 6px;font-size:13px;font-weight:700;margin-left:3px}
+button,.btn{font:700 17px/1.2 var(--testo);background:var(--corallo);color:var(--inchiostro);border:0;border-radius:4px;padding:13px 18px;min-height:46px;cursor:pointer}
+button.sec{background:transparent;color:var(--nebbia);box-shadow:inset 0 0 0 1.5px var(--fumo)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+label{display:block;font-weight:700;margin:14px 0 5px}
+input:not([type=file]),select,textarea{width:100%;font:400 18px/1.35 var(--testo);background:var(--notte);color:#fff;border:1.5px solid var(--fumo);border-radius:4px;padding:11px;min-height:46px}
+textarea{min-height:88px;resize:vertical}
+.riga{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.riga>input{flex:1;min-width:150px}
+section{margin:0 0 30px}
+.avviso{background:var(--laguna2);padding:14px 16px;border-radius:4px;margin-bottom:22px}.avviso p:last-child{margin:0}
+/* indizi: documenti di carta */
+.carta{background:var(--carta);color:var(--inchiostro);padding:18px 18px 8px;margin:0 0 18px;border-radius:2px;color-scheme:light}
+.carta .tipo{display:block;color:var(--corallo-scuro);font-weight:700;font-size:16px;border-bottom:1.5px solid var(--inchiostro);padding-bottom:8px;margin-bottom:12px}
+.carta h3{margin-bottom:10px}
+/* scheda: targhetta della chiave */
+.chiave{background:var(--carta);color:var(--inchiostro);border-radius:20px 20px 4px 4px;padding:18px 20px 22px;text-align:center;margin-bottom:20px}
+.chiave::before{content:"";display:block;width:24px;height:24px;border-radius:50%;background:var(--notte);margin:0 auto 14px}
+.chiave h2{margin-bottom:4px}.chiave p{margin:0}
+details{border-top:1px solid var(--riga);padding:4px 0}details:last-of-type{border-bottom:1px solid var(--riga)}
+summary{cursor:pointer;padding:13px 0;font-weight:700;min-height:46px}
+details>div{padding-bottom:12px}
+ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:7px}
+.persona{border-top:1px solid var(--riga);padding:15px 0}.persona p{margin:4px 0 0}
+.nota{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;border-top:1px solid var(--riga);padding:11px 0}
+.nota button{padding:8px 10px;min-height:44px;font-size:15px}
+.fase{display:grid;grid-template-columns:62px 1fr;gap:4px 12px;border-top:1px solid var(--riga);padding:12px 0;align-items:center}
+.fase.ora{background:var(--laguna2);margin:0 -12px;padding:12px;border-radius:4px;border:0}
+.fase .t{color:var(--fumo);font-size:15px;line-height:1.2}.fase .riga{justify-content:space-between}
+.gioc{display:grid;grid-template-columns:1fr minmax(170px,1.2fr);gap:12px;align-items:center;border-top:1px solid var(--riga);padding:10px 0}
+.capo{padding:7px 11px;min-height:44px;font-size:15px;margin:4px 0 4px 6px}
+.punti{display:grid;grid-template-columns:1fr 76px;gap:8px 12px;align-items:center;margin:12px 0}.punti label{margin:0;font-weight:500}
+.errore{background:#7d2612;color:#fff;padding:12px 16px;margin:0}
+.classifica{list-style:none;padding:0}.classifica li{display:flex;justify-content:space-between;border-top:1px solid var(--riga);padding:12px 0;font-size:21px}
+#stampa{display:none}
+.fogliocarte{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:64mm;gap:3mm;color:#000}.ctn{border:1.5pt dashed #777;padding:3.5mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;break-inside:avoid;font:11.5pt/1.25 var(--testo)}
+.ctn strong{font:400 17pt/1 var(--display)}.ctn small{font-size:10pt}.enig{width:100%;border-block:2.5pt solid #000;padding:2mm 0}.sqB .enig{border-style:double;border-width:5pt 0}.sqC .enig{border-style:dotted;border-width:4pt 0}.enig em{font-weight:700;font-style:normal}.enig p{margin:1.5mm 0 0}
+.cif{font:700 15.5pt/1.2 var(--testo)}.gira{transform:scaleX(-1);font-size:23pt;letter-spacing:2pt}.cif.m{font-size:12.5pt;line-height:1.35}.cif.m span{white-space:nowrap}.lista{font-size:13pt}.mas{width:7.6mm;height:7.6mm;margin:0 .5mm}.reb{display:flex;justify-content:center;align-items:center;gap:4mm;font-size:18pt}.reb svg{width:19mm;height:17mm}
+.cg{display:inline-block;border:1pt solid #000;border-radius:3pt;width:7mm;font:700 10.5pt/1.1 Arial,sans-serif;padding:1mm 0;margin:0 .3mm;text-align:center}.cg.r{color:#b00}
+.manuale,.lettera,.legenda{color:#000;padding-right:1mm}.manuale h3{margin:5mm 0 2mm}.alfa{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:1mm;padding-right:1mm}.alfa span:not(.cg){border:.7pt solid #999;text-align:center;padding:1mm 0;font-size:10.5pt;white-space:nowrap}.alfa b{display:block;font-size:12pt}
+.lettera div{font:italic 24pt/1.5 Georgia,serif;padding:12mm 10mm}.nota-regia{border-bottom:1pt dashed #777;padding-bottom:4mm;font-size:11pt}
+#stampa{overflow-wrap:normal}.manuale h1{font-size:30pt;margin-bottom:3mm}.alfa .mas{margin:0}.legenda table{width:100%;border-collapse:collapse;font-size:9.5pt;margin-bottom:5mm}.legenda td:nth-child(n+5){font-size:8.5pt;white-space:nowrap}.legenda td,.legenda th{border:1px solid #777;padding:4px;text-align:left;vertical-align:top}.legenda p{margin-bottom:2mm}#stampa article:last-child{break-after:auto!important}
+@page{size:A4;margin:12mm}
+@media print{html,body{background:#fff;color:#000;color-scheme:light}body>*:not(#stampa){display:none!important}#stampa{display:block;font-size:12pt}#stampa article{break-after:page}#stampa .foglio{break-inside:avoid;break-after:auto;border:1px solid #000;padding:12pt;margin-bottom:14pt}}
+@media (prefers-reduced-motion:no-preference){.nuova{animation:arriva .45s ease-out}@keyframes arriva{from{transform:translateY(14px) rotate(-.6deg);opacity:.2}}}
+h1,h2,h3{font-weight:400}
+/* insegna luminosa */
+.notte{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:34px;padding:28px 18px;overflow:hidden;isolation:isolate;background:repeating-conic-gradient(from -90deg at 50% 66svh,#123f36 0 7.5deg,#0a2621 7.5deg 15deg)}
+.lampade{width:min(100%,430px);padding:18px;position:relative;background:#0a2621;border:2px solid #d3a545;box-shadow:0 0 70px #dca73a55;clip-path:polygon(0 9%,6% 9%,6% 4.5%,13% 4.5%,13% 0,87% 0,87% 4.5%,94% 4.5%,94% 9%,100% 9%,100% 91%,94% 91%,94% 95.5%,87% 95.5%,87% 100%,13% 100%,13% 95.5%,6% 95.5%,6% 91%,0 91%)}
+.lampade>.quadro{background:radial-gradient(circle at 50% 45%,#0f3a31,#071d19);padding:34px 8px 28px;text-align:center}
+.lampade h1{font:400 clamp(17px,5.4vw,24px)/1 "Limelight",serif;letter-spacing:.42em;margin-right:-.42em;color:#f7e3a3}
+.lampade h1 b{display:flex;justify-content:center;font:400 clamp(58px,18.5vw,88px)/1.08 "Limelight",serif;letter-spacing:.01em;margin:8px .14em 10px 0;color:#fff0bd;text-shadow:0 0 5px #ffd97a,0 0 22px #e7a92c,0 0 48px #b87a10}
+.lampade p{font:400 clamp(23px,6.8vw,30px)/1.1 var(--display);color:#dcb55c;margin:0}
+.lampade .citta{color:#fff0bd;font-size:clamp(27px,8.4vw,37px);display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:0}.lampade .citta::before,.lampade .citta::after{content:"";width:38px;height:7px;border:solid #d3a545;border-width:1.5px 0}
+.notte form,.notte .attesa{width:min(100%,430px)}.notte .attesa{text-align:center;color:var(--fumo);margin:0}
+.notte button{width:100%}
+@media (prefers-reduced-motion:no-preference){.lampade i{animation:accendi 1.5s both steps(1)}.lampade i:nth-child(2){animation-delay:.15s}.lampade i:nth-child(3){animation-delay:.5s}.lampade i:nth-child(4){animation-delay:.3s}.lampade i:nth-child(5){animation-delay:.7s}@keyframes accendi{0%,12%,22%{opacity:.12}8%,18%,40%{opacity:1}30%{opacity:.35}}.volto{animation:entra .4s ease-out}@keyframes entra{from{opacity:0;transform:translateX(18px)}}}
+.lampade i{font-style:normal}
+.luci{position:absolute;inset:10px}.luci u{position:absolute;left:calc(var(--x)*100%);top:calc(var(--y)*100%);width:9px;height:9px;margin:-4.5px;border-radius:50%;background:radial-gradient(circle,#fffdf0 25%,#ffd36b 55%,#c98a22);box-shadow:0 0 5px 1px #ffc64acc,0 0 13px 3px #e79a1f77}
+.alone{position:absolute;z-index:-1;left:50%;top:0;width:min(118%,560px);height:100%;transform:translateX(-50%);background:radial-gradient(closest-side,#f0b03f66,#c97f1a2e 55%,transparent);pointer-events:none}
+.cornice{position:relative;isolation:isolate;width:100%;display:flex;justify-content:center;padding:34px 0;margin:-34px 0}
+@media (prefers-reduced-motion:no-preference){
+.luci u{animation:giro 1.4s var(--d) infinite ease-in-out}.luci .g{animation:guasta 4.3s var(--d) infinite steps(1)}
+.alone{animation:respiro 3.6s infinite ease-in-out}
+.lampade h1 b{animation:bagliore 3.6s infinite ease-in-out}
+.lampade i.rotta{animation:accendi 1.5s .7s both steps(1),ronzio 7s 3s infinite steps(1)}
+.accesa .lampade i{animation:none}.accesa .lampade i.rotta{animation:ronzio 7s 2s infinite steps(1)}
+@keyframes giro{0%,60%,100%{opacity:1}30%{opacity:.42}}
+@keyframes guasta{0%,46%,54%,70%,100%{opacity:1}42%,50%{opacity:.12}58%{opacity:.35}62%{opacity:.08}}
+@keyframes ronzio{0%,74%,80%,92%,100%{opacity:1}71%,77%{opacity:.4}86%{opacity:.18}}
+@keyframes respiro{50%{opacity:.5}}
+@keyframes bagliore{0%,100%{text-shadow:0 0 5px #ffd97a,0 0 22px #e7a92c,0 0 48px #b87a10}50%{text-shadow:0 0 8px #fff0bd,0 0 32px #ffc04a,0 0 74px #e79a1f}}
+}
+button,.btn{background:var(--oro);border-radius:0}button.sec,nav button{background:none}
+input:not([type=file]),select,textarea{border-radius:0;background:#0b0b0d;border-color:#8f763c}
+/* scena dei giocatori */
+.gioco main{padding:0 0 calc(84px + env(safe-area-inset-bottom));max-width:620px}
+.gioco .testata{position:absolute;top:auto;left:0;right:0;background:linear-gradient(#0b0b0ddd,#0b0b0d88 65%,transparent);border:0;padding-bottom:26px}
+.gioco .testata h1{font-size:25px;color:#f7e3a3}
+.gioco #main{position:relative}
+#palco{position:sticky;top:0;height:58svh;min-height:350px;margin:0;overflow:hidden;background:repeating-conic-gradient(from -90deg at 50% 100%,#123f36 0 7.5deg,#0a2621 7.5deg 15deg)}
+#palco::before{content:"";position:absolute;left:50%;bottom:-32%;width:128%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:3px solid #d3a545;box-shadow:0 0 0 9px #0a2621,0 0 0 11px #d3a545,inset 0 0 0 9px #0a2621,inset 0 0 0 11px #a87a26}
+.volto{position:absolute;inset:0}.volto svg{position:absolute;bottom:0;left:50%;height:88%;transform:translateX(-50%)}
+.volto .om{filter:drop-shadow(0 3px 3px #0008)}.facce .volto .om{filter:none}
+.volto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.dlg{position:relative;z-index:2;margin:-86px 12px 0;background:#0b0b0df5;border:2px solid #d3a545;outline:1px solid #7f6228;outline-offset:-8px;padding:32px 20px 20px;min-height:210px}
+.targa{position:absolute;top:-23px;left:14px;max-width:calc(100% - 28px);background:var(--oro);color:#17130a;font:400 20px/1.1 var(--display);padding:11px 20px;clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,11px 100%,0 50%)}
+.dlg .sotto{color:var(--fumo);font-size:16px;margin-bottom:8px}.dlg h2{color:#f7e3a3;font-size:26px}
+.battuta{font-size:20px;line-height:1.42}
+.passi{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.passi span{color:var(--fumo);font-size:16px}
+.dlg form{border-top:1px solid var(--riga);margin-top:16px;padding-top:2px}.dlg .nota{border-color:var(--riga)}
+.dlg .carta{margin:4px 0 0}.dlg .carta .tipo{font-weight:700}.dlg .carta h3{font-size:24px}
+.facce{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x proximity;margin:2px -8px 14px;padding:4px 8px 8px;scrollbar-width:none}
+.facce button{flex:none;width:62px;height:78px;padding:0;position:relative;overflow:hidden;background:#123f36;border-radius:31px 31px 0 0;box-shadow:inset 0 0 0 2px #7f6228;scroll-snap-align:center}
+.facce button[aria-pressed=true]{outline:3px solid #f7e3a3}
+.facce .volto{animation:none}.facce .volto svg{height:94%}
+.gioco nav{overflow-x:auto;justify-content:flex-start;scroll-snap-type:x proximity;scrollbar-width:none;background:#0b0b0d;border-top:2px solid #d3a545}
+.gioco nav button{flex:1 0 87px;max-width:none;min-height:70px;padding:9px 4px 8px;scroll-snap-align:center;font-size:14.5px;color:var(--fumo);border-top:0;position:relative}
+.gioco nav button svg{display:block;width:27px;height:27px;margin:0 auto 5px;fill:none;stroke:currentColor;stroke-width:1.7}
+.gioco nav button[aria-current=page]{background:var(--oro);color:#17130a}
+.gioco nav .n{position:absolute;top:6px;left:56%;background:#a3202b;color:#fff}
+.tralcio{position:absolute;z-index:1;width:92px;height:168px;left:4px;top:calc(58svh - 236px);fill:none;stroke:#d9ae52;stroke-width:3.4;stroke-linecap:round;pointer-events:none;filter:drop-shadow(0 1px 2px #000a)}
+.tralcio.destra{left:auto;right:4px;transform:scaleX(-1)}.tralcio .f{fill:#1d6b58;stroke-width:2.4}
+.dlg{border-radius:30px 30px 6px 6px}.targa{clip-path:none;border-radius:20px 20px 20px 4px}
+.facce button{border-radius:31px 31px 6px 6px}.dlg .carta{border-radius:18px 18px 4px 4px}
+.lettera-inv{background:linear-gradient(170deg,#fbf4e0,#eadbb6);color:#2a1f0c;padding:24px 20px 18px;border:1px solid #b08a3c;outline:1.5px solid #b08a3c;outline-offset:-9px;border-radius:3px;font-size:18.5px}
+.dlg .lettera-inv h2{font:400 32px/1 "Limelight",serif;color:#7a5410;text-align:center;margin:4px 0 2px}.lettera-inv .luogo{text-align:center;color:#7a5410;border-bottom:1.5px solid #b08a3c;padding-bottom:10px}.lettera-inv .firma{font:italic 27px/1.2 "Snell Roundhand","Segoe Script",cursive;text-align:right;margin:14px 6px 8px}
+.busta{background:none!important;width:100%;padding:6px 0;color:#f7e3a3}.busta svg{display:block;width:min(100%,280px);margin:0 auto 12px;filter:drop-shadow(0 8px 16px #000a)}.busta span{font:400 21px var(--display)}
+#logo{position:absolute;z-index:4;left:50%;width:min(92vw,430px);transform-origin:50% 0;pointer-events:none;transition:transform 1.3s cubic-bezier(.6,0,.2,1),opacity .5s}
+#logo.centro{transform:translate(-50%,calc(47svh - 50%))}#logo.alto{transform:translate(-50%,calc(6px + env(safe-area-inset-top))) scale(.5)}#logo.via{transform:translate(-50%,0) scale(.3);opacity:0;visibility:hidden}
+#logo .cornice{margin:0;padding:0}
+.prima #palco{height:66svh}.prima #palco::before{bottom:auto;top:72px}.prima #palco .volto svg{height:calc(100% - 152px)}
+.lampade .anno{margin-top:12px}#logo .anno{max-height:44px;overflow:hidden;transition:max-height 1s,margin 1s,opacity .5s}#logo.alto .anno{max-height:0;margin:0;opacity:0}.prima .tralcio{top:calc(66svh - 236px)}
+.prima .lente{display:none}
+@media (prefers-reduced-motion:no-preference){.prima .dlg,.prima .tralcio{animation:sale 1.1s ease-out}.prima #palco::before{animation:sale 1.4s ease-out}@keyframes sale{from{opacity:0}}}
+@media (prefers-reduced-motion:reduce){#logo{transition:none}}
+.lista-inv{display:flex;justify-content:space-between;gap:10px;align-items:center}
+</style>
+</head>
+<body>
+<p class="errore" id="errore" role="alert" hidden></p>
+<header class="testata" id="testata" hidden></header>
+<div id="logo" class="centro"><div class="cornice"><div class="alone"></div><div class="lampade"><div class="luci" aria-hidden="true"><u style="--x:0.155;--y:0.000;--d:0.00s"></u><u style="--x:0.204;--y:0.000;--d:0.35s"></u><u style="--x:0.254;--y:0.000;--d:0.70s"></u><u style="--x:0.303;--y:0.000;--d:1.05s"></u><u class="g" style="--x:0.352;--y:0.000;--d:0s"></u><u style="--x:0.401;--y:0.000;--d:0.35s"></u><u style="--x:0.451;--y:0.000;--d:0.70s"></u><u style="--x:0.500;--y:0.000;--d:1.05s"></u><u style="--x:0.549;--y:0.000;--d:0.00s"></u><u style="--x:0.599;--y:0.000;--d:0.35s"></u><u style="--x:0.648;--y:0.000;--d:0.70s"></u><u style="--x:0.697;--y:0.000;--d:1.05s"></u><u style="--x:0.746;--y:0.000;--d:0.00s"></u><u style="--x:0.796;--y:0.000;--d:0.35s"></u><u style="--x:0.845;--y:0.000;--d:0.70s"></u><u style="--x:1.000;--y:0.140;--d:1.05s"></u><u style="--x:1.000;--y:0.212;--d:0.00s"></u><u style="--x:1.000;--y:0.284;--d:0.35s"></u><u style="--x:1.000;--y:0.356;--d:0.70s"></u><u style="--x:1.000;--y:0.428;--d:1.05s"></u><u style="--x:1.000;--y:0.500;--d:0.00s"></u><u class="g" style="--x:1.000;--y:0.572;--d:1.3s"></u><u style="--x:1.000;--y:0.644;--d:0.70s"></u><u style="--x:1.000;--y:0.716;--d:1.05s"></u><u style="--x:1.000;--y:0.788;--d:0.00s"></u><u style="--x:1.000;--y:0.860;--d:0.35s"></u><u style="--x:0.845;--y:1.000;--d:0.70s"></u><u style="--x:0.796;--y:1.000;--d:1.05s"></u><u style="--x:0.746;--y:1.000;--d:0.00s"></u><u style="--x:0.697;--y:1.000;--d:0.35s"></u><u style="--x:0.648;--y:1.000;--d:0.70s"></u><u style="--x:0.599;--y:1.000;--d:1.05s"></u><u style="--x:0.549;--y:1.000;--d:0.00s"></u><u class="g" style="--x:0.500;--y:1.000;--d:2.6s"></u><u style="--x:0.451;--y:1.000;--d:0.70s"></u><u style="--x:0.401;--y:1.000;--d:1.05s"></u><u style="--x:0.352;--y:1.000;--d:0.00s"></u><u style="--x:0.303;--y:1.000;--d:0.35s"></u><u style="--x:0.254;--y:1.000;--d:0.70s"></u><u style="--x:0.204;--y:1.000;--d:1.05s"></u><u style="--x:0.155;--y:1.000;--d:0.00s"></u><u style="--x:0.000;--y:0.860;--d:0.35s"></u><u style="--x:0.000;--y:0.788;--d:0.70s"></u><u style="--x:0.000;--y:0.716;--d:1.05s"></u><u style="--x:0.000;--y:0.644;--d:0.00s"></u><u style="--x:0.000;--y:0.572;--d:0.35s"></u><u class="g" style="--x:0.000;--y:0.500;--d:0.7s"></u><u style="--x:0.000;--y:0.428;--d:1.05s"></u><u style="--x:0.000;--y:0.356;--d:0.00s"></u><u style="--x:0.000;--y:0.284;--d:0.35s"></u><u style="--x:0.000;--y:0.212;--d:0.70s"></u><u style="--x:0.000;--y:0.140;--d:1.05s"></u></div><div class="quadro"><h1>HOTEL<b><i>S</i><i>A</i><i>V</i><i class="rotta">O</i><i>Y</i></b></h1><p class="citta">Bibione</p><p class="anno">Capodanno 1927</p></div></div></div></div>
+<main id="main" style="padding:0"><div class="notte"></div></main>
+<nav id="nav" hidden aria-label="Sezioni"></nav>
+<div id="stampa"></div>
+
+<script type="module">
+import { firebaseConfig } from "./config.js";
+const V = "https://www.gstatic.com/firebasejs/13.5.1/";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const par = s => `<p class="pre">${esc(s)}</p>`;
+// Riscrive un blocco solo se è cambiato, così non si perde ciò che si sta scrivendo
+const cache = {};
+function put(id, html) { const el = $(id); if (!el) return; if (cache[id]?.el === el && cache[id].html === html) return; cache[id] = {el, html}; el.innerHTML = html; }
+const logo = c => { if ($("logo").className !== c) $("logo").className = c; };
+function errore(e) {
+  console.error(e);
+  const c = e?.code || "";
+  $("errore").textContent = c.includes("permission-denied") ? "Accesso negato dal database. Controlla di aver pubblicato le regole di Firestore."
+    : c.includes("operation-not-allowed") || c.includes("admin-restricted") || c.includes("configuration-not-found") ? "In Firebase va attivato l'accesso anonimo e quello con email e password."
+    : c.includes("invalid-credential") || c.includes("wrong-password") || c.includes("user-not-found") ? "Email o password non corretta."
+    : c.includes("network") || c.includes("unavailable") ? "Connessione assente. Riprova tra un momento."
+    : "Qualcosa non ha funzionato: " + (e?.message || e);
+  $("errore").hidden = false; clearTimeout(errore.t); errore.t = setTimeout(() => $("errore").hidden = true, 9000);
+}
+const LAMPADE = `<div class="lampade"><div class="luci" aria-hidden="true"><u style="--x:0.155;--y:0.000;--d:0.00s"></u><u style="--x:0.204;--y:0.000;--d:0.35s"></u><u style="--x:0.254;--y:0.000;--d:0.70s"></u><u style="--x:0.303;--y:0.000;--d:1.05s"></u><u class="g" style="--x:0.352;--y:0.000;--d:0s"></u><u style="--x:0.401;--y:0.000;--d:0.35s"></u><u style="--x:0.451;--y:0.000;--d:0.70s"></u><u style="--x:0.500;--y:0.000;--d:1.05s"></u><u style="--x:0.549;--y:0.000;--d:0.00s"></u><u style="--x:0.599;--y:0.000;--d:0.35s"></u><u style="--x:0.648;--y:0.000;--d:0.70s"></u><u style="--x:0.697;--y:0.000;--d:1.05s"></u><u style="--x:0.746;--y:0.000;--d:0.00s"></u><u style="--x:0.796;--y:0.000;--d:0.35s"></u><u style="--x:0.845;--y:0.000;--d:0.70s"></u><u style="--x:1.000;--y:0.140;--d:1.05s"></u><u style="--x:1.000;--y:0.212;--d:0.00s"></u><u style="--x:1.000;--y:0.284;--d:0.35s"></u><u style="--x:1.000;--y:0.356;--d:0.70s"></u><u style="--x:1.000;--y:0.428;--d:1.05s"></u><u style="--x:1.000;--y:0.500;--d:0.00s"></u><u class="g" style="--x:1.000;--y:0.572;--d:1.3s"></u><u style="--x:1.000;--y:0.644;--d:0.70s"></u><u style="--x:1.000;--y:0.716;--d:1.05s"></u><u style="--x:1.000;--y:0.788;--d:0.00s"></u><u style="--x:1.000;--y:0.860;--d:0.35s"></u><u style="--x:0.845;--y:1.000;--d:0.70s"></u><u style="--x:0.796;--y:1.000;--d:1.05s"></u><u style="--x:0.746;--y:1.000;--d:0.00s"></u><u style="--x:0.697;--y:1.000;--d:0.35s"></u><u style="--x:0.648;--y:1.000;--d:0.70s"></u><u style="--x:0.599;--y:1.000;--d:1.05s"></u><u style="--x:0.549;--y:1.000;--d:0.00s"></u><u class="g" style="--x:0.500;--y:1.000;--d:2.6s"></u><u style="--x:0.451;--y:1.000;--d:0.70s"></u><u style="--x:0.401;--y:1.000;--d:1.05s"></u><u style="--x:0.352;--y:1.000;--d:0.00s"></u><u style="--x:0.303;--y:1.000;--d:0.35s"></u><u style="--x:0.254;--y:1.000;--d:0.70s"></u><u style="--x:0.204;--y:1.000;--d:1.05s"></u><u style="--x:0.155;--y:1.000;--d:0.00s"></u><u style="--x:0.000;--y:0.860;--d:0.35s"></u><u style="--x:0.000;--y:0.788;--d:0.70s"></u><u style="--x:0.000;--y:0.716;--d:1.05s"></u><u style="--x:0.000;--y:0.644;--d:0.00s"></u><u style="--x:0.000;--y:0.572;--d:0.35s"></u><u class="g" style="--x:0.000;--y:0.500;--d:0.7s"></u><u style="--x:0.000;--y:0.428;--d:1.05s"></u><u style="--x:0.000;--y:0.356;--d:0.00s"></u><u style="--x:0.000;--y:0.284;--d:0.35s"></u><u style="--x:0.000;--y:0.212;--d:0.70s"></u><u style="--x:0.000;--y:0.140;--d:1.05s"></u></div><div class="quadro"><h1>HOTEL<b><i>S</i><i>A</i><i>V</i><i class="rotta">O</i><i>Y</i></b></h1><p class="citta">Bibione</p><p class="anno">Capodanno 1927</p></div></div>`;
+const insegna = (sotto, dentro = '') => `<div class="notte ${performance.now() > 2000 ? "accesa" : ""}"><div class="cornice"><div class="alone"></div>${LAMPADE}</div>${sotto ? `<p class="attesa">${sotto}</p>` : ''}${dentro}</div>`;
+
+let A, F, auth, db, S = {}, tab = "serata", disiscrivi = [], letti = 0, regiaMode = location.hash === "#regia";
+const d = (...p) => F.doc(db, ...p), col = (...p) => F.collection(db, ...p);
+const ascolta = (q, f) => { const u = F.onSnapshot(q, f, errore); disiscrivi.push(u); return u; };
+const fermaTutto = () => { disiscrivi.forEach(u => u()); disiscrivi = []; };
+const tuttiIDati = s => s.docs.map(x => ({id: x.id, ...x.data()}));
+const chiedi = f => async (...a) => { try { return await f(...a); } catch (e) { errore(e); } };
+addEventListener("hashchange", () => location.reload());
+
+if (firebaseConfig.apiKey === "INCOLLA_QUI") {
+  $("logo").className = "via";
+  $("main").innerHTML = insegna("Manca la configurazione: apri il file config.js e incolla i dati del tuo progetto Firebase.");
+} else avvia().catch(errore);
+
+async function avvia() {
+  const app = (await import(V + "firebase-app.js")).initializeApp(firebaseConfig);
+  A = await import(V + "firebase-auth.js"); F = await import(V + "firebase-firestore.js");
+  auth = A.getAuth(app); db = F.getFirestore(app);
+  A.onAuthStateChanged(auth, u => {
+    fermaTutto(); S = {};
+    if (regiaMode) return u?.email ? regia() : loginRegia();
+    if (!u) return A.signInAnonymously(auth).catch(errore);
+    if (u.email) return logo("via"), $("main").innerHTML = insegna("Su questo telefono è aperta la regia.", `<button data-a="vaiRegia">Vai alla regia</button><button class="sec" data-a="esci">Esci e gioca</button>`);
+    giocatore(u.uid);
+  });
+}
+
+/* ---------- INVITATI ---------- */
+// Indizi aperti a tutti dalla regia, più quelli trovati dalla propria squadra
+function unisci() {
+  const m = new Map([...(S.trovati || []), ...(S.aperti || [])].map(c => [c.id, c]));
+  S.indizi = [...m.values()].sort((a, b) => a.n - b.n); if (letti > S.indizi.length) letti = S.indizi.length; mostra();
+}
+function giocatore(uid) {
+  giocatore.aggiorna = null; S.uid = uid; S.pos = {}; S.bozza = {}; let miaSquadra = null;
+  ascolta(d("game", "state"), s => { S.stato = s.data(); giocatore.aggiorna?.(); mostra(); });
+  ascolta(d("game", "profili"), s => { S.pub = s.exists() ? JSON.parse(s.data().json) : null; mostra(); });
+  ascolta(d("game", "squadre"), s => { S.elenco = s.data() || {}; mostra(); });
+  ascolta(d("votes", uid), s => { S.voto = s.data(); mostra(); });
+  ascolta(F.query(col("clues"), F.where("open", "==", true)), s => { S.aperti = tuttiIDati(s); unisci(); });
+  // L'invito scelto da questo telefono: vale finché la regia non lo libera
+  ascolta(d("players", uid), x => { S.mio = x.exists() ? x.data().invito : ""; S.conosco = true; aggiorna(); });
+  ascolta(col("invitati"), x => { S.lista = tuttiIDati(x).sort((a, b) => a.nome.localeCompare(b.nome)); aggiorna(); });
+  let ut = [], us = null, ruolo = "";
+  function aggiorna() {
+    if (!S.conosco || !S.lista) return;
+    S.io = S.lista.find(g => g.id === S.mio && g.preso === uid) || null; S.pronto = true;
+    const t = S.io?.team || null;
+    if (t !== miaSquadra) {
+      ut.forEach(u => u()); ut = []; miaSquadra = t; S.note = []; S.accusa = null; S.trovati = [];
+      if (t) ut = [ascolta(col("teams", t, "notes"), x => { S.note = tuttiIDati(x).sort((a, b) => a.ora - b.ora); mostra(); }),
+                   ascolta(col("teams", t, "trovati"), x => { S.trovati = tuttiIDati(x); unisci(); }), ascolta(d("accuse", t), x => { S.accusa = x.data(); mostra(); })];
+    }
+    // la scheda segreta si apre solo a serata iniziata
+    const r = S.stato?.fase >= 1 && S.io?.role || "";
+    if (r !== ruolo) { us?.(); us = null; ruolo = r; S.scheda = null; if (r) us = ascolta(d("schede", r), x => { S.scheda = x.exists() ? JSON.parse(x.data().json) : null; mostra(); }); }
+    unisci();
+  }
+  giocatore.aggiorna = aggiorna;
+}
+const nomeRuolo = id => S.pub?.ruoli.find(r => r.id === id)?.nome || id;
+const nomeSquadra = id => S.pub?.squadre.find(r => r.id === id)?.nome || id;
+// Ogni squadra interroga un sospettato per turno; con più sospettati che squadre, a turno qualcuno riposa
+const tocca = (t, turno) => { const g = S.pub.giro, i = S.pub.squadre.findIndex(s => s.id === t); return g[(i + turno - 1) % g.length]; };
+
+function testata() {
+  $("testata").hidden = false;
+  put("testata", `<div><div><div class="ora">${esc(S.stato?.ora || "31 dicembre 1926")}</div><h1>${esc(S.stato?.titolo || "Hotel Savoy")}</h1></div><div class="timer" id="timer" role="timer"></div></div>`);
+  tic();
+}
+function tic() {
+  const el = $("timer"); if (!el) return; const f = S.stato?.fine; if (!f) return el.textContent = "";
+  const s = Math.max(0, Math.round((f - Date.now()) / 1000));
+  el.textContent = s ? `${Math.floor(s/60)}:${String(s%60).padStart(2, "0")}` : "Tempo!";
+}
+setInterval(tic, 500);
+function schede(voci) {
+  $("nav").hidden = false;
+  if (!voci.some(v => v[0] === tab)) tab = voci[0][0];
+  put("nav", voci.map(([k, n, q]) => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ""}>${regiaMode ? "" : ICONE[k] || ""}${n}${q ? `<span class="n">${q}</span>` : ""}</button>`).join(""));
+}
+let schermo = "";
+function telaio(k, ids) { if (schermo === k) return; schermo = k; $("main").innerHTML = ids.map(i => `<section id="${i}"></section>`).join(""); scrollTo(0, 0); }
+const ico = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const ICONE = {
+  invito: ico('<path d="M3 5h18v14H3zM3 5l9 8 9-8"/>'),
+  ospiti: ico('<circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/><path d="M2 20c0-9 12-9 12 0M15 14c4-1 7 1 7 6"/>'),
+  serata: ico('<path d="M4 4h16c0 6-3 9-8 9S4 10 4 4zM12 13v7M8 20h8M5 7h14"/>'),
+  ruolo: ico('<path d="M3 7c6-2 12-2 18 0 0 7-3 11-6 11-2 0-2-2-3-2s-1 2-3 2C6 18 3 14 3 7zM7 11h3M14 11h3"/>'),
+  indizi: ico('<circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/>'),
+  sospetti: ico('<circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.8"/><path d="M2 20c0-9 12-9 12 0M15 14c4-1 7 1 7 6"/>'),
+  note: ico('<path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4"/>'),
+  accusa: ico('<path d="M12 2v20M4 6h16M4 6l-2 8h5zM20 6l-3 8h5zM8 22h8"/>'),
+  voto: ico('<path d="M3 11h18v10H3zM8 11V3h8v8M9 15h6"/>')
+};
+
+/* Ritratti provvisori: se esiste avatar/<nome>.jpg, l'immagine li copre */
+const PELLE = "#ecc9a0", OMBRA = "#c4915f", NERO = "#121214", ORO = "#d9ae52", AVORIO = "#f6ecd6", SMER = "#0f5a4b";
+const TESTA = "M111 116C111 68 189 68 189 116C191 140 188 160 181 177C172 197 161 208 150 208C139 208 128 197 119 177C112 160 109 140 111 116Z";
+const SPALLE = "M22 400C26 300 74 270 130 250L170 250C226 270 274 300 278 400Z";
+// Sfumature condivise: ogni tinta piatta diventa una stoffa o un metallo con luce e ombra
+const TINTE = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+TINTE.setAttribute("style", "position:absolute;width:0;height:0"); TINTE.setAttribute("aria-hidden", "true"); document.body.append(TINTE);
+TINTE.innerHTML = `<defs>
+  <radialGradient id="pelle" cx=".36" cy=".34" r=".8"><stop offset="0" stop-color="#f8dcbd"/><stop offset=".5" stop-color="#e8bd94"/><stop offset="1" stop-color="#b57a50"/></radialGradient>
+  <linearGradient id="collo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f5836"/><stop offset=".6" stop-color="#cf9a6e"/><stop offset="1" stop-color="#e0b088"/></linearGradient>
+  <linearGradient id="lato"><stop offset=".45" stop-color="#7a4326" stop-opacity="0"/><stop offset="1" stop-color="#6b371d" stop-opacity=".62"/></linearGradient>
+  <radialGradient id="gota"><stop offset="0" stop-color="#d2604a" stop-opacity=".42"/><stop offset="1" stop-color="#d2604a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cavo"><stop offset="0" stop-color="#6b3a22" stop-opacity=".5"/><stop offset="1" stop-color="#6b3a22" stop-opacity="0"/></radialGradient>
+  <linearGradient id="barba" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#3c3634" stop-opacity="0"/><stop offset="1" stop-color="#3c3634" stop-opacity=".34"/></linearGradient></defs>`;
+const mischia = (c, v, k) => "#" + [1, 3, 5].map(i => Math.round(parseInt(c.slice(i, i + 2), 16) * (1 - k) + v * k).toString(16).padStart(2, "0")).join("");
+const tinte = new Set();
+const sfuma = svg => svg.replace(/fill="(#[0-9a-fA-F]{6})"/g, (_, c) => {
+  c = c.toLowerCase(); const id = "t" + c.slice(1);
+  if (!tinte.has(c)) { tinte.add(c); TINTE.firstElementChild.insertAdjacentHTML("beforeend", `<linearGradient id="${id}" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="${mischia(c, 255, .24)}"/><stop offset=".42" stop-color="${c}"/><stop offset="1" stop-color="${mischia(c, 0, .42)}"/></linearGradient>`); }
+  return `fill="url(#${id})"`;
+});
+function occhio(x, v, donna, iride, ciglia) { // v: 1 a sinistra, -1 a destra
+  const g = `translate(${x} 138) scale(${v} 1)`;
+  return `<g transform="${g}"><ellipse cy="-3" rx="19" ry="13" fill="url(#cavo)"/><path d="M-13 1Q-4-8 5-6.500Q11-4 13 2Q4 7.500-4 6Q-10 5-13 1Z" fill="#f3ece2" /><circle cx="0" cy="-.5" r="6" fill="${iride}"/><circle cy="-.5" r="2.700" fill="#0a0808"/><path d="M-13 1Q-4-8 5-6.500Q11-4 13 2L12-2Q4-9-4-8Q-10-6-13 1Z" fill="#1a0f0a"/>
+    <path d="M-14 1Q-4-9 5-7.500Q11-5 13.500 2${donna ? "M-13 0l-5-4M-10-3l-4-5M-6-6l-2-5" : ""}" fill="none" stroke="#1a0f0a" stroke-width="${donna ? 2.4 : 1.7}" stroke-linecap="round"/><path d="M-12-6Q-2-14 11-7" fill="none" stroke="#7c4a2e" stroke-width="1.300" opacity=".75"/><path d="M-10 6Q0 10 11 4" fill="none" stroke="#7c4a2e" stroke-width="1" opacity=".6"/>
+    <path d="${donna ? "M-19-13Q-6-24 13-15Q-4-20-19-13Z" : "M-19-11Q-8-22 13-14L13-9Q-5-16-19-11Z"}" fill="${ciglia}" stroke="${ciglia}" stroke-width="${donna ? 1.6 : 1.2}" stroke-linejoin="round"/></g><circle cx="${x - 2}" cy="135" r="1.700" fill="#fff"/>`;
+}
+function busto({abito, dietro = "", capelli = "", sopra = "", donna, labbra, davanti = "", scollo = "", iride = "#5a3a1e", ciglia = "#2a1a12"}) {
+  const l = labbra || (donna ? "#a3202b" : "#a8654c");
+  return sfuma(`<svg viewBox="0 0 300 400" aria-hidden="true">${dietro}
+    <path d="M128 182h44v68c-10 16-34 16-44 0z" fill="url(#collo)"/>
+    <path d="${SPALLE}" ${donna && !abito.chiuso ? 'fill="url(#pelle)"' : `fill="${abito.c}"`}/>
+    ${donna && !abito.chiuso ? '<path d="M128 240q2 16-22 22M172 240q-2 16 22 22M144 268l6 10 6-10" fill="none" stroke="#a86e48" stroke-width="2.400" stroke-linecap="round" opacity=".7"/>' : ""}
+    <path d="M128 200h44v46c-10 18-34 18-44 0z" fill="url(#collo)"/>${scollo}
+    <ellipse cx="109" cy="146" rx="7" ry="13" fill="#d9a77c"/><ellipse cx="191" cy="146" rx="7" ry="13" fill="#a86e48"/>
+    <path d="${TESTA}" fill="url(#pelle)"/>${donna ? "" : `<path d="${TESTA}" fill="url(#barba)"/>`}<path d="${TESTA}" fill="url(#lato)"/>
+    <ellipse cx="127" cy="164" rx="15" ry="11" fill="url(#gota)"/><ellipse cx="173" cy="164" rx="14" ry="11" fill="url(#gota)"/>
+    ${occhio(130, 1, donna, iride, ciglia)}${occhio(170, -1, donna, iride, ciglia)}
+    <path d="M155 128Q155 150 161 162Q160 170 150 171Q157 164 153 150Z" fill="#8a5232" opacity=".5"/><path d="M147 132Q146 150 147 160" fill="none" stroke="#fff0dc" stroke-width="3.500" stroke-linecap="round" opacity=".5"/><path d="M140 165q3 5 7 2.500M153 167.500q4 2.500 7-2.500" fill="none" stroke="#6f3b22" stroke-width="2.200" stroke-linecap="round"/>
+    ${donna ? `<path d="M134 183Q143 176 147 178Q150 180 153 178Q157 176 166 183Q157 184 150 183.500Q143 184 134 183Z" fill="${mischia(l, 0, .18)}"/><path d="M134 183Q143 184 150 183.500Q157 184 166 183Q159 194 150 194Q141 194 134 183Z" fill="${l}"/><path d="M144 188q6 2 11 0" stroke="#ffd9d0" stroke-width="2" stroke-linecap="round" fill="none" opacity=".65"/>`
+      : `<path d="M134 184Q143 180 150 182Q157 180 166 184Q158 191 150 191Q142 191 134 184Z" fill="${l}"/><path d="M133 184Q142 185 150 184.500Q158 185 167 183" stroke="#5e2f20" stroke-width="1.800" fill="none" stroke-linecap="round"/>`}
+    <path d="M143 200q7 3 14 0" stroke="#a86e48" stroke-width="2" fill="none" opacity=".6"/>
+    <g class="om">${capelli}</g><g class="om">${sopra}</g><g class="om">${davanti}</g></svg>`);
+}
+const frac = (c, risv = NERO, gilet = AVORIO) => `<path d="M118 252L150 372L182 252L170 246H130Z" fill="${AVORIO}"/><path d="M126 312L150 345L174 312L186 400H114Z" fill="${gilet}"/><path d="M128 246L98 262L88 300L108 306L146 400H118L74 290M172 246L202 262L212 300L192 306L154 400H182L226 290" fill="${risv}"/>`;
+const papillon = c => `<path d="M150 262L122 248V278ZM150 262L178 248V278Z" fill="${c}"/><rect x="144" y="255" width="12" height="14" fill="${c}"/>`;
+const mano = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="19" ry="15" fill="url(#pelle)"/><path d="M${x-14} ${y-3}h26M${x-14} ${y+4}h26" stroke="${OMBRA}" stroke-width="2"/>`;
+const lente = `<g class="lente"><path d="M226 330L250 382" stroke="${ORO}" stroke-width="11" stroke-linecap="round"/><circle cx="212" cy="298" r="36" fill="#dff3ec" fill-opacity=".35" stroke="${ORO}" stroke-width="8"/><path d="M190 288q8-16 24-16" stroke="#fff" stroke-width="4" fill="none"/>${mano(243, 364)}</g>`;
+const fedora = (c, n) => `<path d="M108 98C106 46 126 30 150 40C174 30 194 46 192 98Z" fill="${c}"/><path d="M107 84h86v16h-86z" fill="${n}"/><path d="M72 104C100 90 200 90 228 104C214 118 186 108 150 108C114 108 86 118 72 104Z" fill="${c}"/>`;
+const brillantina = c => `<path d="M107 130C100 60 140 50 168 58C196 62 197 100 193 130L186 104C170 92 130 100 122 92C114 100 112 116 107 130Z" fill="${c}"/><path d="M126 72q28-12 58 14" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/>`;
+const VOLTI = {
+  contessa: () => busto({iride: "#4f7a86", ciglia: "#8a6a38", donna: 1, abito: {}, dietro: `<path d="M196 92C236 60 240 20 218 -6C200 24 190 52 188 92Z" fill="${AVORIO}"/><path d="M192 92Q214 46 216 4" stroke="${ORO}" stroke-width="2" fill="none"/>`,
+    scollo: `<path d="M22 400C26 340 44 316 74 308C104 344 196 344 226 308C256 316 274 340 278 400Z" fill="${SMER}"/><path d="M74 308C104 344 196 344 226 308" stroke="${ORO}" stroke-width="5" fill="none"/>`,
+    capelli: `<path d="M104 172C88 140 92 66 150 64C208 66 212 140 196 172C188 166 194 150 184 138C188 118 176 102 150 100C124 102 112 118 116 138C106 150 112 166 104 172Z" fill="#d8bd7c"/><path d="M106 130q12-10 6-24M194 130q-12-10-6-24M124 92q26-14 52 0" stroke="#a8884a" stroke-width="3" fill="none"/>`,
+    sopra: `<path d="M99 106Q150 80 201 106L199 92Q150 66 101 92Z" fill="${NERO}"/><path d="M190 84l10 12-10 12-10-12z" fill="${ORO}"/><circle cx="107" cy="180" r="6" fill="${AVORIO}"/><circle cx="193" cy="180" r="6" fill="${AVORIO}"/><g fill="none" stroke="${AVORIO}" stroke-width="8" stroke-linecap="round" stroke-dasharray=".1 10"><path d="M122 240Q150 280 178 240"/><path d="M112 250Q150 360 188 250"/></g>`,
+    davanti: `<path d="M222 282h54c0 24-14 32-27 32s-27-8-27-32z" fill="#f4dc94" stroke="${AVORIO}" stroke-width="3"/><path d="M249 314v52" stroke="${AVORIO}" stroke-width="4"/><path d="M232 400L236 348h26l8 52z" fill="${NERO}"/><path d="M236 348h26" stroke="${ORO}" stroke-width="4"/>`}),
+  guido: () => busto({iride: "#4a6b3a", ciglia: "#2a1a12", abito: {c: NERO}, scollo: frac(NERO, "#26262a"), capelli: brillantina("#1d1410"), sopra: `<path d="M146 254L120 250L126 282ZM154 256L176 262L166 290Z" fill="${NERO}"/><circle cx="92" cy="298" r="9" fill="#a3202b"/>`,
+    davanti: `<g stroke="${NERO}" stroke-width="1.5" fill="${AVORIO}"><rect x="222" y="272" width="42" height="64" rx="4" transform="rotate(-28 243 350)"/><rect x="222" y="272" width="42" height="64" rx="4" transform="rotate(-6 243 350)"/><rect x="222" y="272" width="42" height="64" rx="4" transform="rotate(16 243 350)"/></g><path d="M262 288l7 9-9 7-6-9z" fill="#a3202b"/>${mano(242, 356)}`}),
+  morosin: () => busto({iride: "#6b7f8c", ciglia: "#6e6a62", abito: {c: "#2f3a3a"}, scollo: frac("", "#263030", "#59502f") + `<path d="M143 262h14l6 70-13 14-13-14z" fill="${SMER}"/>`, capelli: `<path d="M106 142C98 60 150 58 158 62C200 62 202 110 194 142L186 112C176 92 140 92 128 84C120 96 114 116 106 142Z" fill="#8f8a80"/>`,
+    sopra: `<g fill="none" stroke="#3a2608" stroke-width="3.5"><circle cx="131" cy="137" r="16"/><circle cx="169" cy="137" r="16"/><path d="M147 134q3-3 6 0"/></g><path d="M124 176q14-14 26-5 12-9 26 5-14 5-26 0-12 5-26 0z" fill="#77726a"/>`,
+    davanti: `<path d="M106 256C96 330 128 352 138 356M194 256C206 320 190 336 184 342" stroke="${NERO}" stroke-width="7" fill="none"/><circle cx="142" cy="360" r="13" fill="${ORO}"/>`}),
+  ines: () => busto({iride: "#4a2c18", ciglia: "#2a1a12", donna: 1, labbra: "#8c3a34", abito: {c: "#1b1d22", chiuso: 1}, dietro: `<circle cx="150" cy="58" r="30" fill="#3a2016"/>`, scollo: `<path d="M128 244L92 264L118 300L150 272L182 300L208 264L172 244L150 262Z" fill="${AVORIO}"/><path d="M150 280l10 13-10 13-10-13z" fill="${ORO}"/>`,
+    capelli: `<path d="M106 146C94 70 130 62 150 62C170 62 206 70 194 146C188 118 178 98 150 88C122 98 112 118 106 146Z" fill="#4a2a1c"/><path d="M116 106q18-30 34-34 16 4 34 34" stroke="#7b4c34" stroke-width="3" fill="none"/>`,
+    davanti: `<circle cx="222" cy="316" r="23" fill="none" stroke="${ORO}" stroke-width="6"/><g fill="none" stroke="${ORO}" stroke-width="7"><path d="M208 338L196 390M196 390l-11-3M199 378l-11-3M222 340v54M222 392h12M222 380h12M238 334l16 48M254 382l11-4M250 370l11-4"/></g>${mano(222, 296)}`}),
+  lola: () => busto({iride: "#3a2414", ciglia: "#2a1a12", donna: 1, labbra: "#c21f33", abito: {}, dietro: `<path d="M96 210C78 100 104 56 150 56C196 56 222 100 204 210Z" fill="${NERO}"/>`,
+    scollo: `<path d="M44 400C52 350 70 322 88 306L112 262M256 400C248 350 230 322 212 306L188 262" stroke="${ORO}" stroke-width="9" fill="none"/><path d="M36 400C48 340 74 320 88 306Q150 356 212 306C226 320 252 340 264 400Z" fill="${ORO}"/><g stroke="#8f6a1f" stroke-width="3"><path d="M84 326v74M104 340v60M126 348v52M150 350v50M174 348v52M196 340v60M216 326v74"/></g>`,
+    capelli: `<path d="M100 186C86 96 108 60 150 60C192 60 214 96 200 186L184 170C192 150 190 128 188 118Q150 104 112 118C110 128 108 150 116 170Z" fill="${NERO}"/>`,
+    sopra: `<path d="M99 116Q150 92 201 116L200 101Q150 78 100 101Z" fill="${ORO}"/><path d="M106 105h88" stroke="#fff3c4" stroke-width="4" stroke-dasharray="2 7"/><path d="M106 184v22M194 184v22" stroke="${ORO}" stroke-width="5"/>`,
+    davanti: `<path d="M244 330v70" stroke="#77777c" stroke-width="8"/><rect x="216" y="256" width="56" height="78" rx="24" fill="#c9cbd0" stroke="${NERO}" stroke-width="4"/><path d="M228 272h32M224 286h40M224 300h40M228 314h32" stroke="${NERO}" stroke-width="5"/>`}),
+  falco: () => busto({iride: "#4f7a86", ciglia: "#2a1a12", abito: {c: "#5a3620"}, scollo: `<path d="M130 246L88 268L118 330L150 300L182 330L212 268L170 246Z" fill="#c9a06a"/><path d="M150 300V400" stroke="#2e1a0e" stroke-width="4"/>`, 
+    capelli: `<path d="M104 176C92 90 108 52 150 52C192 52 208 90 196 176L182 186C190 150 190 126 184 112Q150 98 116 112C110 126 110 150 118 186Z" fill="#6e4327"/><path d="M150 52v50" stroke="#3b2212" stroke-width="3"/>`,
+    sopra: `<path d="M100 92h100" stroke="${NERO}" stroke-width="9"/><g fill="#9fd4c8" stroke="${ORO}" stroke-width="5"><ellipse cx="127" cy="91" rx="21" ry="15"/><ellipse cx="173" cy="91" rx="21" ry="15"/></g><path d="M126 176q12-9 24-3 12-6 24 3-12 3-24 0-12 3-24 0z" fill="#2b1a10"/>`,
+    davanti: `<path d="M112 236Q150 268 188 236L196 262Q150 296 104 262Z" fill="${AVORIO}"/><path d="M176 268L206 388L172 394L158 278Z" fill="${AVORIO}"/><path d="M116 254q34 22 68 0M180 300l10 78" stroke="#cbbd9b" stroke-width="3" fill="none"/>`}),
+  valmarin: () => busto({iride: "#6b7f8c", ciglia: "#b5b0a6", abito: {c: NERO}, scollo: frac(NERO, "#26262a"), capelli: `<path d="M105 158C98 128 106 100 118 92C114 118 114 138 116 156ZM195 158C202 128 194 100 182 92C186 118 186 138 184 156Z" fill="#d6d2c8"/>`,
+    sopra: papillon(AVORIO) + `<circle cx="169" cy="137" r="17" fill="none" stroke="#6b4a12" stroke-width="4"/><path d="M185 143Q204 200 190 262" stroke="${ORO}" stroke-width="2" fill="none"/><path d="M106 180C120 184 132 160 150 172C168 160 180 184 194 180C188 200 160 196 150 184C140 196 112 200 106 180Z" fill="#d6d2c8"/><circle cx="92" cy="298" r="9" fill="${SMER}"/>`,
+    davanti: `<rect x="212" y="282" width="56" height="78" rx="10" fill="#cfd3d6" stroke="#777c80" stroke-width="3"/><rect x="230" y="264" width="20" height="18" fill="#a9aeb2"/><path d="M240 300l14 20-14 20-14-20z" fill="none" stroke="#777c80" stroke-width="3"/>${mano(240, 372)}`}),
+  commissario: () => busto({iride: "#4a2c18", ciglia: "#2a1a12", abito: {c: "#b0905c"}, scollo: `<path d="M126 248L150 350L174 248Z" fill="${AVORIO}"/><path d="M143 262h14l6 60-13 16-13-16z" fill="${NERO}"/><path d="M128 240L84 256L96 316L150 400L204 316L216 256L172 240L158 330L150 372L142 330Z" fill="#8f7142"/>`,
+    capelli: `<path d="M108 100h84l-3 34-6-20h-66l-6 20z" fill="#2b2019"/>`, sopra: fedora("#5d4a2c", NERO) + `<path d="M124 178q13-11 26-4 13-7 26 4-13 3-26 0-13 3-26 0z" fill="#2b2019"/>`,
+    davanti: `<rect x="198" y="304" width="58" height="74" fill="${AVORIO}" stroke="${NERO}" stroke-width="3"/><path d="M208 322h38M208 336h38M208 350h24" stroke="#8f7142" stroke-width="3"/>${mano(248, 372)}`}),
+  nino: () => busto({abito: {c: "#a3202b"}, iride: "#4a6b3a", ciglia: "#6b3d1e", labbra: "#b9654f", scollo: `<path d="M122 246h56l-4 22h-48z" fill="#7c1620"/><path d="M122 247h56M124 268h52" stroke="${ORO}" stroke-width="3"/><path d="M150 270V400" stroke="#6d1019" stroke-width="3"/><g fill="${ORO}">${[300, 330, 360, 390].map(y => `<circle cx="122" cy="${y}" r="6.5"/><circle cx="178" cy="${y}" r="6.5"/>`).join("")}</g><path d="M122 300H178M122 330H178M122 360H178" stroke="${ORO}" stroke-width="2.5"/><path d="M34 330Q46 284 92 270L98 284Q58 296 46 336Z" fill="${ORO}"/><path d="M266 330Q254 284 208 270L202 284Q242 296 254 336Z" fill="${ORO}"/>`,
+    capelli: `<path d="M107 134C104 92 118 84 150 84C182 84 196 92 193 134L186 112C174 98 126 98 114 112Z" fill="#8a4f25"/>`, sopra: `<path d="M112 92L116 52Q150 42 184 52L188 92Q150 80 112 92Z" fill="#a3202b"/><ellipse cx="150" cy="51" rx="34" ry="8" fill="#c4323f"/><path d="M110 95Q150 82 190 95L188 75Q150 62 112 75Z" fill="${ORO}"/><path id="fascia" d="M112 90.500Q150 77.500 188 90.500" fill="none"/><text font-family="Limelight,Georgia,serif" font-size="11" font-weight="700" fill="#5a0f17" text-anchor="middle"><textPath href="#fascia" startOffset="50%">LOBBY BOY</textPath></text><path d="M187 84Q198 150 178 200" stroke="${ORO}" stroke-width="2.5" fill="none"/>`,
+    davanti: `<path d="M206 330h70v46h-70z" fill="${AVORIO}"/><path d="M206 330l35 26 35-26" stroke="#b08a3c" stroke-width="2.5" fill="none"/><circle cx="241" cy="354" r="7" fill="#8e1c26"/>${mano(222, 378)}`}),
+  ugo: () => busto({iride: "#4a6b3a", abito: {c: "#5b2130"}, scollo: frac(NERO, "#471824", AVORIO), capelli: `<path d="M108 98h84l-3 34-6-20h-66l-6 20z" fill="#3a2016"/>`, sopra: papillon(NERO) + `<path d="M106 98C104 38 196 38 194 98Z" fill="#26262a"/><path d="M105 86h90v13h-90z" fill="${ORO}"/><path d="M84 98Q150 84 216 98Q218 110 204 108Q150 96 96 108Q82 110 84 98Z" fill="#26262a"/><path d="M124 178q13-10 26-4 13-6 26 4-13 3-26 0-13 3-26 0z" fill="#3a2016"/>`, davanti: `<g stroke="${NERO}" stroke-width="1.5"><rect x="206" y="262" width="54" height="80" rx="5" fill="#a3202b" transform="rotate(-16 233 342)"/><rect x="212" y="262" width="54" height="80" rx="5" fill="${AVORIO}" transform="rotate(8 239 342)"/></g><path d="M236 304l6-20 9 12 9-10 3 21z" fill="#a3202b"/><circle cx="248" cy="314" r="6" fill="${NERO}"/>${mano(236, 356)}`}),
+  oreste: () => busto({abito: {c: NERO}, scollo: frac(NERO, "#26262a", SMER), capelli: brillantina("#5b3a22"), sopra: papillon("#a3202b"), davanti: lente}),
+  mimi: () => busto({donna: 1, abito: {c: "#7c1f2a", chiuso: 1}, dietro: `<path d="M100 180C92 100 208 100 200 180Z" fill="#6b3a1e"/>`, scollo: `<path d="M130 246L104 262L150 336L196 262L170 246L150 262Z" fill="${AVORIO}"/>`, sopra: `<path d="M100 134C92 62 122 46 150 46C178 46 208 62 200 134Q150 92 100 134Z" fill="#7c1f2a"/><path d="M100 128Q150 86 200 128L201 112Q150 70 99 112Z" fill="${ORO}"/>`, davanti: lente}),
+  bice: () => busto({iride: "#4a7a4a", ciglia: "#6b2f16", donna: 1, abito: {c: SMER, chiuso: 1}, scollo: `<path d="M122 248L150 330L178 248L150 262Z" fill="${PELLE}"/><path d="M122 248L150 330L178 248" fill="none" stroke="${ORO}" stroke-width="6"/>`, capelli: `<path d="M102 178C88 100 108 60 150 60C192 60 212 100 198 178C188 168 190 140 186 122Q160 116 140 92Q126 114 114 122C110 142 112 166 102 178Z" fill="#8a3f1e"/>`, sopra: `<path d="M103 112Q150 74 197 112L195 99Q150 62 105 99Z" fill="${ORO}"/><circle cx="106" cy="186" r="6" fill="${ORO}"/><circle cx="194" cy="186" r="6" fill="${ORO}"/>`, davanti: lente}),
+  ercole: () => busto({iride: "#4a2c18", ciglia: "#2a1a12", abito: {c: "#3c4a44"}, scollo: frac("", "#2d3934", ORO), capelli: `<path d="M108 100h84l-3 34-6-20h-66l-6 20z" fill="#1d1410"/>`, sopra: papillon(NERO) + fedora("#2b3530", ORO), davanti: lente}),
+  clotilde: () => busto({iride: "#5f8296", ciglia: "#a39d94", donna: 1, abito: {}, scollo: `<path d="M22 400C28 330 56 300 88 288Q150 344 212 288C244 300 272 330 278 400Z" fill="#4b2450"/><path d="M88 288Q150 344 212 288" stroke="${ORO}" stroke-width="5" fill="none"/>`, capelli: `<path d="M102 168C84 130 94 58 150 58C206 58 216 130 198 168C190 156 196 142 186 126Q172 98 150 98Q128 98 114 126C104 142 110 156 102 168Z" fill="#dcd8d0"/><path d="M112 112q12-26 34-32M188 112q-12-26-34-32" stroke="#a5a098" stroke-width="3" fill="none"/>`,
+    sopra: `<path d="M116 82L124 58L136 74L150 46L164 74L176 58L184 82Q150 68 116 82Z" fill="${ORO}"/><circle cx="150" cy="66" r="5" fill="#a3202b"/><circle cx="104" cy="182" r="7" fill="${AVORIO}"/><circle cx="196" cy="182" r="7" fill="${AVORIO}"/><g fill="none" stroke="${AVORIO}" stroke-width="10" stroke-linecap="round" stroke-dasharray=".1 12"><path d="M124 232Q150 262 176 232"/><path d="M116 246Q150 296 184 246"/></g>`,
+    davanti: `<g stroke="${NERO}" stroke-width="1.5" fill="#a3202b">${[-54, -36, -18, 0, 18, 36].map(a => `<path d="M236 380L222 288Q236 278 250 288Z" transform="rotate(${a} 236 380)"/>`).join("")}</g>${mano(236, 376)}`}),
+  nando: () => busto({iride: "#4f7a86", ciglia: "#2a1a12", abito: {c: "#e9dcbc"}, scollo: frac("", "#cdbb8f", "#a3202b"), capelli: `<path d="M108 98h84l-3 32-6-18h-66l-6 18z" fill="#3a2016"/>`, sopra: papillon("#a3202b") + `<path d="M112 90V50Q150 40 188 50V90Z" fill="#ead9a4"/><path d="M111 74h78v16h-78z" fill="#a3202b"/><ellipse cx="150" cy="93" rx="72" ry="11" fill="#ead9a4"/><path d="M80 95Q150 108 220 95" stroke="#b59c58" stroke-width="3" fill="none"/>`, davanti: lente}),
+  adele: () => busto({iride: "#6b7f8c", ciglia: "#6a5d54", donna: 1, labbra: "#94453a", abito: {c: "#4a3b2a", chiuso: 1}, dietro: `<circle cx="150" cy="60" r="25" fill="#6e625a"/>`, scollo: `<path d="M128 244L98 264L128 310L150 272L172 310L202 264L172 244L150 262Z" fill="${AVORIO}"/><path d="M150 268l-16 20 16-6 16 6z" fill="#a3202b"/>`,
+    capelli: `<path d="M106 144C96 74 128 64 150 64C172 64 204 74 194 144C188 118 176 100 150 92C124 100 112 118 106 144Z" fill="#8b7d72"/>`, sopra: `<g fill="none" stroke="#3a2608" stroke-width="4"><circle cx="131" cy="137" r="17"/><circle cx="169" cy="137" r="17"/><path d="M148 134q2-3 4 0"/></g>`,
+    davanti: `<rect x="202" y="304" width="62" height="78" fill="#0f5a4b" stroke="${ORO}" stroke-width="4"/><path d="M214 326h38M214 340h26" stroke="${ORO}" stroke-width="4"/>${mano(222, 372)}<path d="M206 366L176 300" stroke="#a3202b" stroke-width="7" stroke-linecap="round"/>`}),
+  consuelo: () => busto({iride: "#24140c", ciglia: "#2a1a12", donna: 1, labbra: "#c21f33", abito: {}, dietro: `<circle cx="188" cy="82" r="27" fill="${NERO}"/>`, scollo: `<path d="M22 400C28 330 60 304 92 300Q150 330 214 268C250 290 274 330 278 400Z" fill="#a3202b"/><path d="M92 300Q150 330 214 268" stroke="#6d1019" stroke-width="7" fill="none"/>`,
+    capelli: `<path d="M106 150C94 72 128 58 150 58C176 58 206 72 194 150C192 122 184 100 164 86Q132 92 116 116C112 128 110 138 106 150Z" fill="${NERO}"/>`, sopra: `<g transform="translate(112 92)"><circle r="17" fill="#c21f33"/><path d="M-9 0q9-12 18 0-9 12-18 0zM-5 0q5-6 10 0" fill="none" stroke="#6d1019" stroke-width="3"/><path d="M12 12q14 2 18 14-14 2-18-14z" fill="${SMER}"/></g><g fill="none" stroke="${ORO}" stroke-width="4"><circle cx="106" cy="190" r="11"/><circle cx="194" cy="190" r="11"/></g>`, davanti: lente}),
+  ramiro: () => busto({abito: {c: "#23252b"}, scollo: frac("", "#17181c", "#0f5a4b"), capelli: brillantina(NERO), sopra: `<path d="M126 248Q150 282 174 248L182 262Q150 306 118 262Z" fill="#a3202b"/><path d="M126 177q12-8 24-2 12-6 24 2-12 2-24 0-12 2-24 0z" fill="${NERO}"/>`,
+    davanti: `<path d="M268 226L196 400" stroke="#c79a55" stroke-width="9" stroke-linecap="round"/><path d="M268 226l-5 13" stroke="${AVORIO}" stroke-width="10" stroke-linecap="round"/>${mano(230, 322)}`})
+};
+const persona = id => S.pub?.detective.find(x => x.id === id);
+const volto = (v, file = v) => `<div class="volto">${(VOLTI[v] || VOLTI.commissario)()}${file ? `<img src="avatar/${esc(file)}.jpg" alt="" onerror="this.remove()">` : ""}</div>`;
+const ALTRI = {valmarin: "Commendator Valmarin", commissario: "Il Commissario"};
+const nomeVolto = id => ALTRI[id] || nomeRuolo(id);
+const mioVolto = () => volto(S.io.role || S.io.pers || "commissario");
+const mioNome = () => S.io.role ? nomeRuolo(S.io.role) : persona(S.io.pers)?.nome || S.io.nome;
+
+function partecipanti() {
+  const l = (S.pub?.ruoli || []).map(r => ({id: r.id, volto: r.id, nome: r.nome, sotto: r.mestiere + (S.elenco?.[r.id] ? ", in scena: " + S.elenco[r.id] : ""), testo: r.pubblico, sosp: true}));
+  l.push({id: "valmarin", volto: "valmarin", nome: "Commendator Ettore Valmarin", sotto: "Proprietario del Savoy", testo: "Padrone di casa generoso e temuto. Non si separa mai dalla sua fiaschetta d'argento, e sa troppe cose dei suoi ospiti."});
+  (S.pub?.detective || []).forEach(x => l.push({id: x.id, volto: x.id, nome: x.nome, sotto: `${x.mestiere}, ${nomeSquadra(x.sq)}${S.elenco?.[x.id] ? ", in scena: " + S.elenco[x.id] : ""}`, testo: x.pubblico}));
+  return l;
+}
+const facce = (lista, scelto, attr) => `<div class="facce">${lista.map(p => `<button ${attr} data-v="${esc(p.id)}" aria-pressed="${p.id === scelto}" aria-label="${esc(p.nome)}">${volto(p.volto, p.file || p.volto)}</button>`).join("")}</div>`;
+const passi = (k, i, n) => n < 2 ? "" : `<div class="passi"><button class="sec" data-a="pos" data-k="${k}" data-v="${i - 1}" ${i ? "" : "disabled"}>Indietro</button><span>${i + 1} di ${n}</span><button data-a="pos" data-k="${k}" data-v="${i + 1}" ${i < n - 1 ? "" : "disabled"}>Avanti</button></div>`;
+const scriveCapo = () => `<p class="sotto" style="margin-top:14px">Scrive il caposquadra${S.elenco?.["capo" + S.io.team] ? ", " + esc(S.elenco["capo" + S.io.team]) : ""}, dal suo telefono.</p>`;
+const formNota = (su, et) => !S.io.capo ? scriveCapo() : `<form data-f="nota" data-su="${esc(su)}"><label for="nota">${esc(et)}</label><div class="riga"><input id="nota" maxlength="500" required autocomplete="off"><button>Scrivi</button></div></form>`;
+const listaNote = (su, tutte) => (S.note || []).filter(n => tutte || n.su === su).slice().reverse().map(x => `<div class="nota"><div>${tutte && x.su ? `<b>${esc(S.indizi?.find(c => c.id === x.su)?.titolo || partecipanti().find(p => p.id === x.su)?.nome || "")}</b><br>` : ""}${esc(x.testo)}<br><span class="dim piccolo">${esc(x.autore)}</span></div>${S.io.capo ? `<button class="sec" data-a="viaNota" data-id="${esc(x.id)}">Elimina</button>` : ""}</div>`).join("");
+
+const scenaBase = (v, targa, d1, d2 = "", d3 = "") => { put("palco", v); put("d1", `<div class="targa">${esc(targa)}</div>${d1}`); put("d2", d2); put("d3", d3); };
+const battuta = x => `<p class="battuta pre">${esc(x)}</p>`;
+// La lettera porta la data del giorno in cui viene aperta, riportata al 1926
+const oggi = () => { const g = new Date(); return `${g.getDate()} ${g.toLocaleDateString("it-IT", {month: "long"})} ${g.getMonth() ? 1926 : 1927}`; };
+const NINO = "Evaristo";
+
+/* Ingresso: il lobby boy chiede il nome */
+function concierge() {
+  $("testata").hidden = $("nav").hidden = true;
+  const l = S.lista || [];
+  if (!l.length) return scenaBase(volto("nino"), NINO, battuta("Buonasera, e benvenuti al Savoy! La lista degli ospiti non è ancora arrivata al mio banco. Tornate tra poco."));
+  scenaBase(volto("nino"), NINO, battuta("Buonasera, e benvenuti al Savoy! Controllo subito la lista degli ospiti. A che nome, prego?"),
+    `<form data-f="entra"><label for="nome">Il tuo nome</label><select id="nome" required><option value="">Scegli dalla lista</option>${l.map(g => `<option value="${esc(g.id)}" ${g.preso ? "disabled" : ""}>${esc(g.nome)}${g.preso ? " (già arrivato)" : ""}</option>`).join("")}</select><p style="margin-top:14px"><button>Sono io</button></p></form>`);
+}
+/* Prima della serata: invito, personaggio, ospiti. Nessun accenno a sospettati e squadre */
+const mioPers = () => [...(S.pub?.ruoli || []), ...(S.pub?.detective || [])].find(x => x.id === (S.io.role || S.io.pers));
+function attesa() {
+  $("testata").hidden = true;
+  const x = mioPers(), P = S.pos;
+  schede([["invito", "Invito"], ["ruolo", "Il mio personaggio"], ["ospiti", "Gli ospiti"]]);
+  if (tab === "invito") {
+    if (!x) return scenaBase(volto("nino"), NINO, battuta(`Eccola, ${S.io.nome}! C'è una lettera in arrivo per Lei. Ripassi tra poco dal mio banco.`));
+    if (!P.busta) return scenaBase(volto("nino"), NINO, battuta(`Eccola, ${S.io.nome}! C'è una lettera per Lei, con il sigillo del commendatore.`) + `<button class="busta" data-a="pos" data-k="busta" data-v="1" aria-label="Apri la lettera"><svg viewBox="0 0 300 170" aria-hidden="true"><path d="M4 4H296V166H4Z" fill="#f4ead2" stroke="#b08a3c" stroke-width="3"/><path d="M4 166L118 76M296 166L182 76" stroke="#cdb789" stroke-width="2.5"/><path d="M4 4L150 104L296 4" fill="#eadbb6" stroke="#b08a3c" stroke-width="3"/><circle cx="150" cy="98" r="25" fill="#8e1c26"/><circle cx="150" cy="98" r="19" fill="none" stroke="#c9505a" stroke-width="2"/><text x="150" y="108" text-anchor="middle" font-size="28" font-family="Limelight,serif" fill="#f4d9b0">S</text></svg><span>Apri la lettera</span></button>`);
+    return scenaBase(volto("valmarin"), "Commendator Ettore Valmarin", `<article class="lettera-inv"><h2>Hotel Savoy</h2><p class="luogo">Bibione</p><p>Bibione, ${oggi()}</p><p>${esc(x.saluto)},</p><p>il 31 dicembre, alle ore 20:00, i saloni dell'Hotel Savoy si apriranno per il gran veglione di San Silvestro.</p><p>${esc(x.riga)}</p><p>Ci saranno l'aperitivo, la cena, il jazz e, a mezzanotte, il brindisi al 1927. L'abito da sera è gradito, il buonumore è obbligatorio.</p><p>Prima del brindisi avrò anche un annuncio da fare. Sarebbe un peccato mancare.</p><p class="firma">Ettore Valmarin</p></article><p style="margin-top:16px"><button data-tab="ruolo">Accetto l'invito</button></p>`);
+  }
+  if (tab === "ruolo") {
+    if (!x) return scenaBase(volto("nino"), NINO, battuta("Il Suo personaggio non è ancora arrivato. Riprovi più tardi."));
+    const f = [["Stasera sei", `<p class="sotto">${esc(x.mestiere)}</p>${par(x.prima || x.pubblico)}`], ["Il tuo vezzo", par(x.vezzo)], ["Come vestirti", par(x.abito) + `<p class="sotto">Bastano uno o due dettagli per entrare nella parte.</p>`], ["E poi?", par("Presentati alle 20:00 già nel personaggio. Il resto lo scoprirai al Savoy.")]], i = Math.min(+P.chi || 0, f.length - 1);
+    return scenaBase(volto(x.id), x.nome, `<h2>${f[i][0]}</h2>${f[i][1]}${passi("chi", i, f.length)}`);
+  }
+  const l = [...(S.pub?.ruoli || []), ...(S.pub?.detective || []), {id: "valmarin", nome: "Commendator Ettore Valmarin", mestiere: "Proprietario del Savoy, il vostro ospite", pubblico: "Generoso e temuto. Non si separa mai dalla sua fiaschetta d'argento."}]
+    .map(p => ({...p, volto: p.id})).sort((a, b) => a.nome.localeCompare(b.nome)), p = l.find(y => y.id === P.sospetti) || l[0];
+  scenaBase(volto(p.id), p.nome, facce(l, p.id, 'data-a="pos" data-k="sospetti"') + `<p class="sotto">${esc(p.mestiere)}</p>${battuta(p.prima || p.pubblico)}`);
+}
+
+function mostra() {
+  if (!S.pronto) return;
+  // L'insegna resta accesa almeno un paio di secondi
+  if (performance.now() < 3500) { clearTimeout(mostra.t); mostra.t = setTimeout(mostra, 3520 - performance.now()); return; }
+  document.body.classList.add("gioco"); $("main").style.padding = "";
+  if (schermo !== "gioco") { schermo = "gioco"; $("main").innerHTML = `<section id="palco"></section><div class="dlg"><div id="d1"></div><div id="d2"></div><div id="d3"></div></div>`; }
+  const prima = !S.io || !(S.stato?.fase >= 1);
+  document.body.classList.toggle("prima", prima); // niente lenti: non si deve capire chi indaga
+  logo(prima ? "alto" : "via");
+  if (!S.io) return concierge();
+  testata();
+  const inv = !!S.io.team, sosp = !!S.io.role, n = S.indizi?.length || 0, st = S.stato || {}, P = S.pos;
+  if (tab === "indizi") letti = n;
+  if (!(st.fase >= 1)) return attesa();
+  schede([["serata", "Scena"], ...(sosp || S.io.pers ? [["ruolo", "Il mio ruolo"]] : []), ["indizi", "Indizi", n > letti ? n - letti : 0], ["sospetti", "Partecipanti"],
+    ...(inv ? [["note", "Taccuino"], ["accusa", "Accusa"]] : []), ...(sosp ? [["voto", "Voto"]] : [])]);
+  const scena = (...a) => { scenaBase(...a);
+    document.querySelectorAll("[data-bozza]").forEach(e => { if (!e.value) e.value = S.bozza[e.dataset.bozza] || ""; }); };
+  const caccia = inv && st.caccia ? !S.io.capo ? scriveCapo() : `<form data-f="codice"><label for="codice">Parola decifrata</label><div class="riga"><input id="codice" required maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Apri</button></div><p class="sotto" style="margin-top:8px">Trovati ${(S.trovati || []).filter(c => c.fase === st.fase).length} di ${st.caccia}. Prendete solo i cartoncini della vostra squadra.</p></form>` : "";
+  const dice = x => `<p class="battuta pre">${esc(x)}</p>`;
+  ({
+    serata() {
+      const nT = S.pub?.giro.length;
+      if (st.turno && S.pub && inv) {
+        const id = tocca(S.io.team, st.turno);
+        return scena(volto(id), nomeRuolo(id), `<p class="sotto">Turno ${st.turno} di ${nT}, tocca a voi interrogare</p>` + dice("Dov'era tra le 19:15 e le 19:30? Chi ha visto? Che cosa nasconde?"), formNota(id, "Che cosa ha risposto?"), listaNote(id));
+      }
+      if (st.turno && S.pub && sosp) { const q = S.pub.squadre.find(s => tocca(s.id, st.turno) === S.io.role);
+        return scena(mioVolto(), nomeRuolo(S.io.role), `<p class="sotto">Turno ${st.turno} di ${nT}</p>` + (q ? `<h2>Ti interroga la ${esc(q.nome)}</h2>` + dice("Rispondi restando nel personaggio. Se hai un vuoto, riapri «Il mio ruolo».") : "<h2>In questo turno riposi</h2>" + dice("Riempiti il bicchiere e ripassa la tua parte: tra poco tocca di nuovo a te."))); }
+      if (caccia) {
+        // ogni squadra comincia da un indovinello diverso, per non affollare lo stesso posto
+        const l = (S.pub?.indovinelli || []).filter(x => x.fase === st.fase), k = S.pub.squadre.findIndex(q => q.id === S.io.team), g = l.map((_, x) => l[(x + k) % l.length]), i = Math.min(+P.serata || 0, g.length);
+        const fatto = i && (S.trovati || []).some(c => c.id === g[i - 1].id);
+        return scena(volto("commissario"), ALTRI.commissario, (i ? `<h2>Indovinello ${i}</h2>${fatto ? '<p class="sotto">Risolto: l\'indizio è nella sezione Indizi.</p>' : ""}${dice(g[i - 1].testo)}` : dice(st.giocatori)) + passi("serata", i, g.length + 1), caccia);
+      }
+      let extra = st.classifica ? `<h2 style="margin-top:18px">Classifica</h2><ol class="classifica">${JSON.parse(st.classifica).map(c => `<li><span>${esc(c.nome)}</span><b>${c.punti}/10</b></li>`).join("")}</ol>` : "";
+      if (st.soluzione) extra += `<h2 style="margin-top:18px">Che cosa è successo</h2>${par(st.soluzione)}`;
+      if (!extra) extra = `<p class="sotto" style="margin-top:14px">` + (inv ? `Sei nella ${esc(nomeSquadra(S.io.team))} con ${esc((S.pub?.detective || []).filter(x => x.sq === S.io.team && x.id !== S.io.pers && S.elenco?.[x.id]).map(x => `${x.nome} (${S.elenco[x.id]})`).join(" e ") || "nessun altro, per ora")}. Stasera sei ${esc(mioNome())}.${S.io.capo ? " <b>Sei tu il caposquadra:</b> la squadra scrive dal tuo telefono." : ""}` : sosp ? `Stasera sei ${esc(nomeRuolo(S.io.role))}. Leggi «Il mio ruolo».` : `Ciao ${esc(S.io.nome)}, il tuo ruolo comparirà qui tra poco.`) + "</p>";
+      const v = st.volto || "valmarin"; scena(volto(v), nomeVolto(v), dice(st.giocatori || "Benvenuti al Savoy! Il veglione sta per cominciare.") + extra);
+    },
+    ruolo() {
+      const x = persona(S.io.pers);
+      if (inv && x) {
+        const f = [["Chi sei", `<p class="sotto">${esc(x.mestiere)}</p>${par(x.pubblico)}`], ["Il tuo vezzo", par(x.vezzo)], ["La tua battuta", `<p class="battuta">«${esc(x.frase)}»</p><p class="sotto">Usala almeno una volta durante gli interrogatori.</p>`], ["Il tuo compito", par("Sei arrivato al Savoy alle 20:00, a cose fatte: sei al di sopra di ogni sospetto. Interroga, confronta le versioni e trova l'assassino prima delle altre squadre.")]];
+        const i = Math.min(+P.ruolo || 0, f.length - 1);
+        return scena(mioVolto(), x.nome, `<h2>${f[i][0]}</h2>${f[i][1]}${passi("ruolo", i, f.length)}`);
+      }
+      const r = S.scheda; if (!r) return scena(mioVolto(), nomeRuolo(S.io.role), dice("La tua scheda sta arrivando."));
+      const li = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+      const f = [["Sei da solo?", dice("Le prossime pagine sono segrete. Controlla che nessuno guardi, poi tocca Avanti.")], ["Chi sei", par(r.chiSei)], ["Il tuo segreto", par(r.segreto)], ["Dov'eri tra le 19:15 e le 19:30", par(r.alibi)], ["Come comportarti", li(r.comportamento)], ["Che cosa sai degli altri", li(r.sai)], ["Come vinci", par(r.obiettivo)]];
+      const i = Math.min(+P.ruolo || 0, f.length - 1);
+      scena(mioVolto(), r.nome, `<h2>${f[i][0]}</h2>${f[i][1]}${passi("ruolo", i, f.length)}`);
+    },
+    indizi() {
+      if (!n) return scena(volto("commissario"), ALTRI.commissario, dice(st.caccia ? inv ? S.io.capo ? "Avete decifrato un cartoncino? Scrivi qui la parola nascosta." : "Gli indizi che trovate compariranno anche qui." : "Le squadre stanno cercando gli indizi. Tra poco si apriranno anche per voi." : "Nessun indizio, per ora. Godetevi la festa finché dura."), caccia);
+      const i = Math.min(P.indizi === undefined ? n - 1 : +P.indizi, n - 1), c = S.indizi[i];
+      scena(volto("commissario"), ALTRI.commissario, `<article class="carta"><span class="tipo">${esc(c.tipo)}</span><h3>${esc(c.titolo)}</h3>${par(c.testo)}</article>${passi("indizi", i, n)}`, caccia + (inv && (S.io.capo || !caccia) ? formNota(c.id, "Che cosa ne deducete?") : ""), inv ? listaNote(c.id) : "");
+    },
+    sospetti() {
+      const l = partecipanti(); if (!l.length) return; const p = l.find(x => x.id === P.sospetti) || l[0];
+      scena(volto(p.volto, p.file || p.volto), p.nome, facce(l, p.id, 'data-a="pos" data-k="sospetti"') + `<p class="sotto">${esc(p.sotto)}</p>${dice(p.testo)}`, inv && p.sosp ? formNota(p.id, "I vostri sospetti") : "", inv && p.sosp ? listaNote(p.id) : "");
+    },
+    note() { scena(mioVolto(), mioNome(), `<h2>Il taccuino della squadra</h2><p class="sotto">Lo leggete solo voi.</p>`, formNota("", "Nuovo appunto"), listaNote("", true) || "<p>Ancora nessun appunto.</p>"); },
+    accusa() {
+      const a = S.accusa, z = S.bozza; if (a) return scena(volto(a.chi), nomeRuolo(a.chi), `<h2>Accusa consegnata</h2>${dettagli(a)}`);
+      if (!st.accusa) return scena(volto("commissario"), ALTRI.commissario, dice("Non abbiate fretta. Vi chiederò il colpevole, il movente, il metodo e la prova che smonta il suo alibi."));
+      if (!S.io.capo) return scena(volto("commissario"), ALTRI.commissario, dice("Decidete insieme chi accusare. L'accusa si consegna dal telefono del caposquadra.") + scriveCapo());
+      const l = S.pub.ruoli.map(r => ({id: r.id, volto: r.id, nome: r.nome})), i = z.chi ? S.passo || 0 : 0, v = volto(z.chi || "commissario"), t = z.chi ? nomeRuolo(z.chi) : ALTRI.commissario;
+      const nav = (av, sub) => `<div class="passi">${i ? `<button type="button" class="sec" data-a="passo" data-v="${i - 1}">Indietro</button>` : "<span></span>"}${sub}</div>`;
+      if (!i) return scena(v, t, `<h2>Chi è stato?</h2><p class="sotto">Una sola accusa per squadra. Decidete insieme.</p>${facce(l, z.chi, 'data-a="accusato"')}` + (z.chi ? nav(0, `<button data-a="passo" data-v="1">Accuso ${esc(t.split(" ").slice(0, 2).join(" "))}</button>`) : ""));
+      const D = [["movente", "Perché lo ha fatto?"], ["metodo", "Come ha fatto?"], ["prova", "Che cosa smonta il suo alibi?"]];
+      if (i <= 3) { const [k, q] = D[i - 1]; return scena(v, t, `<h2>${q}</h2>`, `<form data-f="passo"><label for="b${k}">La vostra risposta</label><textarea id="b${k}" data-bozza="${k}" required maxlength="600"></textarea>${nav(1, "<button>Avanti</button>")}</form>`); }
+      scena(v, t, `<h2>Confermate?</h2>${dettagli(z)}<p class="sotto">Dopo la consegna non si cambia più.</p>${nav(1, '<button data-a="consegna">Consegna l\'accusa</button>')}`);
+    },
+    voto() {
+      if (S.voto) return scena(volto(S.voto.chi), nomeRuolo(S.voto.chi), dice("Hai votato in segreto per questa persona. Lo sa solo la regia."));
+      if (!st.voto) return scena(mioVolto(), nomeRuolo(S.io.role), dice("Più tardi potrai indicare in segreto chi, secondo te, è il colpevole."));
+      const l = S.pub.ruoli.filter(r => r.id !== S.io.role).map(r => ({id: r.id, volto: r.id, nome: r.nome})), c = P.voto;
+      scena(c ? volto(c) : mioVolto(), c ? nomeRuolo(c) : "Il tuo voto segreto", `<h2>Chi è il colpevole?</h2><p class="sotto">Lo vede solo la regia. Se sei tu, fai un altro nome.</p>${facce(l, c, 'data-a="pos" data-k="voto"')}` + (c ? `<button data-a="votato">Voto ${esc(nomeRuolo(c))}</button>` : ""));
+    }
+  })[tab]();
+}
+const dettagli = a => `<p><b>Movente:</b> ${esc(a.movente)}</p><p><b>Metodo:</b> ${esc(a.metodo)}</p><p><b>Prova:</b> ${esc(a.prova)}</p>`;
+const cartaIndizio = c => `<article class="carta"><span class="tipo">${esc(c.tipo)}</span><h3>${esc(c.titolo)}</h3>${par(c.testo)}</article>`;
+const mostraAccusa = a => `<h3>${esc(nomeRuolo(a.chi))}</h3>${dettagli(a)}`;
+
+/* ---------- REGIA ---------- */
+function loginRegia() {
+  logo("via"); schermo = "login"; $("main").style.padding = 0; $("testata").hidden = $("nav").hidden = true;
+  $("main").innerHTML = insegna("Ingresso riservato alla regia", `<form data-f="login"><label for="em">Email della regia</label><input id="em" type="email" required autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password"><p style="margin-top:16px"><button>Entra</button></p></form>`);
+}
+function regia() {
+  logo("via");
+  document.body.classList.add("largo"); $("main").style.padding = ""; schermo = ""; tab = "scaletta";
+  Object.assign(S, {giocatori: [], accuse: [], voti: [], indizi: [], trovati: {}});
+  ascolta(d("secret", "story"), s => { S.storia = s.exists() ? JSON.parse(s.data().json) : null; S.pub = S.storia; S.pronto = true;
+    if (S.storia && !S.caccie) S.caccie = S.storia.squadre.map(q => ascolta(col("teams", q.id, "trovati"), x => { S.trovati[q.id] = tuttiIDati(x); mostraRegia(); }));
+    mostraRegia(); });
+  ascolta(d("game", "state"), s => { S.stato = s.data(); mostraRegia(); });
+  ascolta(col("invitati"), s => { S.giocatori = tuttiIDati(s).sort((a, b) => a.nome.localeCompare(b.nome)); mostraRegia(); });
+  ascolta(col("clues"), s => { S.indizi = tuttiIDati(s).sort((a, b) => a.n - b.n); mostraRegia(); });
+  ascolta(col("accuse"), s => { S.accuse = tuttiIDati(s); mostraRegia(); });
+  ascolta(col("votes"), s => { S.voti = tuttiIDati(s); mostraRegia(); });
+}
+const punti = a => { const p = a.punti || {}; return (a.chi === S.storia.ruoli.find(r => r.colpevole).id ? 3 : 0) + (p.movente || 0) + (p.metodo || 0) + (p.prova || 0); };
+const ms = t => t?.toMillis?.() || 0;
+const ordinate = () => [...S.accuse].sort((a, b) => punti(b) - punti(a) || (S.trovati[b.id]?.length || 0) - (S.trovati[a.id]?.length || 0) || ms(a.ora) - ms(b.ora));
+function mostraRegia() {
+  if (!S.pronto) return;
+  testata();
+  if (!S.storia) { $("nav").hidden = true; telaio("carica", ["c1"]); return put("c1", `<h2>Carica la storia</h2><p>Scegli il file storia.json. Va fatto una volta sola.</p><input type="file" id="file" accept=".json,application/json" aria-label="File storia.json">`); }
+  const lib = S.giocatori.filter(g => !g.role && !g.team).length;
+  schede([["scaletta", "Scaletta"], ["giocatori", "Giocatori", lib], ["indizi", "Indizi"], ["accuse", "Accuse", S.accuse.length], ["strumenti", "Strumenti"]]);
+  const st = S.stato || {}, f = S.storia.fasi;
+  ({
+    scaletta() {
+      telaio("R1", ["q1", "q2"]); const x = f[st.fase || 0];
+      put("q1", `<div class="avviso"><h2>${esc(x.titolo)}</h2>${par(x.regia)}${x.interrogatori ? `<div class="riga">${S.storia.giro.map((_, i) => i + 1).map(t => `<button class="${st.turno === t ? "" : "sec"}" data-a="turno" data-t="${t}">${t}</button>`).join("")}<button class="sec" data-a="turno" data-t="0">Ferma</button></div>` : ""}${x.caccia ? `<div class="riga"><button data-a="timer" data-m="15">Avvia 15 minuti</button><button class="sec" data-a="timer" data-m="0">Ferma</button></div><p style="margin-top:12px">${S.storia.squadre.map(q => `${esc(q.nome)}: <b>${(S.trovati[q.id] || []).filter(c => c.fase === st.fase).length} di ${st.caccia}</b>`).join("<br>")}</p>` : ""}</div>`
+        + (f[(st.fase || 0) + 1] ? `<button data-a="fase" data-i="${(st.fase || 0) + 1}">Avvia: ${esc(f[(st.fase || 0) + 1].titolo)}</button>` : ""));
+      put("q2", `<h2>Tutta la serata</h2>` + f.map((y, i) => `<div class="fase ${i === (st.fase || 0) ? "ora" : ""}"><span class="t">${esc(y.ora)}</span><div class="riga"><span>${esc(y.titolo)}</span>${i === (st.fase || 0) ? "<b>In corso</b>" : `<button class="sec" data-a="fase" data-i="${i}">Vai</button>`}</div></div>`).join(""));
+    },
+    giocatori() {
+      telaio("R2", ["g0", "g1", "g2"]);
+      const T = S.storia, chi = g => g.role || g.pers || "", pres = Object.fromEntries(S.giocatori.filter(chi).map(g => [chi(g), g.nome]));
+      const op = (g, x) => `<option value="${x.id}" ${chi(g) === x.id ? "selected" : ""}>${esc(x.nome)}${pres[x.id] && chi(g) !== x.id ? " (" + esc(pres[x.id]) + ")" : ""}</option>`;
+      const gruppi = [["Sospettati", T.ruoli], ...T.squadre.map(q => [q.nome, T.detective.filter(x => x.sq === q.id)])];
+      put("g0", `<h2>Lista degli invitati</h2><form data-f="invita"><label for="nomi">Aggiungi nomi, uno per riga</label><textarea id="nomi" required></textarea><p style="margin-top:10px"><button>Aggiungi alla lista</button></p></form>`);
+      put("g1", `<h2>Personaggi</h2>` + (S.giocatori.length ? `<p class="dim">${S.giocatori.length} in lista, ${S.giocatori.filter(g => g.preso).length} entrati nell'app, ${lib} senza personaggio.</p>${S.giocatori.some(g => g.preso) ? `<p>Se qualcuno ha scelto il nome sbagliato o cambia telefono, riattiva il suo nome: tornerà nella lista di Evaristo, con lo stesso personaggio.</p><p><button class="sec" data-a="liberaTutti">Riattiva tutti i nomi presi</button></p>` : ""}` + S.giocatori.map(g => `<div class="gioc"><span>${esc(g.nome)}${g.preso ? `<br><button class="sec capo" style="margin-left:0" data-a="libera" data-id="${esc(g.id)}">Riattiva il nome</button>` : ""}</span><select data-assegna="${esc(g.id)}" aria-label="Ruolo di ${esc(g.nome)}"><option value="">Da assegnare</option>${gruppi.map(([n, l]) => `<optgroup label="${esc(n)}">${l.map(x => op(g, x)).join("")}</optgroup>`).join("")}<option value="_via">Togli dalla lista</option></select></div>`).join("") + (lib ? `<p style="margin-top:16px"><button data-a="sorteggia">Sorteggia i detective tra i non assegnati</button></p>` : "") : "<p>La lista è vuota: aggiungi i nomi qui sopra.</p>"));
+      put("g2", `<h2>Riepilogo</h2>` + gruppi.map(([n, l]) => `<div class="persona"><h3>${esc(n)}</h3>${l.map(x => `<p class="${pres[x.id] ? "" : "dim"}">${esc(x.nome)}${x.colpevole ? " (colpevole)" : ""}: <b>${esc(pres[x.id] || "nessuno")}</b>${(g => !g ? "" : g.capo ? " (caposquadra)" : ` <button class="sec capo" data-a="capo" data-id="${esc(g.id)}">Fai caposquadra</button>`)(x.sq && S.giocatori.find(g => g.pers === x.id))}</p>`).join("")}</div>`).join(""));
+    },
+    indizi() { telaio("R3", ["k1"]); put("k1", `<h2>Indizi</h2><p class="dim">Quelli della caccia si aprono con i codici, poi per tutti alla fase successiva. Da qui puoi anticiparne uno.</p>` + S.indizi.map(c => `<details><summary>${c.n}. ${esc(c.titolo)}${c.open ? " (visibile)" : ""}</summary><div>${cartaIndizio(c)}${c.nascondiglio ? `<p><b>Dove nasconderlo:</b> ${esc(c.nascondiglio)}</p><p>${S.storia.codici.filter(k => k.id === c.id).map(k => `${esc(nomeSquadra(k.sq))}: <b>${esc(k.codice)}</b>${S.trovati[k.sq]?.some(y => y.id === c.id) ? " (trovato)" : ""}`).join("<br>")}</p>` : ""}<button class="sec" data-a="indizio" data-id="${c.id}">${c.open ? "Nascondi" : "Mostra a tutti"}</button></div></details>`).join("")); },
+    accuse() {
+      telaio("R4", ["e1", "e2", "e3"]);
+      put("e1", `<h2>Accuse</h2>` + (S.accuse.length ? ordinate().map(a => `<div class="persona"><div class="riga" style="justify-content:space-between"><h3>${esc(nomeSquadra(a.id))}</h3><b>${punti(a)}/10</b></div><p class="dim">Consegnata da ${esc(a.autore)} alle ${new Date(ms(a.ora)).toLocaleTimeString("it-IT")}</p>${mostraAccusa(a)}
+        <div class="punti"><span>Colpevole (automatico)</span><b>${a.chi === S.storia.ruoli.find(r => r.colpevole).id ? 3 : 0}/3</b>${[["movente", "Movente", 2], ["metodo", "Metodo", 2], ["prova", "Alibi smontato", 3]].map(([k, n, m]) => `<label for="${a.id}${k}">${n}</label><select id="${a.id}${k}" data-punti="${a.id}" data-k="${k}">${Array.from({length: m + 1}, (_, v) => `<option ${v === (a.punti?.[k] || 0) ? "selected" : ""}>${v}</option>`).join("")}</select>`).join("")}</div></div>`).join("") + `<button data-a="classifica">${st.classifica ? "Aggiorna" : "Pubblica"} la classifica</button>` : "<p>Ancora nessuna accusa consegnata.</p>"));
+      const nome = id => S.giocatori.find(g => g.preso === id)?.nome || "?";
+      put("e2", `<h2>Voti dei sospettati</h2>` + (S.voti.map(v => `<p>${esc(nome(v.id))}: ${esc(nomeRuolo(v.chi))}</p>`).join("") || "<p>Nessun voto.</p>"));
+      const col3 = S.storia.ruoli.filter(r => S.accuse.filter(a => a.chi === r.id).length <= (r.soglia || 0));
+      put("e3", S.accuse.length === S.storia.squadre.length ? `<h2>Sospettati vincitori</h2><p>${col3.map(r => esc(r.nome)).join(", ") || "Nessuno"}</p>` : "");
+    },
+    strumenti() { telaio("R5", ["t1"]); put("t1", `<h2>Strumenti</h2><p>I cartoncini con gli enigmi, Manuale dei cifrari, lettera da strappare e legenda con le soluzioni.</p><p><button data-a="stampaCarte">Stampa i cartoncini</button></p><p>Copia di riserva: schede, indizi e soluzione da stampare.</p><p><button data-a="stampa">Stampa la copia di riserva</button></p><h2 style="margin-top:30px">Dopo la prova generale</h2><p>Azzera fasi, accuse, voti e taccuini. I giocatori e i ruoli restano.</p><p><button class="sec" data-a="azzera">Azzera la partita</button></p><p>Cancella anche la lista degli invitati e i personaggi assegnati.</p><p><button class="sec" data-a="azzeraTutto">Azzera anche la lista</button></p><h2 style="margin-top:30px">Storia</h2><p>Per sostituirla, carica un nuovo file storia.json.</p><input type="file" id="file" accept=".json,application/json" aria-label="File storia.json"><p style="margin-top:30px"><button class="sec" data-a="esci">Esci dalla regia</button></p>`); }
+  })[tab]();
+}
+function datiFase(i, storia = S.storia) {
+  const f = storia.fasi[i];
+  return {fase: i, titolo: f.titolo, ora: f.ora, giocatori: f.giocatori, volto: f.volto || "commissario", caccia: f.caccia ? storia.indizi.filter(c => c.nascondiglio && c.fase === i).length : 0, accusa: !!f.accusa, voto: i > 0 && (!!f.accusa || !!storia.fasi[i + 1]?.accusa), turno: 0, fine: 0,
+    soluzione: f.soluzione ? storia.soluzione : "", classifica: f.soluzione || f.accusa ? S.stato?.classifica || "" : ""};
+}
+async function caricaStoria(file) {
+  const t = JSON.parse(await file.text());
+  if (!t.ruoli || !t.fasi || !t.indizi) throw new Error("questo non è il file storia.json.");
+  S.storia = S.pub = t; const b = F.writeBatch(db);
+  b.set(d("secret", "story"), {json: JSON.stringify(t)});
+  b.set(d("game", "profili"), {json: JSON.stringify({ruoli: t.ruoli.map(({id, nome, mestiere, pubblico, saluto, riga, abito, vezzo, prima}) => ({id, nome, mestiere, pubblico, saluto, riga, abito, vezzo, prima: prima || ""})), squadre: t.squadre, detective: t.detective, giro: t.giro, indovinelli: t.indizi.filter(c => c.indovinello).map(c => ({id: c.id, fase: c.fase, testo: c.indovinello}))})});
+  t.indizi.forEach((c, i) => b.set(d("clues", c.id), {...c, n: i + 1, open: false}));
+  t.codici.forEach(k => { const i = t.indizi.findIndex(c => c.id === k.id), {id, tipo, titolo, testo, fase} = t.indizi[i]; b.set(d("codici", codiceId(k.codice)), {id, tipo, titolo, testo, fase, n: i + 1, team: k.sq}); });
+  t.ruoli.forEach(r => b.set(d("schede", r.id), {json: JSON.stringify(r)}));
+  b.set(d("game", "state"), datiFase(0)); await b.commit();
+}
+function scriviSquadre(b, lista) { // chi interpreta ciascun personaggio
+  const e = {}; lista.forEach(g => { const k = g.role || g.pers; if (k) e[k] = g.nome; });
+  S.storia.squadre.forEach(q => { const c = lista.find(g => g.team === q.id && g.capo); if (c) e["capo" + q.id] = c.nome; });
+  b.set(d("game", "squadre"), e);
+}
+async function assegna(mosse) { // {uid: sospettato | detective | "" | "_via"}
+  const b = F.writeBatch(db); let lista = S.giocatori.map(g => ({...g}));
+  for (const [uid, v] of Object.entries(mosse)) {
+    const g = lista.find(x => x.id === uid), r = S.storia.ruoli.find(x => x.id === v), p = S.storia.detective.find(x => x.id === v);
+    if (r || p) lista.filter(x => (x.role === v || x.pers === v) && x.id !== uid).forEach(x => { x.role = x.team = x.pers = ""; x.capo = false; b.update(d("invitati", x.id), {role: "", team: "", pers: ""}); });
+    if (v === "_via") { b.delete(d("invitati", uid)); lista = lista.filter(x => x !== g); continue; }
+    if (!p || p.sq !== g.team) g.capo = false;
+    g.role = r ? v : ""; g.pers = p ? v : ""; g.team = p ? p.sq : "";
+    b.update(d("invitati", uid), {role: g.role, team: g.team, pers: g.pers});
+  }
+  // ogni squadra ha sempre un caposquadra; la regia può cambiarlo
+  for (const q of S.storia.squadre) { const m = lista.filter(g => g.team === q.id); if (m.length && !m.some(g => g.capo)) m[0].capo = true; }
+  lista.forEach(g => { if (!!g.capo !== !!S.giocatori.find(x => x.id === g.id).capo) b.update(d("invitati", g.id), {capo: !!g.capo}); });
+  scriviSquadre(b, lista); await b.commit();
+}
+async function azzera(tutto) {
+  if (!confirm(tutto ? "Azzerare la partita e togliere tutti i giocatori?" : "Azzerare la partita? Accuse, voti e taccuini vengono cancellati.")) return;
+  const b = F.writeBatch(db);
+  S.accuse.forEach(a => b.delete(d("accuse", a.id))); S.voti.forEach(v => b.delete(d("votes", v.id)));
+  S.indizi.forEach(c => b.update(d("clues", c.id), {open: false}));
+  for (const q of S.storia.squadre) (S.trovati[q.id] || []).forEach(c => b.delete(d("teams", q.id, "trovati", c.id)));
+  for (const q of S.storia.squadre) (await F.getDocs(col("teams", q.id, "notes"))).docs.forEach(n => b.delete(d("teams", q.id, "notes", n.id)));
+  if (tutto) { S.giocatori.forEach(g => { b.delete(d("invitati", g.id)); }); scriviSquadre(b, []); }
+  b.set(d("game", "state"), {...datiFase(0), classifica: ""}); await b.commit(); tab = "scaletta"; mostraRegia();
+}
+/* Enigmi stampati sui cartoncini: la soluzione è la parola da scrivere nell'app */
+const ALFA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", MORSE = ".- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..".split(" ");
+const morse = l => MORSE[ALFA.indexOf(l)].replace(/\./g, "•").replace(/-/g, "–").split("").join(" ");
+function massone(l) {
+  const i = ALFA.indexOf(l), punto = (i > 8 && i < 18) || i > 21; let p, c = [15, 15];
+  if (i < 18) { const r = Math.floor(i % 9 / 3), k = i % 3; p = (r > 0 ? "M4 4H26" : "") + (r < 2 ? "M4 26H26" : "") + (k > 0 ? "M4 4V26" : "") + (k < 2 ? "M26 4V26" : ""); }
+  else { const k = (i - 18) % 4; p = ["M4 5L15 25L26 5", "M5 4L25 15L5 26", "M25 4L5 15L25 26", "M4 25L15 5L26 25"][k]; c = [[15, 10], [11, 15], [19, 15], [15, 20]][k]; }
+  return `<svg viewBox="0 0 30 30" class="mas"><path d="${p}" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="square"/>${punto ? `<circle cx="${c[0]}" cy="${c[1]}" r="2.8"/>` : ""}</svg>`;
+}
+const cartaDi = l => { const i = ALFA.indexOf(l), v = i % 13; return `<span class="cg${i > 12 ? " r" : ""}">${["A", 2, 3, 4, 5, 6, 7, 8, 9, 10, "J", "Q", "K"][v]}<br>${i > 12 ? "♥" : "♠"}</span>`; };
+const FIGURE = {
+  LUNA: '<path d="M58 8A40 40 0 1 0 82 70A34 34 0 1 1 58 8Z"/>', STELLA: '<path d="M50 6L61 38H95L67 58L78 92L50 71L22 92L33 58L5 38H39Z"/>',
+  RE: '<path d="M10 78L4 26L30 48L50 14L70 48L96 26L90 78ZM10 84H90V94H10Z"/><circle cx="4" cy="22" r="5"/><circle cx="50" cy="9" r="6"/><circle cx="96" cy="22" r="5"/>',
+  MARE: '<path d="M2 34q12-16 24 0t24 0t24 0t24 0M2 56q12-16 24 0t24 0t24 0t24 0M2 78q12-16 24 0t24 0t24 0t24 0" fill="none" stroke="#000" stroke-width="7"/>'
+};
+const REBUS = {LUNARE: ["LUNA", "RE"], STELLARE: ["STELLA", "RE"], REMARE: ["RE", "MARE"]};
+const enigma = (tipo, w, testo) => { const L = [...w]; return ({
+  cesare: () => `<p class="cif">${L.map(l => ALFA[(ALFA.indexOf(l) + 3) % 26]).join(" ")}</p><p>Cesare andava sempre tre passi avanti. Voi tornate indietro.</p>`,
+  stanze: () => `<p class="cif">${L.map(l => ALFA.indexOf(l) + 1).join(" · ")}</p><p>Ogni stanza del Savoy ha il numero della sua lettera.</p>`,
+  massonico: () => `<p>${L.map(massone).join("")}</p><p>Ogni segno è il recinto di una lettera.</p>`,
+  morse: () => `<p class="cif m">${L.map(l => `<span>${morse(l)}</span>`).join(" / ")}</p><p>Telegramma urgente. Stop.</p>`,
+  indovinello: () => `<p class="lista">${esc(testo)}</p><p>Che cosa sono? (${w.length} lettere)</p>`,
+  rebus: () => `<p class="reb">${REBUS[w].map(f => `<svg viewBox="-4 0 108 100">${FIGURE[f]}</svg>`).join("<b>+</b>")}</p><p>Due figure, una parola sola (${w.length} lettere).</p>`,
+  carte: () => `<p>${L.map(cartaDi).join("")}</p><p>Le picche aprono l'alfabeto, i cuori lo chiudono.</p>`
+})[tipo](); };
+function stampaCarte() {
+  const t = S.storia, ind = id => t.indizi.find(c => c.id === id), caccia = c => c.fase === 3 ? "Prima caccia" : "Seconda caccia", nomeSq = q => esc(q.nome.replace("Squadra ", ""));
+  const tab = f => `<div class="alfa">${[...ALFA].map(l => `<span><b>${l}</b>${f(l)}</span>`).join("")}</div>`, lett = t.indizi.find(c => c.tipo === "Lettera strappata");
+  $("stampa").innerHTML = t.squadre.map(q => `<article class="fogliocarte">${t.codici.filter(k => k.sq === q.id).map(k => { const c = ind(k.id); return `<div class="ctn sq${q.id}"><small>${caccia(c)}</small><strong>${esc(q.nome)}</strong><div class="enig"><em>${esc(c.nomeEnigma)}</em>${enigma(c.enigma, k.codice, k.testo)}</div><small>Non è la tua squadra? Lascialo dov'è.</small></div>`; }).join("")}</article>`).join("")
+    + `<article class="manuale"><h1>Manuale dei cifrari</h1><p>Ad uso dei detective dell'Hotel Savoy. Non tutti gli enigmi hanno bisogno di una tabella.</p>
+      <h3>Il cifrario di Cesare</h3><p>Ogni lettera è stata sostituita da quella che la segue di alcuni posti nell'alfabeto. Per leggere, si torna indietro.</p>
+      <h3>Le stanze numerate</h3>${tab(l => ALFA.indexOf(l) + 1)}<h3>L'alfabeto segreto</h3>${tab(massone)}<h3>Il telegramma</h3>${tab(morse)}<h3>La mano del baro</h3>${tab(cartaDi)}</article>`
+    + `<article class="lettera"><p class="nota-regia">Da strappare in 8-10 pezzi e lasciare in un cestino. Ritaglia via questa riga.</p><div>${par(lett.testo.split("\n\n").slice(1).join("\n\n").replace(/[«»]/g, "").replace(/\n/g, "\n\n"))}<p>E. Valmarin</p></div></article>`
+    + `<article class="legenda"><h2>Legenda per la regia</h2><p>Non mostrarla ai giocatori. Metti le tre copie di ogni indizio nella stessa zona, ma in punti diversi. Stampa tre volte il Manuale dei cifrari, una per squadra.</p><table><tr><th>Dove</th><th>Caccia</th><th>Enigma</th><th>Indizio</th>${t.squadre.map(q => `<th>${nomeSq(q)}</th>`).join("")}</tr>${t.indizi.filter(c => c.enigma).map(c => `<tr><td>${esc(c.nascondiglio)}</td><td>${c.fase === 3 ? "Prima" : "Seconda"}</td><td>${esc(c.nomeEnigma)}</td><td>${esc(c.titolo)}</td>${t.squadre.map(q => `<td>${esc(t.codici.find(k => k.sq === q.id && k.id === c.id).codice)}</td>`).join("")}</tr>`).join("")}</table><h3>Gli indovinelli</h3>${t.indizi.filter(c => c.indovinello).map(c => `<p><b>${esc(c.nascondiglio)}.</b> ${esc(c.indovinello)}</p>`).join("")}</article>`;
+  print();
+}
+function stampa() {
+  const s = S.storia, li = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  $("stampa").innerHTML = `<article><h1>Regia</h1>${s.fasi.map(f => `<h3>${esc(f.ora)}: ${esc(f.titolo)}</h3>${par(f.regia)}`).join("")}</article><article><h1>Soluzione</h1>${par(s.soluzione)}</article>`
+    + s.ruoli.map(r => `<article><h1>${esc(r.nome)}</h1><p>${esc(r.mestiere)}</p>${par(r.chiSei)}<h3>Il tuo segreto</h3>${par(r.segreto)}<h3>Il tuo alibi</h3>${par(r.alibi)}<h3>Come comportarti</h3>${li(r.comportamento)}<h3>Che cosa sai</h3>${li(r.sai)}<h3>Come vinci</h3>${par(r.obiettivo)}</article>`).join("")
+    + `<article>${s.detective.map(x => `<div class="foglio"><h3>${esc(x.nome)}</h3><p>${esc(x.mestiere)}, ${esc(s.squadre.find(q => q.id === x.sq).nome)}</p>${par(x.pubblico)}<p>${esc(x.vezzo)}</p><p>«${esc(x.frase)}»</p></div>`).join("")}</article>`
+    + `<article>${s.indizi.map((c, i) => `<div class="foglio"><p>${i + 1}. ${esc(c.tipo)}</p><h3>${esc(c.titolo)}</h3>${par(c.testo)}</div>`).join("")}</article>`;
+  print();
+}
+
+/* ---------- COMANDI ---------- */
+const codiceId = t => String(t).toUpperCase().normalize("NFD").replace(/[^A-Z0-9]/g, "");
+const val = id => $(id).value.trim();
+const moduli = {
+  async entra() {
+    const id = val("nome"); if (!id) return; const b = F.writeBatch(db);
+    b.update(d("invitati", id), {preso: S.uid}); b.set(d("players", S.uid), {invito: id});
+    S.pos = {}; tab = "invito"; await b.commit(); scrollTo(0, 0);
+  },
+  async invita() {
+    const n = $("nomi").value.split(/\n|,/).map(x => x.trim().slice(0, 30)).filter(Boolean), b = F.writeBatch(db), visti = new Set(S.giocatori.map(g => g.id)), doppi = [];
+    n.forEach(nome => { const id = nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); if (!id) return; if (visti.has(id)) return doppi.push(nome); visti.add(id); b.set(d("invitati", id), {nome, role: "", team: "", pers: "", capo: false, preso: ""}); });
+    await b.commit(); $("nomi").value = ""; if (doppi.length) throw new Error("già in lista: " + doppi.join(", ") + ". Aggiungi l'iniziale del cognome.");
+  },
+  login: () => A.signInWithEmailAndPassword(auth, val("em"), $("pw").value),
+  async nota(f) { const t = val("nota"); if (!t) return; $("nota").value = ""; const n = {testo: t, autore: S.io.nome, ora: Date.now()}; if (f.dataset.su) n.su = f.dataset.su; try { await F.addDoc(col("teams", S.io.team, "notes"), n); } catch (e) { if ($("nota")) $("nota").value = t; throw e; } },
+  async codice() {
+    const k = codiceId(val("codice")), no = () => { $("codice").select(); throw new Error("questa parola non apre nulla. Ricontrolla la soluzione e che il cartoncino sia della tua squadra."); };
+    if (!k) return no();
+    let x; try { x = await F.getDoc(d("codici", k)); } catch (e) { if (e.code === "permission-denied") return no(); throw e; }
+    const c = x.exists() ? x.data() : null; if (!c || c.team !== S.io.team || c.fase > (S.stato?.fase || 0)) return no();
+    await F.setDoc(d("teams", S.io.team, "trovati", c.id), {tipo: c.tipo, titolo: c.titolo, testo: c.testo, n: c.n, fase: c.fase});
+    if ($("codice")) $("codice").value = ""; $("errore").hidden = true;
+    S.pos.indizi = S.indizi.findIndex(y => y.id === c.id); if (S.pos.indizi < 0) delete S.pos.indizi; mostra();
+  },
+  passo() { S.passo = (S.passo || 0) + 1; mostra(); }
+};
+const azioni = {
+  vaiRegia() { location.hash = "regia"; }, esci: () => A.signOut(auth),
+  viaNota: b => F.deleteDoc(d("teams", S.io.team, "notes", b.dataset.id)),
+  pos(b) { S.pos[b.dataset.k] = b.dataset.v; mostra(); },
+  passo(b) { S.passo = +b.dataset.v; mostra(); },
+  accusato(b) { S.bozza.chi = b.dataset.v; mostra(); },
+  async consegna() { const z = S.bozza; await F.setDoc(d("accuse", S.io.team), {chi: z.chi, movente: z.movente.trim(), metodo: z.metodo.trim(), prova: z.prova.trim(), autore: S.io.nome, ora: F.serverTimestamp()}); },
+  votato: () => F.setDoc(d("votes", S.uid), {chi: S.pos.voto}),
+  async fase(b) { const i = +b.dataset.i, w = F.writeBatch(db); w.set(d("game", "state"), datiFase(i)); S.indizi.forEach(c => w.update(d("clues", c.id), {open: c.fase < i || (c.fase === i && !(S.storia.fasi[i].caccia && c.nascondiglio))})); await w.commit(); scrollTo(0, 0); },
+  turno: b => { const t = +b.dataset.t; return F.updateDoc(d("game", "state"), {turno: t, fine: t ? Date.now() + S.storia.minuti * 60000 : 0}); },
+  timer: b => F.updateDoc(d("game", "state"), {turno: 0, fine: +b.dataset.m ? Date.now() + b.dataset.m * 60000 : 0}),
+  stampaCarte,
+  indizio: b => F.updateDoc(d("clues", b.dataset.id), {open: !S.indizi.find(c => c.id === b.dataset.id).open}),
+  liberaTutti() {
+    if (!confirm("Riattivare tutti i nomi? Ognuno dovrà scegliere di nuovo il proprio.")) return;
+    const w = F.writeBatch(db); S.giocatori.filter(g => g.preso).forEach(g => w.update(d("invitati", g.id), {preso: ""})); return w.commit();
+  },
+  libera: b => F.updateDoc(d("invitati", b.dataset.id), {preso: ""}),
+  capo(b) {
+    const w = F.writeBatch(db), io = S.giocatori.find(g => g.id === b.dataset.id), lista = S.giocatori.map(g => g.team === io.team ? {...g, capo: g.id === io.id} : g);
+    lista.filter(g => g.team === io.team).forEach(g => w.update(d("invitati", g.id), {capo: g.capo})); scriviSquadre(w, lista); return w.commit();
+  },
+  sorteggia() {
+    const l = S.giocatori.filter(g => !g.role && !g.team); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
+    const liberi = S.storia.detective.filter(x => !S.giocatori.some(g => g.pers === x.id)), m = {};
+    liberi.slice(0, l.length).forEach((x, i) => { m[l[i].id] = x.id; }); return assegna(m);
+  },
+  classifica: () => F.updateDoc(d("game", "state"), {classifica: JSON.stringify(ordinate().map(a => ({nome: nomeSquadra(a.id), punti: punti(a)})))}),
+  stampa, azzera: () => azzera(false), azzeraTutto: () => azzera(true)
+};
+document.addEventListener("submit", chiedi(async e => { e.preventDefault(); const b = e.target.querySelector("button"); b.disabled = true; try { await moduli[e.target.dataset.f](e.target); } finally { b.disabled = false; } }));
+document.addEventListener("click", chiedi(async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.tab) { tab = b.dataset.tab; scrollTo(0, 0); return regiaMode ? mostraRegia() : mostra(); }
+  if (b.dataset.a) { b.disabled = true; try { await azioni[b.dataset.a](b); } finally { b.disabled = false; } }
+}));
+document.addEventListener("input", e => { if (e.target.dataset.bozza) { S.bozza[e.target.dataset.bozza] = e.target.value; } });
+document.addEventListener("change", chiedi(async e => {
+  const t = e.target;
+  if (t.id === "file" && t.files[0]) { if (S.storia && !confirm("Sostituire la storia e ripartire dalla prima fase?")) return t.value = ""; await caricaStoria(t.files[0]); }
+  if (t.dataset.assegna) { if (t.value === "_via" && !confirm("Togliere questa persona dalla lista?")) { cache.g1 = null; return mostraRegia(); } await assegna({[t.dataset.assegna]: t.value}); }
+  if (t.dataset.punti) { const a = S.accuse.find(x => x.id === t.dataset.punti); await F.updateDoc(d("accuse", a.id), {punti: {...a.punti, [t.dataset.k]: +t.value}}); }
+}));
+</script>
+</body>
+</html>
