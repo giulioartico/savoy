@@ -757,14 +757,14 @@ function mostra() {
       if (f === 6) {
         const nT = (st.giro || []).length;
         if (!st.turno) return scena(comm, C, dice(st.giocatori), taboo, elenco);
-        const id = tocca(T, st.turno), b = trovato("b-" + id);
-        return scena(volto(id), nomeRuolo(id), `<p class="sotto">Turno ${st.turno} di ${nT}, tocca a voi interrogare</p><ol class="domande">${[...(st.domande?.[id]?.tutte || []), st.domande?.[id]?.[T]].filter(Boolean).map(q => `<li>${esc(q)}</li>`).join("")}</ol>` + (b ? `<p class="sotto">Il suo biglietto è risolto: <b>${esc(b.titolo)}</b>.</p>` : aiuto("b-" + id)), modulo("b-" + id, "Risposta al suo biglietto") + taboo, elenco);
+        const id = tocca(T, st.turno);
+        return scena(volto(id), nomeRuolo(id), `<p class="sotto">Turno ${st.turno} di ${nT}, tocca a voi interrogare</p><ol class="domande">${[...(st.domande?.[id]?.tutte || []), st.domande?.[id]?.[T]].filter(Boolean).map(q => `<li>${esc(q)}</li>`).join("")}</ol>` + `<p class="sotto">Alla fine vi lascerà un biglietto con un indovinello. Conservatelo: lo risolverete dopo gli interrogatori.</p>`, taboo, elenco);
       }
       if (f === 7) {
         const l = st.biglietti || [], fin = trovato("finale"), primo = l.findIndex(b => !trovato("b-" + b.id)), tot = l.length + 1, i = Math.min(P.fine === undefined ? primo < 0 ? l.length : primo : +P.fine, l.length);
         if (i < l.length) { const b = l[i], t = trovato("b-" + b.id); return scena(volto(b.id), nomeRuolo(b.id), `<h2>Il suo biglietto</h2>${dice(b.testo)}<p class="sotto">${t ? `Risolto: <b>${esc(t.titolo)}</b>` : `${b.lettere} lettere`}</p>${t ? "" : aiuto("b-" + b.id)}${passi("fine", i, tot)}`, modulo("b-" + b.id, "La vostra risposta"), elenco); }
         const r = l.map(b => trovato("b-" + b.id)?.titolo).filter(Boolean);
-        return scena(comm, C, fin ? `<h2>Esatto!</h2>${dice("Ben fatto. Leggete il rapporto qui sotto, e ripensate a che cosa vi hanno risposto i quattro sospettati.")}${passi("fine", l.length, tot)}` : `<h2>L'ultima parola</h2>${dice(st.finale || "")}<p class="sotto">${r.length ? "Le vostre risposte: <b>" + r.map(esc).join(", ") + "</b>" : "Risolvete prima i quattro biglietti."}</p>${aiuto("finale")}${passi("fine", l.length, tot)}`, modulo("finale", "Nove lettere"), elenco);
+        return scena(comm, C, fin ? `<h2>Esatto!</h2>${dice("Ben fatto. Leggete il rapporto qui sotto, e ripensate a che cosa vi hanno risposto i quattro sospettati.")}${passi("fine", l.length, tot)}` : `<h2>L'ultima parola</h2>${dice(st.finale || "")}<p class="sotto">${r.length ? "Le vostre risposte: <b>" + r.map(esc).join(", ") + "</b>" : "Risolvete prima i quattro biglietti."}</p>${r.length ? tessere(r.map(w => w[0]).join("") + (r.length === l.length ? st.bonus || "" : ""), l.length + 1) : ""}${r.length === l.length && st.bonus ? `<p class="sotto">La <b>${esc(st.bonus)}</b> è il mio regalo.</p>` : ""}${aiuto("finale")}${passi("fine", l.length, tot)}`, modulo("finale", "La parola che avete composto"), elenco);
       }
       if (f === 8) {
         const a = S.accusa, z = S.bozza, O = st.opzioni || {};
@@ -1080,7 +1080,7 @@ function mostraRegia() {
 function datiFase(i, storia = S.storia) {
   const f = storia.fasi[i];
   return {fase: i, titolo: f.titolo, ora: f.ora, giocatori: f.giocatori, volto: f.volto || "commissario", caccia: f.caccia ? 4 : 0, accusa: !!f.accusa, voto: false, turno: 0, fine: 0, attivi: i >= 5,
-    giro: i >= 5 ? storia.giro : [], domande: f.interrogatori ? storia.domande : {}, taboo: i === 5 || i === 6 ? storia.taboo || [] : [], finale: i === 7 ? storia.finale.testo : "", biglietti: i === 7 ? storia.biglietti.map(b => ({id: b.id, testo: b.testo, lettere: b.parola.length})) : [],
+    giro: i >= 5 ? storia.giro : [], domande: f.interrogatori ? storia.domande : {}, taboo: i === 5 || i === 6 ? storia.taboo || [] : [], finale: i === 7 ? storia.finale.testo : "", bonus: i === 7 ? storia.finale.bonus || "" : "", biglietti: i === 7 ? storia.biglietti.map(b => ({id: b.id, testo: b.testo, lettere: b.parola.length})) : [],
     opzioni: i >= 8 ? storia.opzioni : {}, soluzione: f.soluzione ? storia.soluzione : "", classifica: i >= 8 ? S.stato?.classifica || "" : ""};
 }
 const idNome = nome => nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -1108,7 +1108,7 @@ async function caricaStoria(file) {
   const F9 = t.indizi.find(c => c.id === "finale");
   t.squadre.forEach(({id: q}) => {
     t.nomi[q].valide.forEach(w => cod(w, q, {id: "nome", tipo: "Sospettato", titolo: t.nomi[q].parola, testo: "", chi: t.nomi[q].chi, fase: 4, n: 20}));
-    t.biglietti.forEach((x, i) => cod(x.parola, q, {id: "b-" + x.id, tipo: "Biglietto", titolo: x.parola, testo: x.testo, fase: 6, n: 30 + i}));
+    t.biglietti.forEach((x, i) => cod(x.parola, q, {id: "b-" + x.id, tipo: "Biglietto", titolo: x.parola, testo: x.testo, fase: 7, n: 30 + i}));
     t.finale.valide.forEach(w => cod(w, q, {id: "finale", tipo: F9.tipo, titolo: F9.titolo, testo: F9.testo, fase: 7, n: 9}));
   });
   t.ruoli.forEach(r => b.set(d("schede", r.id), {json: JSON.stringify(r)}));
