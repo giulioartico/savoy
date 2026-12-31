@@ -66,7 +66,7 @@ ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:7px}
 .tappa{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin:0 0 8px}.gioc{display:grid;grid-template-columns:1fr minmax(170px,1.2fr);gap:12px;align-items:center;border-top:1px solid var(--riga);padding:10px 0}
 .taboo{margin-top:16px;padding:12px 14px;border:1px solid #a3202b;border-radius:3px}.taboo h2{margin:0 0 4px}.taboo p{margin:0 0 6px}.taboo ul{margin:0;padding-left:20px}.taboo li{margin:3px 0}.ora{margin:0 0 12px}
 .capo{padding:7px 11px;min-height:44px;font-size:15px;margin:4px 0 4px 6px}
-.punti{display:grid;grid-template-columns:1fr 76px;gap:8px 12px;align-items:center;margin:12px 0}.punti label{margin:0;font-weight:500}
+.punti{display:grid;grid-template-columns:1fr 118px;gap:8px 12px;align-items:center;margin:12px 0}.punti label{margin:0;font-weight:500}
 .errore{background:#7d2612;color:#fff;padding:12px 16px;margin:0}
 .classifica{list-style:none;padding:0}.classifica li{display:flex;justify-content:space-between;border-top:1px solid var(--riga);padding:12px 0;font-size:21px}
 #stampa{display:none}
@@ -757,7 +757,7 @@ function mostra() {
   const scena = scenaBase, dice = battuta, comm = volto("commissario"), C = ALTRI.commissario;
   const lettere = (S.trovati || []).filter(c => c.lettere).sort((a, b) => a.n - b.n).map(c => c.lettere).join("");
   const tessere = (l, tot = 0) => `<div class="lettere" aria-label="Lettere raccolte: ${esc(l)}">${[...l].map(x => `<span>${esc(x)}</span>`).join("")}${"<span class='vuota'></span>".repeat(Math.max(0, tot - l.length))}</div>`;
-  const aiuto = id => { const a = S.aiuti?.[T]?.[id]; return a ? `<p class="aiuto"><b>Il commissario suggerisce:</b> ${esc(a)}</p>` : ""; };
+  const aiuto = id => { const a = S.aiuti?.[T]?.[id]; return a ? `<p class="aiuto"><b>Il commissario suggerisce:</b> ${esc(a)} <small>Costa 0,25 punti.</small></p>` : ""; };
   const modulo = (id, et, bott = "Apri") => sosp || trovato(id) ? "" : !capo ? scriveCapo() : `<form data-f="codice" data-id="${id}"><label for="codice">${et}</label><div class="riga"><input id="codice" required maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>${bott}</button></div></form>`;
   const elenco = n ? `<div class="prove"><h2>Indizi raccolti</h2>${prove.map((c, i) => `<details ${i === n - 1 && st.fase < 8 ? "open" : ""}><summary>${esc(c.titolo)}</summary>${cartaIndizio(c)}</details>`).join("")}</div>` : "";
   const taboo = (st.taboo || []).length ? `<div class="taboo"><h2>Domande taboo</h2><p>Non si possono fare a nessun sospettato.</p><ul>${st.taboo.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
@@ -787,16 +787,13 @@ function mostra() {
         return scena(comm, C, fin ? `<h2>Esatto!</h2>${dice("Ben fatto. Leggete il rapporto qui sotto, e ripensate a che cosa vi hanno risposto i quattro sospettati.")}${passi("fine", l.length, tot)}` : `<h2>L'ultima parola</h2>${dice(st.finale || "")}<p class="sotto">${r.length ? "Le vostre risposte: <b>" + r.map(esc).join(", ") + "</b>" : "Risolvete prima i quattro biglietti."}</p>${r.length ? tessere(r.map(w => w[0]).join("") + (r.length === l.length ? st.bonus || "" : ""), l.length + 1) : ""}${r.length === l.length && st.bonus ? `<p class="sotto">La <b>${esc(st.bonus)}</b> è il mio regalo.</p>` : ""}${aiuto("finale")}${passi("fine", l.length, tot)}`, modulo("finale", "La parola che avete composto"), elenco);
       }
       if (f === 8) {
-        const a = S.accusa, z = S.bozza, O = st.opzioni || {};
-        if (a) return scena(volto(a.chi), nomeRuolo(a.chi), `<h2>Scheda consegnata</h2>${dettagli(a)}`, "", elenco);
+        const a = S.accusa, z = S.bozza, carta = `<p class="sotto">Movente, metodo e prova scriveteli sulla scheda di carta.</p>`;
+        if (a) return scena(volto(a.chi), nomeRuolo(a.chi), `<h2>Avete accusato</h2>${dice("Ho segnato il nome. Ora consegnatemi la scheda di carta con movente, metodo e prova.")}`, "", elenco);
         if (!capo) return scena(comm, C, dice(st.giocatori) + scriveCapo(), "", elenco);
-        const i = S.passo || 0, v = z.chi ? volto(z.chi) : comm, t = z.chi ? nomeRuolo(z.chi) : C, D = [["chi", "Chi è stato?"], ["movente", "Perché lo ha fatto?"], ["metodo", "Come ha fatto?"], ["prova", "Che cosa smonta il suo alibi?"]];
-        const nav = av => `<div class="passi">${i ? `<button class="sec" data-a="passo" data-v="${i - 1}">Indietro</button>` : "<span></span>"}<span>${Math.min(i + 1, 4)} di 4</span>${av}</div>`;
-        if (i > 3) return scena(v, t, `<h2>Confermate?</h2>${dettagli(z)}<p class="sotto">Dopo la consegna non si cambia più.</p>${nav('<button data-a="consegna">Consegna</button>')}`, "", elenco);
-        const [k, q] = D[i], voci = i ? O[k] || [] : (st.giro || []).map(id => ({id, t: nomeRuolo(id)}));
-        return scena(v, t, `<h2>${q}</h2>${i ? `<div class="scelte">${voci.map(o => `<button data-a="scelta" data-k="${k}" data-v="${esc(o.id)}" aria-pressed="${z[k] === o.id}">${esc(o.t)}</button>`).join("")}</div>` : facce(voci.map(o => ({id: o.id, volto: o.id, nome: o.t})), z.chi, 'data-a="scelta" data-k="chi"')}${nav(`<button data-a="passo" data-v="${i + 1}" ${z[k] ? "" : "disabled"}>Avanti</button>`)}`, "", elenco);
+        if (z.chi && S.passo) return scena(volto(z.chi), nomeRuolo(z.chi), `<h2>Confermate l'accusa?</h2>${carta}<p class="sotto">Dopo la consegna il nome non si cambia più.</p><div class="passi"><button class="sec" data-a="passo" data-v="0">Indietro</button><span></span><button data-a="consegna">Consegna</button></div>`, "", elenco);
+        return scena(z.chi ? volto(z.chi) : comm, z.chi ? nomeRuolo(z.chi) : C, `<h2>Chi è stato?</h2>${facce((st.giro || []).map(id => ({id, volto: id, nome: nomeRuolo(id)})), z.chi, 'data-a="scelta" data-k="chi"')}${carta}<div class="passi"><span></span><span></span><button data-a="passo" data-v="1" ${z.chi ? "" : "disabled"}>Avanti</button></div>`, "", elenco);
       }
-      let extra = st.classifica ? `<h2 style="margin-top:18px">Classifica</h2><ol class="classifica">${JSON.parse(st.classifica).map(c => `<li><span>${esc(c.nome)}</span><b>${c.punti}/10</b></li>`).join("")}</ol>` : "";
+      let extra = st.classifica ? `<h2 style="margin-top:18px">Classifica</h2><ol class="classifica">${JSON.parse(st.classifica).map(c => `<li><span>${esc(c.nome)}</span><b>${pt(c.punti)}/10</b></li>`).join("")}</ol>` : "";
       if (st.soluzione) extra += `<h2 style="margin-top:18px">Che cosa è successo</h2>${par(st.soluzione)}`;
       if (!extra) extra = `<p class="sotto" style="margin-top:14px">` + (f >= 3 && T ? `Sei nella <b>${esc(nomeSquadra(T))}</b> con ${esc((S.pub?.detective || []).filter(x => x.sq === T && x.id !== S.io.pers).map(x => S.elenco?.[x.id] || x.nome).join(", "))}. ${S.io.capo ? "<b>Sei tu il caposquadra:</b> si scrive dal tuo telefono." : `Il caposquadra è ${esc(S.elenco?.["capo" + T] || "da scegliere")}.`}` : `Stasera sei ${esc(mioNome())}. ${f === 1 ? "Presentati agli altri restando nel personaggio." : ""}`) + "</p>";
       const v = st.volto || "valmarin"; scena(volto(v), nomeVolto(v), dice(st.giocatori || "Benvenuti al Savoy!") + extra, "", elenco);
@@ -824,10 +821,8 @@ const CARTELLA = '<svg viewBox="0 0 300 190" aria-hidden="true"><path d="M10 30Q
 const foglioCopione = x => `<article class="dossier"><span class="timbro">TOP SECRET</span><h2>${esc(x.titolo)}</h2><p class="cosa">${esc(x.cosa)}</p>${x.voci.map(v => `<div class="voce">${v.d ? `<small>${v.sq ? esc(v.sq) + " ti chiede" : "Se ti chiedono"}: ${esc(v.d)}</small>` : ""}<p>«${esc(v.r)}»</p></div>`).join("")}</article>`;
 // Se il telefono viene messo via, la cartellina si richiude
 document.addEventListener("visibilitychange", () => { if (document.hidden && S.pos?.cop) { delete S.pos.cop; mostra(); } });
-const opz = (k, id) => ((S.stato?.opzioni || S.storia?.opzioni || {})[k] || []).find(o => o.id === id)?.t || "";
-const dettagli = a => `<p><b>Movente:</b> ${esc(opz("movente", a.movente))}</p><p><b>Metodo:</b> ${esc(opz("metodo", a.metodo))}</p><p><b>Bugia smontata:</b> ${esc(opz("prova", a.prova))}</p>`;
+const pt = n => String(n).replace(".", ","); // 7.75 diventa 7,75
 const cartaIndizio = c => `<article class="carta"><span class="tipo">${esc(c.tipo)}</span><h3>${esc(c.titolo)}</h3>${par(c.testo)}</article>`;
-const mostraAccusa = a => `<h3>${esc(nomeRuolo(a.chi))}</h3>${dettagli(a)}`;
 
 /* ---------- ORCHESTRA ---------- */
 const manica = (d, cx, cy) => `<path d="${d}" stroke="#34343a" stroke-width="47" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="${d}" stroke="#17171a" stroke-width="43" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="${cx}" cy="${cy}" r="19" fill="${AVORIO}"/>`;
@@ -1026,7 +1021,7 @@ function mostraSala(k) {
   }
   if (m.modo === "band") { modo("band", ["z1"]); put("z1", `<div class="arco2"></div><div class="titolo-band"><span>Dal vivo dai saloni dell'Hotel Savoy</span><b>L'Orchestra del Savoy</b></div>${orchestra()}`); return parlaBattuta(); }
   if (m.modo === "insegna" || !(st.fase >= 1)) { salone(); return parlaBattuta(); }
-  if (st.classifica) return pieno("classifica", `<div class="ora2" style="text-align:center">Le squadre</div><h1 style="text-align:center">La classifica</h1><ol class="gara">${JSON.parse(st.classifica).map(c => `<li><span>${esc(c.nome)}</span><b>${c.punti}/10</b></li>`).join("")}</ol>`);
+  if (st.classifica) return pieno("classifica", `<div class="ora2" style="text-align:center">Le squadre</div><h1 style="text-align:center">La classifica</h1><ol class="gara">${JSON.parse(st.classifica).map(c => `<li><span>${esc(c.nome)}</span><b>${pt(c.punti)}/10</b></li>`).join("")}</ol>`);
   if (st.turno) { const q = S.pub.squadre.map(s => [s, tocca(s.id, st.turno)]);
     return pieno("turni", `<div class="turno2"><div><div class="ora2">Interrogatori</div><h1 style="margin:0">Turno ${st.turno} di ${st.giro.length}</h1></div><div class="timer" id="timer" role="timer"></div></div><div class="duelli quattro">${q.map(([s, r]) => `<div><span>${esc(s.nome.replace("Squadra ", ""))}</span>${quadro(r)}<b>${esc(nomeRuolo(r))}</b></div>`).join("")}</div>`); }
   scena(st.volto || "commissario", `<div class="ora2">${esc(st.ora)}</div><h1>${esc(st.titolo)}</h1>${battuta(st.caccia && st.fine ? "Ogni squadra prende solo i propri bigliettini. Gli indovinelli sono sul telefono." : st.giocatori)}<div class="timer" id="timer" role="timer"></div>`);
@@ -1037,11 +1032,18 @@ function loginRegia() {
   logo("via"); schermo = "login"; $("main").style.padding = 0; $("testata").hidden = $("nav").hidden = true;
   $("main").innerHTML = insegna("Ingresso riservato alla regia", `<form data-f="login"><label for="em">Email della regia</label><input id="em" type="email" required autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" required autocomplete="current-password"><p style="margin-top:16px"><button>Entra</button></p></form>`);
 }
+// La scheda del caso: il nome sull'app, il resto scritto a mano sulla carta
+function conAccusa(t) {
+  const f = t.fasi?.find(x => x.accusa); if (!f) return t;
+  f.giocatori = "È il momento di decidere. Il nome si sceglie sul telefono del caposquadra. Movente, metodo e prova scriveteli con parole vostre sulla scheda di carta.";
+  f.regia = "Consegna a ogni squadra la sua scheda di accusa e avvia i 10 minuti.\n\nIl caposquadra sceglie sul telefono soltanto il nome del colpevole. Movente, metodo e prova vanno scritti sulla scheda di carta.\n\nRitira le schede. Poi, in Squadre, dai da 0 a 2 punti a ogni risposta scritta. Il nome giusto vale 4 punti e ogni suggerimento ne toglie 0,25: questi conti li fa l'app. A parità vince chi ha consegnato prima il nome.";
+  return t;
+}
 function regia() {
   logo("via");
   document.body.classList.add("largo"); $("main").style.padding = ""; schermo = ""; tab = "scaletta";
   Object.assign(S, {giocatori: [], accuse: [], voti: [], indizi: [], trovati: {}});
-  ascolta(d("secret", "story"), s => { S.storia = s.exists() ? JSON.parse(s.data().json) : null; S.pub = S.storia; S.pronto = true;
+  ascolta(d("secret", "story"), s => { S.storia = s.exists() ? conAccusa(JSON.parse(s.data().json)) : null; S.pub = S.storia; S.pronto = true;
     if (S.storia) S.storia.squadre.filter(q => !(S.caccie ||= {})[q.id]).forEach(q => S.caccie[q.id] = ascolta(col("teams", q.id, "trovati"), x => { S.trovati[q.id] = tuttiIDati(x); mostraRegia(); }));
     mostraRegia(); });
   ascolta(d("game", "state"), s => { S.stato = s.data(); mostraRegia(); });
@@ -1053,8 +1055,13 @@ function regia() {
   ascolta(d("game", "aiuti"), s => { S.aiuti = s.data() || {}; mostraRegia(); });
   ascoltaPiano(col("arrivi"), s => { S.arrivi = arriviDa(s); mostraRegia(); });
 }
-const colpevole = () => S.storia.ruoli.find(r => r.colpevole).id, giusta = (a, k) => a[k] === (k === "chi" ? colpevole() : S.storia.corrette[k]);
-const punti = a => (giusta(a, "chi") ? 4 : 0) + ["movente", "metodo", "prova"].filter(k => giusta(a, k)).length * 2;
+// Punti: 4 per il nome (li dà l'app), fino a 2 per ogni risposta scritta sulla carta (li dà il commissario), meno 0,25 per suggerimento
+const APERTE = [["movente", "Movente"], ["metodo", "Metodo"], ["prova", "Prova"]], COSTO = .25;
+const colpevole = () => S.storia.ruoli.find(r => r.colpevole).id, voto = (a, k) => a.punti?.[k];
+const aiutiDi = q => Object.keys(S.aiuti?.[q] || {}).length, suggeriti = a => aiutiDi(a.id) + (voto(a, "voce") || 0);
+const punti = a => Math.max(0, (a.chi === colpevole() ? 4 : 0) + APERTE.reduce((n, [k]) => n + (voto(a, k) || 0), 0) - suggeriti(a) * COSTO);
+const tuttiVotati = () => S.accuse.every(a => APERTE.every(([k]) => voto(a, k) !== undefined));
+const menu = (a, k, nome, voci, vuoto) => `<label for="p-${a.id}-${k}">${nome}</label><select id="p-${a.id}-${k}" data-punti="${a.id}" data-k="${k}">${vuoto && voto(a, k) === undefined ? '<option value="">da dare</option>' : ""}${voci.map(v => `<option value="${v}" ${(voto(a, k) ?? (vuoto ? "" : 0)) === v ? "selected" : ""}>${pt(v)}</option>`).join("")}</select>`;
 const ms = t => t?.toMillis?.() || 0;
 const ordinate = () => [...S.accuse].sort((a, b) => punti(b) - punti(a) || ms(a.ora) - ms(b.ora));
 function mostraRegia() {
@@ -1082,8 +1089,10 @@ function mostraRegia() {
     },
     squadre() {
       telaio("R3", ["k1", "k2"]); const Z = S.storia, tappe = q => [...Z.indizi.filter(c => c.enigma).map(c => ({id: c.id, n: c.titolo, sol: Z.codici.find(k => k.id === c.id && k.sq === q).codice})), {id: "nome", n: "Il nome del sospettato", sol: Z.nomi[q].parola}, ...Z.biglietti.map(b => ({id: "b-" + b.id, n: "Biglietto di " + nomeRuolo(b.id), sol: b.parola})), {id: "finale", n: "Parola finale", sol: Z.finale.valide[0]}];
-      put("k1", `<h2>A che punto sono</h2><p class="dim">Se una squadra si blocca, mandale un aiuto: compare subito sui suoi telefoni.</p>` + Z.squadre.map(q => { const fatti = S.trovati[q.id] || [], t = tappe(q.id), ok = x => fatti.some(c => c.id === x.id); return `<details data-sq="${q.id}" ${S.aperta === q.id ? "open" : ""}><summary>${esc(q.nome)}: ${t.filter(ok).length} di ${t.length}</summary><div>${t.map(x => `<p class="tappa"><span>${ok(x) ? "✓ " : ""}${esc(x.n)}: <b>${esc(x.sol)}</b></span>${ok(x) ? "" : S.aiuti?.[q.id]?.[x.id] ? "<span class='dim'>Aiuto inviato</span>" : `<button class="sec" data-a="aiuta" data-q="${q.id}" data-id="${x.id}">Manda un aiuto</button>`}</p>`).join("")}</div></details>`; }).join(""));
-      put("k2", `<h2 style="margin-top:28px">Schede del caso</h2>` + (S.accuse.length ? ordinate().map(a => `<div class="persona"><div class="riga" style="justify-content:space-between"><h3>${esc(nomeSquadra(a.id))}</h3><b>${punti(a)}/10</b></div><p class="dim">Consegnata da ${esc(a.autore)} alle ${new Date(ms(a.ora)).toLocaleTimeString("it-IT")}</p><p>${giusta(a, "chi") ? "✓" : "✗"} ${esc(nomeRuolo(a.chi))}<br>${["movente", "metodo", "prova"].map(k => `${giusta(a, k) ? "✓" : "✗"} ${esc(opz(k, a[k]))}`).join("<br>")}</p></div>`).join("") + `<button data-a="classifica">${st.classifica ? "Aggiorna" : "Pubblica"} la classifica</button>` : "<p>Ancora nessuna scheda consegnata.</p>")
+      put("k1", `<h2>A che punto sono</h2><p class="dim">Se una squadra si blocca, mandale un aiuto: compare subito sui suoi telefoni e le toglie 0,25 punti.</p>` + Z.squadre.map(q => { const fatti = S.trovati[q.id] || [], t = tappe(q.id), ok = x => fatti.some(c => c.id === x.id); return `<details data-sq="${q.id}" ${S.aperta === q.id ? "open" : ""}><summary>${esc(q.nome)}: ${t.filter(ok).length} di ${t.length}${aiutiDi(q.id) ? `, suggerimenti ${aiutiDi(q.id)}` : ""}</summary><div>${t.map(x => `<p class="tappa"><span>${ok(x) ? "✓ " : ""}${esc(x.n)}: <b>${esc(x.sol)}</b></span>${ok(x) ? "" : S.aiuti?.[q.id]?.[x.id] ? "<span class='dim'>Aiuto inviato</span>" : `<button class="sec" data-a="aiuta" data-q="${q.id}" data-id="${x.id}">Manda un aiuto</button>`}</p>`).join("")}</div></details>`; }).join(""));
+      put("k2", `<h2 style="margin-top:28px">Schede del caso</h2>` + `<p class="dim">Leggi le schede di carta e dai da 0 a 2 punti a ogni risposta. Il nome e i suggerimenti li conta l'app.</p>` + ordinate().map(a => `<div class="persona"><div class="riga" style="justify-content:space-between"><h3>${esc(nomeSquadra(a.id))}</h3><b>${pt(punti(a))}/10</b></div><p class="dim">Nome consegnato da ${esc(a.autore)}${ms(a.ora) ? " alle " + new Date(ms(a.ora)).toLocaleTimeString("it-IT") : ""}</p><p>${a.chi === colpevole() ? "✓" : "✗"} ${esc(nomeRuolo(a.chi))}: ${a.chi === colpevole() ? 4 : 0} punti</p><div class="punti">${APERTE.map(([k, n]) => menu(a, k, n, [0, .5, 1, 1.5, 2], true)).join("")}${menu(a, "voce", "Altri suggerimenti dati a voce", [0, 1, 2, 3, 4, 5, 6, 7, 8])}</div><p class="dim">Suggerimenti: ${suggeriti(a)}, ${suggeriti(a) ? "meno " + pt(suggeriti(a) * COSTO) : "nessun punto tolto"}</p></div>`).join("")
+        + Z.squadre.filter(q => st.accusa && !S.accuse.some(a => a.id === q.id)).map(q => `<div class="persona"><h3>${esc(q.nome)}</h3><label for="n-${q.id}">Non ha ancora consegnato. Se il telefono non va, scegli tu il nome scritto sulla scheda</label><select id="n-${q.id}" data-nome="${q.id}"><option value="">Aspetto la squadra</option>${Z.giro.map(id => `<option value="${id}">${esc(nomeRuolo(id))}</option>`).join("")}</select></div>`).join("")
+        + (S.accuse.length ? (tuttiVotati() ? "" : `<p>Mancano ancora dei punti da dare: finiscili prima di pubblicare la classifica.</p>`) + `<button data-a="classifica">${st.classifica ? "Aggiorna" : "Pubblica"} la classifica</button>` : "<p>Ancora nessun nome consegnato.</p>")
         + (S.accuse.length === Z.squadre.length ? `<h2 style="margin-top:28px">Sospettati vincitori</h2><p>${Z.ruoli.filter(r => S.accuse.filter(a => a.chi === r.id).length <= (r.soglia || 0)).map(r => esc(r.nome)).join(", ") || "Nessuno"}</p>` : ""));
     },
     schermo() {
@@ -1104,7 +1113,7 @@ function datiFase(i, storia = S.storia) {
   const f = storia.fasi[i];
   return {fase: i, titolo: f.titolo, ora: f.ora, giocatori: f.giocatori, volto: f.volto || "commissario", caccia: f.caccia ? 4 : 0, accusa: !!f.accusa, voto: false, turno: 0, fine: 0, attivi: i >= 5,
     giro: i >= 5 ? storia.giro : [], domande: f.interrogatori ? storia.domande : {}, taboo: i === 5 || i === 6 ? storia.taboo || [] : [], finale: i === 7 ? storia.finale.testo : "", bonus: i === 7 ? storia.finale.bonus || "" : "", biglietti: i === 7 ? storia.biglietti.map(b => ({id: b.id, testo: b.testo, lettere: b.parola.length})) : [],
-    opzioni: i >= 8 ? storia.opzioni : {}, soluzione: f.soluzione ? storia.soluzione : "", classifica: i >= 8 ? S.stato?.classifica || "" : ""};
+    soluzione: f.soluzione ? storia.soluzione : "", classifica: i >= 8 ? S.stato?.classifica || "" : ""};
 }
 const idNome = nome => nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 // Cancella accuse, voti, indizi trovati e taccuini
@@ -1260,7 +1269,7 @@ const azioni = {
   pos(b) { S.pos[b.dataset.k] = b.dataset.v; mostra(); },
   passo(b) { S.passo = +b.dataset.v; mostra(); },
   scelta(b) { S.bozza[b.dataset.k] = b.dataset.v; mostra(); },
-  async consegna() { const z = S.bozza; await F.setDoc(d("accuse", S.io.team), {chi: z.chi, movente: z.movente, metodo: z.metodo, prova: z.prova, autore: S.io.nome, ora: F.serverTimestamp()}); scrollTo(0, 0); },
+  async consegna() { const z = S.bozza; await F.setDoc(d("accuse", S.io.team), {chi: z.chi, autore: S.io.nome, ora: F.serverTimestamp()}); scrollTo(0, 0); },
   annuncia: b => { S.apriArrivi = true; return F.setDoc(d("arrivi", b.dataset.id), {ora: F.serverTimestamp()}); },
   finitoArrivo() { arrivoMode = false; history.replaceState(null, "", location.pathname); tab = "ruolo"; mostra(); },
   attiva(b) { const on = !!b.dataset.on, w = F.writeBatch(db); ruoliAttivi(w, on); w.update(d("game", "state"), {attivi: on}); return w.commit(); },
@@ -1306,7 +1315,8 @@ document.addEventListener("change", chiedi(async e => {
   const t = e.target;
   if (t.id === "file" && t.files[0]) { if (S.stato?.fase > 0 && !confirm("Sostituire la storia e ripartire dalla prima fase?")) return t.value = ""; await caricaStoria(t.files[0]); }
   if (t.dataset.assegna) { if (t.value === "_via" && !confirm("Togliere questa persona dalla lista?")) { cache.g1 = null; return mostraRegia(); } await assegna({[t.dataset.assegna]: t.value}); }
-  if (false) { const a = S.accuse.find(x => x.id === t.dataset.punti); await F.updateDoc(d("accuse", a.id), {punti: {...a.punti, [t.dataset.k]: +t.value}}); }
+  if (t.dataset.punti && t.value !== "") await F.updateDoc(d("accuse", t.dataset.punti), {punti: {...S.accuse.find(x => x.id === t.dataset.punti)?.punti, [t.dataset.k]: +t.value}});
+  if (t.dataset.nome && t.value) await F.setDoc(d("accuse", t.dataset.nome), {chi: t.value, autore: "la regia", ora: F.serverTimestamp()});
 }));
 </script>
 </body>
